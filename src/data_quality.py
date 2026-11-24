@@ -63,8 +63,9 @@ checks = {
 rows, flags = [], []
 for name, mask in checks.items():
     mask = mask.fillna(False)
-    rows.append({"check": name, "stations": int(mask.sum()), "share_percent": round(100 * mask.mean(), 2)})
-    flags.append(pd.DataFrame({"station_id": stations.loc[mask, "station_id"], "check": name}))
+    # "check_name" instead of "check": CHECK is a reserved word in SQL
+    rows.append({"check_name": name, "stations": int(mask.sum()), "share_percent": round(100 * mask.mean(), 2)})
+    flags.append(pd.DataFrame({"station_id": stations.loc[mask, "station_id"], "check_name": name}))
 
 report = pd.DataFrame(rows).sort_values("stations", ascending=False)
 flags = pd.concat(flags, ignore_index=True)

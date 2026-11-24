@@ -1,4 +1,4 @@
-check,stations,share_percent
+check_name,stations,share_percent
 Power missing for a point,7362,6.18
 'Fast' station without any point above 22 kW,692,0.58
 Station power below its strongest point (-1 kW),132,0.11
