@@ -1,0 +1,124 @@
+"""Phase 3, step 1: population (Destatis) and cars (KBA) per district, and the link to the stations.
+
+Creates in data/charging.db:
+- districts:        one row per district (5-digit key): name, area, population, cars, electric cars
+- district_mapping: district name in the station register -> 5-digit key, with how it was matched
+"""
+
+import re
+import sqlite3
+import sys
+
+import pandas as pd
+
+DB_PATH = "data/charging.db"
+DESTATIS_FILE = "data/raw/destatis_04_kreise.xlsx"  # population on 31 Dec 2024 (Zensus 2022 basis)
+KBA_FILES = {year: f"data/raw/kba_fz1_{year}.xlsx" for year in (2023, 2024, 2025, 2026)}  # stock on 1 January
+CITY_TYPES = {"kreisfreie stadt", "stadtkreis"}  # everything else is a county (Landkreis, Kreis, ...)
+
+# Hanau left the Main-Kinzig-Kreis in 2026 (new key 06415). The population data is from 2024, so all sources
+# are brought to the 2024 boundaries: Hanau is counted as part of the Main-Kinzig-Kreis.
+BOUNDARY_CHANGES = {"06415": "06435"}  # new key -> key with 2024 boundaries
+MANUAL_MAPPING = {"Kreisfreie Stadt Hanau": "06435"}
+# The KBA counts Trier (07211) and Landkreis Trier-Saarburg (07235) as one registration district under 07211.
+# Car numbers therefore belong to a "car unit" that can cover more than one district.
+SHARED_REGISTRATION = {"07235": "07211"}  # district -> registration district in the KBA data
+# Same district, different spelling in the two sources
+NAME_ALIASES = {"oldenburgoldb": "oldenburgoldenburg"}
+
+
+def normalise(name):
+    """'München, Landeshauptstadt' and 'Kreisfreie Stadt München' -> 'munchen'-style key without type words."""
+    text = name.lower().split(",")[0]  # drop ', Stadt', ', Landeshauptstadt', ...
+    text = re.sub(r"^(kreisfreie stadt|stadtkreis|landkreis|kreis)\s+", "", text)
+    text = text.replace("ß", "ss")
+    key = re.sub(r"[^a-zäöü]", "", text)
+    return NAME_ALIASES.get(key, key)
+
+
+def district_type(text):
+    return "city" if text.lower() in CITY_TYPES else "county"
+
+
+# ---------------------------------------------------------------- Destatis: population
+raw = pd.read_excel(DESTATIS_FILE, sheet_name=1, header=None, skiprows=3, dtype=str)
+destatis = raw[raw[0].str.fullmatch(r"\d{5}", na=False)].copy()  # only rows with a 5-digit district key
+districts = pd.DataFrame({
+    "ars": destatis[0],
+    "name": destatis[2].str.strip(),
+    "type": destatis[1].map(district_type),
+    "area_km2": pd.to_numeric(destatis[4], errors="coerce"),
+    "population": pd.to_numeric(destatis[5], errors="coerce"),
+})
+districts["state_code"] = districts["ars"].str[:2]
+districts["car_unit"] = districts["ars"].replace(SHARED_REGISTRATION)  # key of the KBA registration district
+print(f"Destatis: {len(districts)} districts, population {districts['population'].sum():,.0f}")
+
+# ---------------------------------------------------------------- KBA: cars and electric cars
+COLUMN_TOTAL, COLUMN_PHEV, COLUMN_BEV = 4, 9, 10  # positions in sheet FZ1.2 (checked by the header test below)
+for year, path in KBA_FILES.items():
+    sheet = pd.read_excel(path, sheet_name="FZ1.2", header=None, dtype=str)
+    header = " ".join(sheet.iloc[8].fillna("").astype(str)).lower()
+    if "elektro (bev)" not in header or "plug-in" not in header:
+        sys.exit(f"{path}: unexpected header in sheet FZ1.2, the file format has changed")
+    if sheet.iloc[8, COLUMN_BEV].lower().strip() != "elektro (bev)":
+        sys.exit(f"{path}: column {COLUMN_BEV} is not 'Elektro (BEV)'")
+    rows = sheet[sheet[3].str.match(r"^\d{5} ", na=False)]  # '08111 STUTTGART,STADT'
+    kba = pd.DataFrame({
+        "ars": rows[3].str[:5],
+        f"cars_{year}": pd.to_numeric(rows[COLUMN_TOTAL], errors="coerce"),
+        f"phev_{year}": pd.to_numeric(rows[COLUMN_PHEV], errors="coerce"),
+        f"bev_{year}": pd.to_numeric(rows[COLUMN_BEV], errors="coerce"),
+    })
+    kba["ars"] = kba["ars"].replace(BOUNDARY_CHANGES)
+    kba = kba.groupby("ars", as_index=False).sum()  # adds Hanau to the Main-Kinzig-Kreis
+    unmatched = sorted(set(kba["ars"]) - set(districts["car_unit"]))
+    print(f"KBA {year}: {len(kba)} registration districts, BEV {kba[f'bev_{year}'].sum():,.0f}, "
+          f"keys not in Destatis: {unmatched}")
+    # Car numbers are joined on the car unit: both Trier districts get the shared numbers.
+    # Analyses that use car numbers must therefore group by car_unit, not by ars.
+    districts = districts.merge(kba.rename(columns={"ars": "car_unit"}), on="car_unit", how="left")
+
+no_cars = districts[districts["cars_2026"].isna()]
+if len(no_cars):
+    sys.exit(f"Districts without car numbers: {no_cars['name'].tolist()}")
+
+# ---------------------------------------------------------------- link station register names
+connection = sqlite3.connect(DB_PATH)
+names = pd.read_sql("SELECT district, state, COUNT(*) AS stations FROM stations GROUP BY district, state", connection)
+names["type"] = names["district"].str.extract(r"^(Kreisfreie Stadt|Stadtkreis)", expand=False) \
+    .notna().map({True: "city", False: "county"})
+names["key"] = names["district"].map(normalise)
+districts["key"] = districts["name"].map(normalise)
+
+mapping = names.merge(districts[["ars", "key", "type"]], on=["key", "type"], how="left")
+mapping["method"] = mapping["ars"].notna().map({True: "name and type", False: None})
+
+# Second try for names that did not match: same name, ignoring the type
+missing = mapping["ars"].isna()
+by_name = districts.drop_duplicates("key", keep=False).set_index("key")["ars"]  # only unique names
+mapping.loc[missing, "ars"] = mapping.loc[missing, "key"].map(by_name)
+mapping.loc[missing & mapping["ars"].notna(), "method"] = "name only (type differs)"
+
+for district, ars in MANUAL_MAPPING.items():
+    rows = mapping["district"] == district
+    mapping.loc[rows, "ars"] = ars
+    mapping.loc[rows, "method"] = "manual (boundary change)"
+
+still_missing = mapping[mapping["ars"].isna()]
+print(f"\nStation district names: {len(names)}, matched: {mapping['ars'].notna().sum()}")
+print(mapping["method"].value_counts(dropna=False).to_string())
+if len(still_missing):
+    print("Not matched:")
+    print(still_missing[["district", "state", "stations"]].to_string(index=False))
+print("Matched with a different type:")
+print(mapping[mapping["method"] == "name only (type differs)"][["district", "ars", "stations"]].to_string(index=False))
+multiple = mapping.dropna(subset=["ars"]).groupby("ars")["district"].apply(list)
+print("Keys with more than one station name:", multiple[multiple.str.len() > 1].to_dict())
+
+districts.drop(columns="key").to_sql("districts", connection, if_exists="replace", index=False)
+mapping[["district", "state", "ars", "method", "stations"]].to_sql(
+    "district_mapping", connection, if_exists="replace", index=False
+)
+connection.close()
+print("\nSaved tables districts and district_mapping")

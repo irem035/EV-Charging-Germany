@@ -63,6 +63,68 @@ have the highest share: with fewer stations overall, fast chargers along main ro
 Absolute numbers mostly reflect population; charging points **per inhabitant and per electric car** follow in
 phase 3.
 
+## Findings (phase 3: per inhabitant and per electric car)
+
+Additional data:
+
+- **Population per district** on 31 Dec 2024 (Zensus 2022 basis): Destatis, Gemeindeverzeichnis table
+  `04-kreise.xlsx`, https://www.destatis.de (reproduction permitted with source)
+- **Cars and electric cars per registration district** on 1 January 2023–2026: Kraftfahrt-Bundesamt, table
+  FZ1 (sheet FZ1.2), https://www.kba.de
+
+### 5. Germany has 2.6 charging points per 1,000 inhabitants and 14.7 electric cars per point
+
+![Charging supply per federal state](docs/charts/states_per_capita.png)
+
+Electric cars (battery electric and plug-in hybrids) per public charging point: **Saarland 21.5** and
+Rhineland-Palatinate 19.0 have the most, i.e. the tightest supply; **Mecklenburg-Western Pomerania 9.0**, Berlin
+10.4 and Thuringia 10.5 the fewest. The east has few charging points per inhabitant but also few electric cars, so
+each point is shared by fewer cars. Hamburg has the most points per inhabitant (3.5).
+
+### 6. Districts with possible gaps
+
+![Electric cars per public charging point by district](docs/charts/evs_per_point_map.png)
+
+Most electric cars per charging point (districts with at least 2,000 electric cars, fleet districts left out):
+Germersheim 33.6, Hochtaunuskreis 33.3, Altenkirchen (Westerwald) 31.5, Wolfenbüttel 30.3, Munich (city) 29.8.
+Fewest: Heilbronn (city) 5.1, Vorpommern-Rügen 5.4, Heidelberg 5.8, Oder-Spree 5.8. All values:
+[docs/district_indicators.csv](docs/district_indicators.csv), [docs/state_indicators.csv](docs/state_indicators.csv).
+
+Many gaps are in commuter belts around big cities (Hochtaunuskreis near Frankfurt, Germersheim near Karlsruhe and
+Mannheim, Wolfenbüttel near Braunschweig). One explanation to check: many people there charge at home in their own
+garage, so fewer public points are needed.
+
+### 7. The 2024 dip in new stations matches the electric car market
+
+![Electric car stock change and new stations per year](docs/charts/evs_vs_stations_by_year.png)
+
+| Year | Change in BEV stock | New charging stations |
+|---|---|---|
+| 2023 | +395,228 | 23,737 |
+| 2024 | +242,501 (−39 %) | 19,818 (−17 %) |
+| 2025 | +382,145 (+58 %) | 20,364 (+3 %) |
+
+In 2024, after the federal purchase subsidy (Umweltbonus) ended in December 2023, the electric car stock grew by
+39 % less than in 2023, and 17 % fewer charging stations were built. With only three years this is a match in
+time, not proof of cause. Stock change = new registrations minus deregistrations.
+
+### Data quality when combining sources
+
+- **District reform:** Hanau left the Main-Kinzig-Kreis in 2026. The register and the KBA already list it
+  separately (that is the 401st district name), the population table (2024) does not. All sources are brought
+  to the 2024 boundaries; Hanau is counted with the Main-Kinzig-Kreis.
+- **Shared registration office:** the KBA counts Trier (city) and Landkreis Trier-Saarburg as one registration
+  district. Indicators per electric car are therefore computed for both together.
+- **Different spelling:** "Oldenburg (Oldb)" in the register, "Oldenburg (Oldenburg)" at Destatis.
+- **Matching:** district names in the register were matched by name **and** type (city or county), because
+  Munich, Karlsruhe, Rostock and others exist both as a city and as a county with the same name. All 401 names were
+  matched (400 automatically, Hanau manually).
+- **Fleet registrations:** cars are registered where their owner is based. Districts with carmakers or large
+  fleet and leasing companies have far more cars per inhabitant (Wolfsburg: 977 per 1,000, median 638) and
+  electric cars that are driven elsewhere. Ten districts with clearly more cars or electric cars per inhabitant
+  than the median (Wolfsburg, Ingolstadt, Wiesbaden, Euskirchen, Landkreis München and others) are flagged
+  and left out of the gap ranking.
+
 ## Data quality
 
 ### File format
@@ -98,8 +160,8 @@ Further notes:
   built from commissioning dates therefore misses stations that no longer exist (survivorship bias).
 - **Sites:** 57,464 stations share their coordinates and operator with another station. This is normal (several
   stations at one car park) and not an error, but analyses of coverage should count sites, not stations.
-- **401 district names** for 400 German districts: no spelling variants found; to be checked against the
-  official district list when population data is added.
+- **401 district names** for 400 districts in the 2024 population table: the 401st is Hanau, which became an
+  independent city in 2026 (see phase 3).
 
 Flags are stored per station in the table `station_flags`, so later analyses can exclude affected stations.
 
@@ -113,6 +175,8 @@ pip install -r requirements.txt
 python src/load_stations.py   # newest CSV in data/raw -> data/charging.db
 python src/data_quality.py    # quality checks -> docs/data_quality.csv, table station_flags
 python src/charts.py          # growth, power mix, map, federal states -> docs/charts
+python src/load_districts.py  # population (Destatis) and cars (KBA) per district, link to the register
+python src/indicators.py      # indicators per district and state -> docs/*_indicators.csv, charts
 ```
 
 Database `data/charging.db`:
@@ -123,6 +187,9 @@ Database `data/charging.db`:
 | `charge_points` | one row per charging point (long format): plug types, power, EVSE ID |
 | `station_flags` | station and failed quality check |
 | `load_info` | which file was loaded, encoding, header line |
+| `districts` | 400 districts: population, area, cars and electric cars 2023–2026, car unit |
+| `district_mapping` | district name in the register → 5-digit district key, with match method |
+| `district_indicators` / `unit_indicators` | indicators per district / per car unit, fleet flag |
 
 ## Plan
 
@@ -130,7 +197,7 @@ Database `data/charging.db`:
 |---|---|---|
 | 1. Data | robust loading (encoding, header, decimals), reshape charging points to long format, SQLite, data quality report | ✅ done |
 | 2. Understand | growth over time, normal vs. fast charging, map of Germany, federal states compared | ✅ done |
-| 3. Combine | population and registered electric vehicles per district: charging points per 1,000 inhabitants and per electric vehicle | supply indicators per district |
+| 3. Combine | population and registered electric vehicles per district: charging points per 1,000 inhabitants and per electric vehicle | ✅ done |
 | 4. Where to build next | gaps: areas far from the next fast charger, districts with many EVs but few charging points; clustering of district types; growth forecast per district | ranked list and map of gaps |
 
 ## Project structure
