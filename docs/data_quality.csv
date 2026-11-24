@@ -1,0 +1,13 @@
+check,stations,share_percent
+Power missing for a point,7362,6.18
+'Fast' station without any point above 22 kW,692,0.58
+Station power below its strongest point (-1 kW),132,0.11
+Station power above sum of its points (+1 kW),92,0.08
+Charging point above 400 kW,78,0.07
+Commissioned before 2009,19,0.02
+Coordinates missing or outside Germany,3,0.0
+Commissioning date missing,0,0.0
+Number of points differs from points listed,0,0.0
+'Normal' station with a point above 22 kW,0,0.0
+Plug type missing for a point,0,0.0
+Postcode not 5 digits,0,0.0
