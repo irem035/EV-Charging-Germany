@@ -108,6 +108,100 @@ In 2024, after the federal purchase subsidy (Umweltbonus) ended in December 2023
 39 % less than in 2023, and 17 % fewer charging stations were built. With only three years this is a match in
 time, not proof of cause. Stock change = new registrations minus deregistrations.
 
+## Findings (phase 4: where to build next)
+
+Additional data: all 10,957 municipalities with population, geographic centre and degree of urbanisation on
+31 Dec 2024, Destatis Gemeindeverzeichnis (`31122024_Auszug_GV.xlsx`).
+
+### 8. Distance is not the problem: 98 % live within 10 km of a high-power charger
+
+![Population within a given distance of the next charger](docs/charts/coverage_curve.png)
+
+For every municipality, the straight-line distance from its geographic centre to the next charger was computed
+with a nearest-neighbour search (BallTree, haversine distance).
+
+| Within | fast charger (> 22 kW) | high-power charger (≥ 150 kW) |
+|---|---|---|
+| 5 km | 92.4 % of the population | 88.4 % |
+| 10 km | 99.1 % | 98.0 % |
+| 15 km | 100.0 % | 99.8 % |
+
+Only three municipalities with at least 5,000 inhabitants have no high-power charger within 15 km, all in Lusatia
+and the Ore Mountains on the eastern border: Spremberg (16 km), Forst (Lausitz) (20 km), Altenberg (16 km).
+
+![Distance from every municipality to the next high-power charger](docs/charts/coverage_map.png)
+
+The remaining white spots are mostly small villages: the Eifel on the border with Belgium and Luxembourg,
+Lusatia, and parts of Mecklenburg-Western Pomerania and Brandenburg.
+
+### 9. Germany meets the EU minimum four times over, but big cities are falling behind
+
+The EU regulation AFIR (Regulation (EU) 2023/1804) asks every member state for at least **1.3 kW** of public
+charging power per battery electric car and **0.8 kW** per plug-in hybrid. Applied per district as a yardstick
+(it is a national target, not a district obligation):
+
+- Germany today: **14,699 MW** installed vs. **3,539 MW** benchmark, ratio **4.2**
+- 2028 (electric cars growing at each district's 2023–2026 rate, chargers at each district's build pace of the
+  last complete 12 months): 18,753 MW vs. 5,148 MW, ratio 3.6
+- No district falls below the EU minimum, today or in 2028.
+
+Because the minimum does not separate districts, a relative target is used: every district should reach at least
+the **median supply level** (3.9 × the AFIR benchmark, about 5 kW per battery electric car) in 2028. 194
+districts would fall short, together **3,677 MW**. The largest gaps are in big cities: **Munich** (only 1.06 × the
+EU minimum in 2028 at the current pace, 418 MW short of the median), Düsseldorf, Cologne, Bonn, Frankfurt.
+Munich may be affected by company car registrations as well (BMW). Results:
+[docs/district_demand.csv](docs/district_demand.csv).
+
+Missing power values of 10,338 charging points were filled with the median of the same station type
+(22 kW normal, 160 kW fast).
+
+### 10. Three district types (k-means)
+
+![District types and charging power per electric car](docs/charts/district_types.png)
+
+k-means on population density, share of people in densely populated municipalities, cars and electric cars per
+inhabitant (standardised; k chosen by silhouette score: k = 3, score 0.49) found three types:
+
+| Type | Districts | Inhabitants per km² (median) | Electric cars per 1,000 inh. | Charging kW per electric car |
+|---|---|---|---|---|
+| Cities | 82 | 1,527 | 20.2 | 5.2 |
+| Counties, many electric cars | 239 (99 % in the west) | 178 | 26.7 | 4.4 |
+| Counties, few electric cars | 68 (88 % in the east) | 103 | 12.0 | 7.5 |
+
+The model was not told about east and west; it found the split itself from electric cars per inhabitant.
+
+### 11. Priority ranking: where to build next
+
+![Where to build next: priority score per district](docs/charts/priority_map.png)
+
+Each district gets three percentiles (0 = best, 1 = largest gap), and the score is their mean:
+
+1. **Capacity gap 2028:** power missing to reach the median supply level, per 1,000 electric cars
+2. **Peer gap:** charging power per electric car compared with districts of the same type
+3. **Coverage gap:** share of the population more than 10 km from the next high-power charger
+
+| Rank | District | State | kW per electric car | Share > 10 km from HPC |
+|---|---|---|---|---|
+| 1 | Odenwaldkreis | Hesse | 1.6 | 19 % |
+| 2 | Calw | Baden-Württemberg | 1.5 | 9 % |
+| 3 | Kusel | Rhineland-Palatinate | 2.1 | 12 % |
+| 4 | Uelzen | Lower Saxony | 2.2 | 15 % |
+| 5 | Hameln-Pyrmont | Lower Saxony | 2.2 | 11 % |
+| 6 | Oldenburg (county) | Lower Saxony | 2.5 | 12 % |
+| 7 | Weilheim-Schongau | Bavaria | 3.0 | 29 % |
+| 8 | Biberach | Baden-Württemberg | 2.4 | 8 % |
+| 9 | Sigmaringen | Baden-Württemberg | 2.6 | 11 % |
+| 10 | Spree-Neiße | Brandenburg | 3.2 | 59 % |
+
+Full list: [docs/priorities.csv](docs/priorities.csv). The top of the list is dominated by **western rural
+counties with many electric cars but little public charging power**, i.e. places where electric cars are already
+common but the network has not kept up. Big cities have large absolute gaps but rank lower, because their
+coverage is good and they are compared with other cities.
+
+**Limitations:** the three signals are weighted equally (a choice, not a law of nature); straight-line distances
+from municipality centres underestimate real driving distances in large municipalities; home and workplace
+charging, which matters a lot in rural counties, is not in the data; growth rates from three years are uncertain.
+
 ### Data quality when combining sources
 
 - **District reform:** Hanau left the Main-Kinzig-Kreis in 2026. The register and the KBA already list it
@@ -124,6 +218,8 @@ time, not proof of cause. Stock change = new registrations minus deregistrations
   electric cars that are driven elsewhere. Ten districts with clearly more cars or electric cars per inhabitant
   than the median (Wolfsburg, Ingolstadt, Wiesbaden, Euskirchen, Landkreis München and others) are flagged
   and left out of the gap ranking.
+- **Placeholder coordinates:** the "Gemeinsames deutsch-luxemburgisches Hoheitsgebiet" (the jointly governed
+  border rivers, 0 inhabitants) has the coordinates 0/0 in the municipality list and is left out.
 
 ## Data quality
 
@@ -177,6 +273,9 @@ python src/data_quality.py    # quality checks -> docs/data_quality.csv, table s
 python src/charts.py          # growth, power mix, map, federal states -> docs/charts
 python src/load_districts.py  # population (Destatis) and cars (KBA) per district, link to the register
 python src/indicators.py      # indicators per district and state -> docs/*_indicators.csv, charts
+python src/coverage.py        # distance from every municipality to the next fast charger
+python src/demand.py          # AFIR benchmark and 2028 projection per district
+python src/priorities.py      # district types (k-means) and priority ranking
 ```
 
 Database `data/charging.db`:
@@ -190,6 +289,9 @@ Database `data/charging.db`:
 | `districts` | 400 districts: population, area, cars and electric cars 2023–2026, car unit |
 | `district_mapping` | district name in the register → 5-digit district key, with match method |
 | `district_indicators` / `unit_indicators` | indicators per district / per car unit, fleet flag |
+| `municipality_coverage` | every municipality: population, urbanisation, km to next fast / high-power charger |
+| `district_demand` | installed power, AFIR benchmark, 2028 projection, gap to the median supply level |
+| `district_types` / `priorities` | district type from k-means; priority score and rank |
 
 ## Plan
 
@@ -198,7 +300,7 @@ Database `data/charging.db`:
 | 1. Data | robust loading (encoding, header, decimals), reshape charging points to long format, SQLite, data quality report | ✅ done |
 | 2. Understand | growth over time, normal vs. fast charging, map of Germany, federal states compared | ✅ done |
 | 3. Combine | population and registered electric vehicles per district: charging points per 1,000 inhabitants and per electric vehicle | ✅ done |
-| 4. Where to build next | gaps: areas far from the next fast charger, districts with many EVs but few charging points; clustering of district types; growth forecast per district | ranked list and map of gaps |
+| 4. Where to build next | gaps: areas far from the next fast charger, districts with many EVs but few charging points; clustering of district types; growth forecast per district | ✅ done |
 
 ## Project structure
 
