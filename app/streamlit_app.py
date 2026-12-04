@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
+from streamlit_geolocation import streamlit_geolocation
 
 from logic import nearest_stations, route_url
 
@@ -67,21 +68,36 @@ find_tab, build_tab = st.tabs(["Find a charger", "Where to build next"])
 with find_tab:
     left, right = st.columns([1, 3])
     with left:
-        place = st.selectbox("Place", places["label"], index=0,
-                             help="Every German municipality; the search starts at its centre.")
+        start = st.radio("Search from", ["📍 My location", "A place"], horizontal=True)
+        if start == "A place":
+            place = st.selectbox("Place", places["label"], index=0,
+                                 help="Every German municipality; the search starts at its centre.")
+            origin = places.loc[places["label"] == place].iloc[0][["lat", "lon"]]
+        else:
+            st.caption("Tap the button and allow access to your location:")
+            position = streamlit_geolocation()
+            if position and position.get("latitude") is not None:
+                origin = pd.Series({"lat": position["latitude"], "lon": position["longitude"]})
+                st.caption(f"Your location (accuracy about {position.get('accuracy') or 0:.0f} m)")
+            else:
+                origin = None
         min_kw = st.select_slider("Minimum power (kW)", [0, 11, 22, 50, 150, 300], value=0,
                                   help="How fast the car charges. 11-22 kW: a few hours (while shopping or at "
                                        "night). 50 kW and more: fast charging, 20-40 minutes on a trip.")
         plug = st.selectbox("Plug", PLUG_CHOICES,
                             help="Most new electric cars use CCS for fast charging and Type 2 for normal charging.")
         limit = st.slider("Number of chargers", 5, 50, 15, help="How many of the nearest chargers are shown.")
-    origin = places.loc[places["label"] == place].iloc[0]
-    nearest = nearest_stations(stations, origin["lat"], origin["lon"], min_kw=min_kw,
-                               plug=None if plug == "any" else plug, limit=limit)
+    if origin is None:
+        nearest = stations.iloc[0:0].copy()
+    else:
+        nearest = nearest_stations(stations, origin["lat"], origin["lon"], min_kw=min_kw,
+                                   plug=None if plug == "any" else plug, limit=limit)
     nearest["route"] = [route_url(lat, lon) for lat, lon in zip(nearest["lat"], nearest["lon"])]
 
     with right:
-        if nearest.empty:
+        if origin is None:
+            st.info("Waiting for your location. If it does not work, choose \"A place\" instead.")
+        elif nearest.empty:
             st.warning("No charger matches these filters.")
         else:
             nearest["color"] = nearest["max_kw"].apply(
@@ -119,7 +135,7 @@ with find_tab:
         if "price" not in table:
             st.info("Prices are not in the charging station register. Since 2024, operators must publish ad-hoc "
                     "prices under the EU regulation AFIR (via Mobilithek); adding them is planned.")
-        st.caption("Distance as the crow flies from the centre of the municipality. Opening hours and payment "
+        st.caption("Distance as the crow flies from your location or the centre of the municipality. Opening hours and payment "
                    "as reported by the operator.")
 
 # ---------------------------------------------------------------- where to build next

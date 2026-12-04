@@ -298,7 +298,8 @@ Flags are stored per station in the table `station_flags`, so later analyses can
 
 `app/streamlit_app.py` has two tabs:
 
-- **Find a charger:** choose any of the 10,956 German municipalities, a minimum power and a plug type; the map and
+- **Find a charger:** search from your own location (GPS, the browser asks first) or any of the 10,956 German
+  municipalities, choose a minimum power and a plug type; the map and
   the table show the nearest public chargers with distance, operator, address, power, plugs, opening hours and
   whether bank cards are accepted. Clicking a charger (or the route link in the table) opens the directions in
   Google Maps; on a phone in the Google Maps app.

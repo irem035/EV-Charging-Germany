@@ -7,3 +7,4 @@ pyshp==3.1.11
 pyproj==3.8.0
 streamlit==1.68.0
 pydeck==0.9.3
+streamlit-geolocation==0.0.10
