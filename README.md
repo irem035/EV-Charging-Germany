@@ -19,9 +19,10 @@ population, registered cars and district boundaries, turned into a ranking of di
   least 75 % of 36 alternative weightings.
 - **The 2024 dip:** 17 % fewer new charging stations in 2024, at the same time as 39 % less electric car growth
   after the purchase subsidy ended.
-- **Interactive app:** find the nearest chargers for any German municipality, filtered by power and plug.
+- **Interactive app:** the nearest chargers around your own location (or any German town), filtered by power
+  and plug, each with a route button for Google Maps.
 
-![The app: nearest chargers with CCS in Stuttgart](docs/screenshots/app_find_charger.jpg)
+<img src="docs/screenshots/app_find_charger.jpg" alt="The app on a phone: chargers near the user in Stuttgart" width="320">
 
 **Skills shown:** messy official CSV files (encoding, header detection, wide-to-long), SQLite, data quality
 checks, joining four public sources with different district keys, geospatial nearest-neighbour search
@@ -299,10 +300,10 @@ Flags are stored per station in the table `station_flags`, so later analyses can
 `app/streamlit_app.py` has two tabs:
 
 - **Find a charger:** search from your own location (GPS, the browser asks first) or any of the 10,956 German
-  municipalities, choose a minimum power and a plug type; the map and
-  the table show the nearest public chargers with distance, operator, address, power, plugs, opening hours and
-  whether bank cards are accepted. Clicking a charger (or the route link in the table) opens the directions in
-  Google Maps; on a phone in the Google Maps app.
+  municipalities, optionally filtered by power and plug. The map and a list of cards show the nearest chargers
+  with distance, operator, address, power, plugs, number of charging points, opening hours and whether bank cards
+  are accepted. "Route" opens the directions in Google Maps (on a phone in the Google Maps app). Stations of one
+  operator at the same address are shown as one location (119,045 stations at about 65,000 locations).
 - **Where to build next:** the priority score as a district map with tooltips and the top 15.
 
 The app reads small files in `app/assets` (written by `src/export_app_data.py`), so it runs without the database.
@@ -319,8 +320,8 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-21 unit tests for the number parsing, the nearest-neighbour distances, the priority score and the app search
-(distances, filters, plug names, route link). They run on every push with GitHub Actions.
+22 unit tests for the number parsing, the nearest-neighbour distances, the priority score and the app search
+(distances, filters, plug names, route link, merging stations per location). They run on every push with GitHub Actions.
 
 ## How to run
 

@@ -62,3 +62,30 @@ def nearest_stations(stations, lat, lon, min_kw=0, plug=None, limit=20, max_km=N
 def route_url(lat, lon):
     """Google Maps link with directions to a point. On a phone it opens the Google Maps app if it is installed."""
     return f"https://www.google.com/maps/dir/?api=1&destination={lat:.5f},{lon:.5f}"
+
+
+def group_sites(stations):
+    """One row per site: stations of the same operator at the same address are merged.
+
+    Car parks often have several registered stations side by side; in a list of the nearest chargers they would
+    show up as duplicates. Per site: highest power, total charging points, all plugs, number of stations.
+    """
+    data = stations.copy()
+    data[["operator", "address", "city"]] = data[["operator", "address", "city"]].fillna("")
+    # Same operator, address and town = one site; without an address, the position (about 100 m) decides
+    no_address = data["address"].str.strip() == ""
+    data["_lat"] = data["lat"].round(3).where(no_address, 0)
+    data["_lon"] = data["lon"].round(3).where(no_address, 0)
+    # 'Konrad-Adenauer-Straße 10' and 'Konrad -Adenauer-Str. 10' are the same address
+    data["_address"] = (data["address"].str.lower().str.replace("ß", "ss")
+                        .str.replace(r"strasse\b", "str", regex=True)
+                        .str.replace(r"[^0-9a-zäöü]", "", regex=True))
+    keys = ["operator", "_address", "city", "_lat", "_lon"]
+    sites = data.groupby(keys, sort=False).agg(
+        station_id=("station_id", "first"), address=("address", "first"), lat=("lat", "mean"), lon=("lon", "mean"), max_kw=("max_kw", "max"),
+        n_points=("n_points", "sum"), stations=("station_id", "size"),
+        plugs=("plugs", lambda texts: ", ".join(sorted({p for text in texts.dropna() for p in text.split(", ") if p}))),
+        **{column: (column, "first") for column in data.columns
+           if column not in keys + ["station_id", "address", "lat", "lon", "max_kw", "n_points", "plugs"]},
+    ).reset_index().drop(columns=["_address", "_lat", "_lon"])
+    return sites

@@ -1,6 +1,6 @@
 """Write the small data files the web app needs (app/assets), so the app runs without the database.
 
-- stations.csv.gz:       one row per charging station with address, operator, power, plugs (BNetzA, CC BY 4.0)
+- stations.csv.gz:       one row per site (stations of one operator at one address) with address, operator, power, plugs (BNetzA, CC BY 4.0)
 - places.csv.gz:         every municipality with its centre, for the location search (Destatis)
 - districts.geojson:     district boundaries (BKG VG2500, dl-de/by-2-0) with the priority ranking
 
@@ -16,7 +16,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app"))
 import geo  # noqa: E402
-from logic import short_plugs  # noqa: E402
+from logic import group_sites, short_plugs  # noqa: E402
 
 DB_PATH = "data/charging.db"
 OUT_DIR = Path("app/assets")
@@ -43,8 +43,10 @@ stations["lat"] = stations["lat"].round(5)
 stations["lon"] = stations["lon"].round(5)
 columns = ["station_id", "operator", "station_type", "max_kw", "n_points", "plugs", "address", "postcode", "city",
            "lat", "lon", "payment", "opening_hours", "commissioned"]
-stations[columns].to_csv(OUT_DIR / "stations.csv.gz", index=False, compression="gzip")
-print(f"stations.csv.gz: {len(stations):,} stations")
+sites = group_sites(stations[columns])  # stations of one operator at one address become one site
+sites["lat"], sites["lon"] = sites["lat"].round(5), sites["lon"].round(5)
+sites.to_csv(OUT_DIR / "stations.csv.gz", index=False, compression="gzip")
+print(f"stations.csv.gz: {len(stations):,} stations at {len(sites):,} sites")
 
 # ---------------------------------------------------------------- places for the search box
 places = pd.read_sql("SELECT ags, ars, name, population, lat, lon FROM municipality_coverage", connection)

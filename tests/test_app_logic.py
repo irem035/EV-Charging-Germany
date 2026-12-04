@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from logic import haversine_km, nearest_stations, route_url, short_plugs
+from logic import group_sites, haversine_km, nearest_stations, route_url, short_plugs
 
 
 @pytest.fixture
@@ -66,3 +66,23 @@ def test_limit_must_be_positive(stations):
 def test_route_url_points_to_the_station():
     url = route_url(48.775556, 9.182778)
     assert url == "https://www.google.com/maps/dir/?api=1&destination=48.77556,9.18278"
+
+
+def test_group_sites_merges_stations_at_the_same_address():
+    stations = pd.DataFrame({
+        "station_id": [1, 2, 3],
+        "operator": ["A", "A", "B"],
+        "address": ["Hauptstraße 1", "Hauptstr. 1", "Hauptstraße 1"],
+        "city": ["X", "X", "X"],
+        "lat": [48.10001, 48.10002, 48.10001],
+        "lon": [9.0, 9.0, 9.0],
+        "max_kw": [22.0, 150.0, 11.0],
+        "n_points": [2, 4, 1],
+        "plugs": ["Type 2", "CCS", "Type 2"],
+    })
+    sites = group_sites(stations).set_index("operator")
+    assert len(sites) == 2  # different operators stay apart
+    assert sites.loc["A", "max_kw"] == 150.0
+    assert sites.loc["A", "n_points"] == 6
+    assert sites.loc["A", "stations"] == 2
+    assert sites.loc["A", "plugs"] == "CCS, Type 2"
