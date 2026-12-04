@@ -11,20 +11,18 @@ import sqlite3
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.neighbors import BallTree
+
+import geo
+from utils import german_number, nearest_km
 
 DB_PATH = "data/charging.db"
 CHART_DIR = "docs/charts"
 MUNICIPALITY_FILE = "data/raw/destatis_gemeinden_31122024.xlsx"
-EARTH_RADIUS_KM = 6371.0
 FAST_KW = 22  # fast charging by regulation: more than 22 kW
 HPC_KW = 150  # high-power charging, typical for charging stops on longer trips
 GAP_KM = 15  # a municipality counts as a gap if the next high-power charger is further away than this
 MIN_POPULATION_GAP_LIST = 5000  # list only municipalities with at least this many inhabitants
 
-
-def german_number(series):
-    return pd.to_numeric(series.astype(str).str.replace(",", ".", regex=False), errors="coerce")
 
 
 # ---------------------------------------------------------------- municipalities
@@ -57,12 +55,6 @@ stations = pd.read_sql(
     connection,
 )
 
-
-def nearest_km(targets, sources):
-    """Distance in km from every source point to the nearest target point (haversine on a sphere)."""
-    tree = BallTree(np.radians(targets[["lat", "lon"]].to_numpy()), metric="haversine")
-    distance, _ = tree.query(np.radians(sources[["lat", "lon"]].to_numpy()), k=1)
-    return distance[:, 0] * EARTH_RADIUS_KM
 
 
 fast = stations[stations["max_kw"] > FAST_KW]
@@ -105,19 +97,20 @@ plt.tight_layout()
 plt.savefig(f"{CHART_DIR}/coverage_curve.png", dpi=150)
 plt.close()
 
-fig, ax = plt.subplots(figsize=(8, 10))
+fig, ax = geo.base_map()
 ordered = municipalities.sort_values("km_to_hpc")  # far ones drawn last, on top
 points = ax.scatter(ordered["lon"], ordered["lat"], s=np.clip(ordered["population"] / 2000, 1, 60),
-                    c=ordered["km_to_hpc"].clip(upper=30), cmap="YlOrRd", vmin=0, vmax=30, linewidths=0)
-ax.scatter(hpc["lon"], hpc["lat"], s=0.15, color="#1f4e79", alpha=0.25,
+                    c=ordered["km_to_hpc"].clip(upper=30), cmap="YlOrRd", vmin=0, vmax=30, linewidths=0, zorder=2)
+ax.scatter(hpc["lon"], hpc["lat"], s=0.15, color="#1f4e79", alpha=0.25, zorder=2,
            label=f"high-power chargers (>= {HPC_KW} kW)")
 fig.colorbar(points, ax=ax, shrink=0.6, label="km to the next high-power charger (capped at 30)")
-ax.set_aspect(1.6)
-ax.set_xticks([])
-ax.set_yticks([])
-for side in ax.spines.values():
-    side.set_visible(False)
-ax.legend(loc="lower left", fontsize=8, markerscale=8)
+# The three towns are on the eastern border, so their names go to the left (inside the map)
+named = gaps.head(3)
+texts = [f"{name.split(',')[0].split('/')[0]} ({km:.0f} km)" for name, km in zip(named["name"], named["km_to_hpc"])]
+for (_, row), text, side in zip(named.iterrows(), texts,
+                                geo.label_sides(zip(named["lon"], named["lat"]), texts, prefer="left")):
+    geo.label(ax, row["lon"], row["lat"], text, side=side)
+ax.legend(loc="lower left", fontsize=8, markerscale=8, bbox_to_anchor=(0, 0.03))
 ax.set_title("Distance from every municipality to the next high-power charger\n(dot size = population)")
 plt.tight_layout()
 plt.savefig(f"{CHART_DIR}/coverage_map.png", dpi=150)

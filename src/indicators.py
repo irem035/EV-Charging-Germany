@@ -11,6 +11,8 @@ import sqlite3
 import matplotlib.pyplot as plt
 import pandas as pd
 
+import geo
+
 DB_PATH = "data/charging.db"
 CHART_DIR = "docs/charts"
 FAST_LIMIT_KW = 22
@@ -120,22 +122,18 @@ plt.tight_layout(rect=[0, 0, 1, 0.95])
 plt.savefig(f"{CHART_DIR}/states_per_capita.png", dpi=150)
 plt.close()
 
-# 2. Bubble map: electric cars per charging point per district
-fig, ax = plt.subplots(figsize=(8, 10))
-capped = units["evs_per_point"].clip(upper=40)
-bubbles = ax.scatter(units["lon"], units["lat"], s=units["evs"] / 150, c=capped, cmap="RdYlGn_r",
-                     vmin=5, vmax=40, alpha=0.8, edgecolors="grey", linewidths=0.3)
+# 2. Map: electric cars per charging point per district
+with sqlite3.connect(DB_PATH) as map_connection:
+    colors = geo.colors_by_car_unit(map_connection, units["evs_per_point"], "RdYlGn_r", 5, 40)
+fig, ax = geo.base_map()
+geo.draw(ax, "districts", edgecolor="white", linewidth=0.25, zorder=2, colors=colors)
 fleet = units[units["fleet_effect"]]
-ax.scatter(fleet["lon"], fleet["lat"], s=fleet["evs"] / 150, facecolors="none", edgecolors="black",
-           linewidths=1.2, label="many fleet registrations (left out of ranking)")
-ax.legend(loc="lower left", fontsize=8)
-fig.colorbar(bubbles, ax=ax, shrink=0.6, label="Electric cars per charging point (capped at 40)")
-ax.set_aspect(1.6)
-ax.set_xticks([])
-ax.set_yticks([])
-for side in ax.spines.values():
-    side.set_visible(False)
-ax.set_title("Electric cars per public charging point by district\n(bubble size = number of electric cars; red = many cars per point)")
+ax.scatter(fleet["lon"], fleet["lat"], s=60, marker="x", color="black", linewidths=1.2, zorder=5,
+           label="many fleet registrations (left out of ranking)")
+ax.legend(loc="lower left", fontsize=8, bbox_to_anchor=(0, 0.03))
+scale = plt.cm.ScalarMappable(cmap="RdYlGn_r", norm=plt.Normalize(5, 40))
+fig.colorbar(scale, ax=ax, shrink=0.6, label="Electric cars per public charging point (capped at 40)")
+ax.set_title("Electric cars per public charging point by district\n(red = many cars per point)")
 plt.tight_layout()
 plt.savefig(f"{CHART_DIR}/evs_per_point_map.png", dpi=150)
 plt.close()

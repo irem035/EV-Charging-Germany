@@ -12,6 +12,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from utils import german_number
+
 RAW_DIR = Path("data/raw")
 DB_PATH = "data/charging.db"
 HEADER_START = "Ladeeinrichtungs-ID"  # first column name; used to find the header row
@@ -57,10 +59,6 @@ def read_text(path):
     except UnicodeDecodeError:
         return raw.decode("latin-1"), "latin-1"
 
-
-def german_number(series):
-    """'48,442398' -> 48.442398; empty or invalid -> NaN."""
-    return pd.to_numeric(series.str.replace(",", ".", regex=False).str.strip(), errors="coerce")
 
 
 path = newest_raw_file()

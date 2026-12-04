@@ -1,0 +1,63 @@
+"""Tests for the search logic of the app (app/logic.py). They need no data."""
+
+import pandas as pd
+import pytest
+
+from logic import haversine_km, nearest_stations, short_plugs
+
+
+@pytest.fixture
+def stations():
+    # Three stations north of Stuttgart city centre (48.7758, 9.1829), about 1, 5 and 20 km away
+    return pd.DataFrame({
+        "station_id": [1, 2, 3],
+        "lat": [48.7848, 48.8208, 48.9558],
+        "lon": [9.1829, 9.1829, 9.1829],
+        "max_kw": [22.0, 150.0, 300.0],
+        "plugs": ["Type 2", "CCS, Type 2", "CCS"],
+    })
+
+
+def test_short_plugs():
+    text = "AC Typ 2 Steckdose, DC Fahrzeugkupplung Typ Combo 2 (CCS), AC Typ 2 Steckdose"
+    assert short_plugs(text) == ["CCS", "Type 2"]
+    assert short_plugs(None) == []
+    assert short_plugs("Unknown plug") == ["Unknown plug"]
+
+
+def test_haversine_same_point_is_zero():
+    assert haversine_km(48.0, 9.0, [48.0], [9.0])[0] == pytest.approx(0)
+
+
+def test_haversine_one_degree_latitude_is_about_111_km():
+    assert haversine_km(48.0, 9.0, [49.0], [9.0])[0] == pytest.approx(111.2, abs=0.2)
+
+
+def test_nearest_first(stations):
+    result = nearest_stations(stations, 48.7758, 9.1829)
+    assert result["station_id"].tolist() == [1, 2, 3]
+    assert result["km"].is_monotonic_increasing
+    assert result["km"].iloc[0] == pytest.approx(1.0, abs=0.05)
+
+
+def test_filter_by_power(stations):
+    assert nearest_stations(stations, 48.7758, 9.1829, min_kw=150)["station_id"].tolist() == [2, 3]
+
+
+def test_filter_by_plug(stations):
+    assert nearest_stations(stations, 48.7758, 9.1829, plug="CCS")["station_id"].tolist() == [2, 3]
+    assert nearest_stations(stations, 48.7758, 9.1829, plug="Type 2")["station_id"].tolist() == [1, 2]
+
+
+def test_limit_and_max_distance(stations):
+    assert len(nearest_stations(stations, 48.7758, 9.1829, limit=1)) == 1
+    assert nearest_stations(stations, 48.7758, 9.1829, max_km=10)["station_id"].tolist() == [1, 2]
+
+
+def test_no_match_gives_empty_table(stations):
+    assert nearest_stations(stations, 48.7758, 9.1829, plug="CHAdeMO").empty
+
+
+def test_limit_must_be_positive(stations):
+    with pytest.raises(ValueError):
+        nearest_stations(stations, 48.7758, 9.1829, limit=0)

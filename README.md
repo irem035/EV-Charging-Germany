@@ -1,18 +1,44 @@
 # EV Charging Germany
 
-**Where is public charging infrastructure for electric vehicles missing in Germany, and where should it be built next?**
+![tests](https://github.com/irem035/EV-Charging-Germany/actions/workflows/tests.yml/badge.svg)
+
+**Where is public charging infrastructure for electric vehicles missing in Germany, and where should it be built
+next?** An end-to-end data project: 119,000 charging stations from the official register, combined with
+population, registered cars and district boundaries, turned into a ranking of districts and an interactive map.
+
+## At a glance
+
+![Where to build next: priority score per district](docs/charts/priority_map.png)
+
+- **Distance is not the main problem:** 98 % of people live within 10 km of a high-power charger (150 kW or more).
+- **Capacity is:** Germany has four times the EU minimum charging power (AFIR), but at the current pace 194
+  districts will fall below the German median by 2028, together 3,677 MW short. The biggest absolute gaps are in
+  big cities (Munich, Düsseldorf, Cologne).
+- **Where to build next:** the ranking is led by western rural counties with many electric cars but little public
+  charging power: Odenwaldkreis, Calw, Kusel, Uelzen, Hameln-Pyrmont. Six of the top 10 stay in the top 10 in at
+  least 75 % of 36 alternative weightings.
+- **The 2024 dip:** 17 % fewer new charging stations in 2024, at the same time as 39 % less electric car growth
+  after the purchase subsidy ended.
+- **Interactive app:** find the nearest chargers for any German municipality, filtered by power and plug.
+
+![The app: nearest chargers with CCS in Stuttgart](docs/screenshots/app_find_charger.jpg)
+
+**Skills shown:** messy official CSV files (encoding, header detection, wide-to-long), SQLite, data quality
+checks, joining four public sources with different district keys, geospatial nearest-neighbour search
+(BallTree, haversine), k-means with silhouette score, a transparent scoring model with a sensitivity analysis,
+maps with official boundaries, a Streamlit app, unit tests and GitHub Actions.
 
 ## Data
 
-**Ladesäulenregister der Bundesnetzagentur** (register of public charging stations)
+| Source | Content | Licence |
+|---|---|---|
+| [Bundesnetzagentur, Ladesäulenregister](https://www.bundesnetzagentur.de/ladeinfrastruktur) | all reported public charging stations, status 12 Nov 2026 | CC BY 4.0 |
+| [Destatis, Gemeindeverzeichnis](https://www.destatis.de) | population per district and municipality, 31 Dec 2024 | reproduction permitted with source |
+| [Kraftfahrt-Bundesamt, FZ1](https://www.kba.de) | cars and electric cars per registration district, 1 Jan 2023–2026 | reproduction permitted with source |
+| [BKG, VG2500](https://gdz.bkg.bund.de) | boundaries of Germany, states and districts, 1 Jan 2026 | dl-de/by-2-0, © GeoBasis-DE / BKG 2026 |
 
-- File: `Ladesaeulenregister_BNetzA_2026-11-12.csv`, status 12 November 2026
-- Source: https://www.bundesnetzagentur.de/ladeinfrastruktur
-- Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
-- Contains only operators who have completed the notification procedure; the real number of public charging
-  stations is higher (stated in the file itself)
-
-Planned additional data: population and registered electric vehicles per district (Kreis).
+The register contains only operators who have completed the notification procedure; the real number of public
+charging stations is higher (stated in the file itself).
 
 ## First look (status 12 Nov 2026)
 
@@ -24,7 +50,7 @@ Planned additional data: population and registered electric vehicles per distric
 | New stations per year | 2021: 9,043 · 2022: 15,243 · 2023: 23,737 · 2024: 19,818 · 2025: 20,364 |
 | Most stations | North Rhine-Westphalia 23,139 · Bavaria 22,495 · Baden-Württemberg 19,312 |
 
-## Findings (phase 2)
+## Growth and power
 
 ### 1. Growth: strong until 2023, then a plateau
 
@@ -32,7 +58,7 @@ Planned additional data: population and registered electric vehicles per distric
 
 New stations per year: 2021: 9,043 · 2022: 15,243 · **2023: 23,737** · 2024: 19,818 · 2025: 20,364.
 After the record year 2023, fewer stations were added in 2024, and the number recovered only slightly in 2025.
-A possible reason to check in phase 3: the federal purchase subsidy for electric cars (Umweltbonus) ended in
+A possible reason (checked in finding 7): the federal purchase subsidy for electric cars (Umweltbonus) ended in
 December 2023, so fewer electric cars were registered in 2024. The last months of the register are probably
 incomplete because operators register new stations with a delay; comparing older register versions would show
 how large this delay is.
@@ -60,17 +86,13 @@ cities and the motorway network.
 Berlin (14 %) and Hamburg (15 %) have the lowest share of fast charging stations: in cities, many cars are
 charged slowly at the kerb. Saxony-Anhalt (43 %), Thuringia (41 %) and Mecklenburg-Western Pomerania (39 %)
 have the highest share: with fewer stations overall, fast chargers along main roads make up a larger part.
-Absolute numbers mostly reflect population; charging points **per inhabitant and per electric car** follow in
-phase 3.
+Absolute numbers mostly reflect population; charging points **per inhabitant and per electric car** follow
+below.
 
-## Findings (phase 3: per inhabitant and per electric car)
+## Supply per inhabitant and per electric car
 
-Additional data:
-
-- **Population per district** on 31 Dec 2024 (Zensus 2022 basis): Destatis, Gemeindeverzeichnis table
-  `04-kreise.xlsx`, https://www.destatis.de (reproduction permitted with source)
-- **Cars and electric cars per registration district** on 1 January 2023–2026: Kraftfahrt-Bundesamt, table
-  FZ1 (sheet FZ1.2), https://www.kba.de
+Population per district: Destatis `04-kreise.xlsx` (Zensus 2022 basis). Cars and electric cars: KBA table FZ1
+(sheet FZ1.2).
 
 ### 5. Germany has 2.6 charging points per 1,000 inhabitants and 14.7 electric cars per point
 
@@ -108,9 +130,9 @@ In 2024, after the federal purchase subsidy (Umweltbonus) ended in December 2023
 39 % less than in 2023, and 17 % fewer charging stations were built. With only three years this is a match in
 time, not proof of cause. Stock change = new registrations minus deregistrations.
 
-## Findings (phase 4: where to build next)
+## Where to build next
 
-Additional data: all 10,957 municipalities with population, geographic centre and degree of urbanisation on
+Data: all 10,957 municipalities with population, geographic centre and degree of urbanisation on
 31 Dec 2024, Destatis Gemeindeverzeichnis (`31122024_Auszug_GV.xlsx`).
 
 ### 8. Distance is not the problem: 98 % live within 10 km of a high-power charger
@@ -198,6 +220,17 @@ counties with many electric cars but little public charging power**, i.e. places
 common but the network has not kept up. Big cities have large absolute gaps but rank lower, because their
 coverage is good and they are compared with other cities.
 
+### 12. How stable is the ranking?
+
+![How often each district stays in the top 10](docs/charts/priority_stability.png)
+
+The equal weights are a choice, so the ranking was repeated with all 36 weightings in steps of 0.1 where each
+signal gets between 0.1 and 0.8 (`src/sensitivity.py`). On average **8.4 of the top 10 stay the same** (minimum 5).
+Odenwaldkreis, Calw, Kusel, Uelzen, Hameln-Pyrmont and Oldenburg are in the top 10 in at least 75 % of the
+weightings. Leaving out one signal shows what drives the result: without the capacity gap 8 of the top 10 remain,
+without the peer gap 7, but **without the coverage gap only 3**. The distance to the next high-power charger is
+therefore what separates the top districts. Results: [docs/priority_sensitivity.csv](docs/priority_sensitivity.csv).
+
 **Limitations:** the three signals are weighted equally (a choice, not a law of nature); straight-line distances
 from municipality centres underestimate real driving distances in large municipalities; home and workplace
 charging, which matters a lot in rural counties, is not in the data; growth rates from three years are uncertain.
@@ -257,9 +290,35 @@ Further notes:
 - **Sites:** 57,464 stations share their coordinates and operator with another station. This is normal (several
   stations at one car park) and not an error, but analyses of coverage should count sites, not stations.
 - **401 district names** for 400 districts in the 2024 population table: the 401st is Hanau, which became an
-  independent city in 2026 (see phase 3).
+  independent city in 2026 (see above).
 
 Flags are stored per station in the table `station_flags`, so later analyses can exclude affected stations.
+
+## Interactive app
+
+`app/streamlit_app.py` has two tabs:
+
+- **Find a charger:** choose any of the 10,956 German municipalities, a minimum power and a plug type; the map and
+  the table show the nearest public chargers with distance, operator, address, power, plugs, opening hours and
+  whether bank cards are accepted.
+- **Where to build next:** the priority score as a district map with tooltips and the top 15.
+
+The app reads small files in `app/assets` (written by `src/export_app_data.py`), so it runs without the database.
+The search logic is in `app/logic.py`, separate from the page, so it can be tested.
+
+**Prices** are not in the register. Since April 2024 the EU regulation AFIR requires operators to publish ad-hoc
+prices; in Germany these are collected on the Mobilithek as DATEX II data. The app already shows a price column if
+`app/assets/prices.csv` (columns `station_id`, `price`) exists; loading the Mobilithek feed is the next step.
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+20 unit tests for the number parsing, the nearest-neighbour distances, the priority score and the app search
+(distances, filters, plug names). They run on every push with GitHub Actions.
 
 ## How to run
 
@@ -267,6 +326,12 @@ Flags are stored per station in the table `station_flags`, so later analyses can
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+```
+
+Put the raw files into `data/raw` (register CSV, Destatis and KBA tables, and the VG2500 boundaries as
+`vg2500_01-01-2026.utm32s.shape.zip` from the BKG, unzipped to `data/raw/vg2500`). Then:
+
+```bash
 
 python src/load_stations.py   # newest CSV in data/raw -> data/charging.db
 python src/data_quality.py    # quality checks -> docs/data_quality.csv, table station_flags
@@ -276,6 +341,9 @@ python src/indicators.py      # indicators per district and state -> docs/*_indi
 python src/coverage.py        # distance from every municipality to the next fast charger
 python src/demand.py          # AFIR benchmark and 2028 projection per district
 python src/priorities.py      # district types (k-means) and priority ranking
+python src/sensitivity.py     # stability of the ranking under other weightings
+python src/export_app_data.py # small data files for the app -> app/assets
+streamlit run app/streamlit_app.py
 ```
 
 Database `data/charging.db`:
@@ -293,19 +361,17 @@ Database `data/charging.db`:
 | `district_demand` | installed power, AFIR benchmark, 2028 projection, gap to the median supply level |
 | `district_types` / `priorities` | district type from k-means; priority score and rank |
 
-## Plan
-
-| Phase | Content | Result |
-|---|---|---|
-| 1. Data | robust loading (encoding, header, decimals), reshape charging points to long format, SQLite, data quality report | ✅ done |
-| 2. Understand | growth over time, normal vs. fast charging, map of Germany, federal states compared | ✅ done |
-| 3. Combine | population and registered electric vehicles per district: charging points per 1,000 inhabitants and per electric vehicle | ✅ done |
-| 4. Where to build next | gaps: areas far from the next fast charger, districts with many EVs but few charging points; clustering of district types; growth forecast per district | ✅ done |
-
 ## Project structure
 
 ```
-data/   raw and processed data (not in Git)
-docs/   reports and charts
-src/    pipeline and analyses
+app/     Streamlit app, its search logic and data files
+data/    raw data and database (not in Git)
+docs/    charts, result tables, screenshots
+src/     pipeline and analyses (geo.py: boundaries and map helpers, utils.py: shared functions)
+tests/   unit tests
 ```
+
+## Licence
+
+Code: MIT (see [LICENSE](LICENSE)). Data: see the table under [Data](#data); charts and app files contain
+boundaries © GeoBasis-DE / BKG 2026 (dl-de/by-2-0) and data from the Bundesnetzagentur (CC BY 4.0).

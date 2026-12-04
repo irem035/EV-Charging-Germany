@@ -6,6 +6,8 @@ import sqlite3
 import matplotlib.pyplot as plt
 import pandas as pd
 
+import geo
+
 DB_PATH = "data/charging.db"
 CHART_DIR = "docs/charts"
 NORMAL_COLOR, FAST_COLOR = "#7fa7d1", "#c0392b"
@@ -91,19 +93,17 @@ print("Share of new points with 150 kW or more:",
 # ---------------------------------------------------------------- 3. map
 on_map = stations[~stations["station_id"].isin(bad_coordinates)]
 fig, (left, right) = plt.subplots(1, 2, figsize=(13, 8.5))
-hexes = left.hexbin(on_map["lon"], on_map["lat"], gridsize=70, bins="log", cmap="Blues", mincnt=1)
+hexes = left.hexbin(on_map["lon"], on_map["lat"], gridsize=70, bins="log", cmap="Blues", mincnt=1, zorder=2)
 left.set_title(f"All {len(on_map):,} stations (density)")
 fig.colorbar(hexes, ax=left, shrink=0.6, label="Stations per hexagon (log scale)")
 fast = on_map[on_map["station_type"] == "fast"]
-right.scatter(on_map["lon"], on_map["lat"], s=0.3, color="#d5d8dc")
-right.scatter(fast["lon"], fast["lat"], s=1.5, color=FAST_COLOR)
+right.scatter(on_map["lon"], on_map["lat"], s=0.3, color="#cacfd2", zorder=1)
+right.scatter(fast["lon"], fast["lat"], s=1.5, color=FAST_COLOR, zorder=2)
 right.set_title(f"{len(fast):,} fast charging stations (red)")
 for ax in (left, right):
-    ax.set_aspect(1.6)  # roughly corrects the map shape at German latitudes
-    ax.set_xticks([])
-    ax.set_yticks([])
-    for side in ax.spines.values():
-        side.set_visible(False)
+    geo.draw(ax, "country", facecolor="#f8f9f9", edgecolor="#566573", linewidth=0.8, zorder=0)
+    geo.draw(ax, "states", edgecolor="#808b96", linewidth=0.5, zorder=3)
+    geo.style(ax)
 fig.suptitle("Public charging stations in Germany (BNetzA register, 12 Nov 2026)", fontsize=13)
 plt.tight_layout(rect=[0, 0, 1, 0.94])  # leave room for the overall title
 plt.savefig(f"{CHART_DIR}/map.png", dpi=150)

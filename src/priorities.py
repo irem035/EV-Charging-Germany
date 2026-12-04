@@ -21,11 +21,15 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 
+import geo
+from utils import priority_score
+
 DB_PATH = "data/charging.db"
 CHART_DIR = "docs/charts"
 RANDOM_STATE = 42
 COVERAGE_KM = 10
 TOP_N = 15
+LABEL_N = 10  # districts named on the map
 
 connection = sqlite3.connect(DB_PATH)
 demand = pd.read_sql("SELECT * FROM district_demand", connection)
@@ -95,10 +99,12 @@ signals = {
     "peer_gap": data["peer_gap"],
     "coverage_gap": data["far_share"],
 }
-for name, values in signals.items():
-    data[f"{name}_pct"] = values.rank(pct=True)  # 1 = largest gap
-data["priority_score"] = data[[f"{name}_pct" for name in signals]].mean(axis=1)
-data = data.sort_values("priority_score", ascending=False)
+data["priority_score"], percentiles = priority_score(signals)  # equal weights; see sensitivity.py
+for name in signals:
+    data[f"{name}_pct"] = percentiles[name]  # 1 = largest gap
+# Equal scores are ordered by name, so the ranking does not depend on tiny rounding differences
+data["priority_score"] = data["priority_score"].round(10)
+data = data.sort_values(["priority_score", "unit_name"], ascending=[False, True])
 data["priority_rank"] = range(1, len(data) + 1)
 
 show = ["priority_rank", "unit_name", "state", "type", "priority_score", "kw_per_ev", "afir_ratio_projected",
@@ -129,19 +135,17 @@ plt.tight_layout()
 plt.savefig(f"{CHART_DIR}/district_types.png", dpi=150)
 plt.close()
 
-fig, ax = plt.subplots(figsize=(8, 10))
-dots = ax.scatter(data["lon"], data["lat"], s=np.clip(data["evs"] / 150, 8, 400), c=data["priority_score"],
-                  cmap="RdYlGn_r", vmin=0.2, vmax=0.9, alpha=0.85, edgecolors="grey", linewidths=0.3)
-for _, row in data.head(TOP_N).iterrows():
-    ax.annotate(f"{row['priority_rank']}", (row["lon"], row["lat"]), fontsize=8, fontweight="bold",
-                ha="center", va="center")
-fig.colorbar(dots, ax=ax, shrink=0.6, label="Priority score (higher = build here first)")
-ax.set_aspect(1.6)
-ax.set_xticks([])
-ax.set_yticks([])
-for side in ax.spines.values():
-    side.set_visible(False)
-ax.set_title(f"Where to build next: priority score per district\n(numbers = top {TOP_N}; bubble size = electric cars)")
+with sqlite3.connect(DB_PATH) as map_connection:
+    colors = geo.colors_by_car_unit(map_connection, data.set_index("car_unit")["priority_score"], "RdYlGn_r", 0.2, 0.9)
+fig, ax = geo.base_map(figsize=(8.5, 10.5))
+geo.draw(ax, "districts", facecolor="#e5e8e8", edgecolor="white", linewidth=0.25, zorder=2, colors=colors)
+top = data.head(LABEL_N)
+texts = [f"{rank}. {name}" for rank, name in zip(top["priority_rank"], top["unit_name"])]
+for (_, row), text, side in zip(top.iterrows(), texts, geo.label_sides(zip(top["lon"], top["lat"]), texts)):
+    geo.label(ax, row["lon"], row["lat"], text, side=side)
+scale = plt.cm.ScalarMappable(cmap="RdYlGn_r", norm=plt.Normalize(0.2, 0.9))
+fig.colorbar(scale, ax=ax, shrink=0.6, label="Priority score (higher = build here first)")
+ax.set_title(f"Where to build next: priority score per district\n(top {LABEL_N} named; grey = fleet districts, not ranked)")
 plt.tight_layout()
 plt.savefig(f"{CHART_DIR}/priority_map.png", dpi=150)
 plt.close()
