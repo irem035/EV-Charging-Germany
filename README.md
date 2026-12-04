@@ -297,7 +297,8 @@ Flags are stored per station in the table `station_flags`, so later analyses can
 
 ## Interactive app
 
-`app/streamlit_app.py` has two tabs:
+`app/streamlit_app.py` has two tabs. The app is for users in Germany, so its screen texts are in German
+(code and documentation in English):
 
 - **Find a charger:** search from your own location (GPS, the browser asks first) or any of the 10,956 German
   municipalities, optionally filtered by power and plug. The map and a list of cards show the nearest chargers

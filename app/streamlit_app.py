@@ -17,15 +17,20 @@ from streamlit_geolocation import streamlit_geolocation
 from logic import nearest_stations, route_url
 
 ASSETS = Path(__file__).parent / "assets"
-HOURS = {"247": "24/7", "Keine Angabe": "", "Eingeschränkt": "limited hours"}
-POWER_CHOICES = {"Any power": 0, "11+ kW": 11, "22+ kW": 22, "50+ kW": 50, "150+ kW": 150}
-PLUG_CHOICES = ["Any plug", "CCS", "Type 2", "Type 2 cable", "CHAdeMO", "Schuko", "MCS"]
+# The app is for people in Germany, so everything shown on screen is in German.
+HOURS = {"247": "24/7", "Keine Angabe": "", "Eingeschränkt": "eingeschränkt geöffnet"}
+POWER_CHOICES = {"Alle": 0, "ab 11 kW": 11, "ab 22 kW": 22, "ab 50 kW": 50, "ab 150 kW": 150}
+PLUG_CHOICES = [None, "CCS", "Type 2", "Type 2 cable", "CHAdeMO", "Schuko", "MCS"]
+PLUG_NAMES = {None: "Alle Stecker", "Type 2": "Typ 2", "Type 2 cable": "Typ 2 mit Kabel", "Type 1": "Typ 1",
+              "CEE 3-pin": "CEE 3-polig", "CEE 5-pin": "CEE 5-polig"}
+TYPE_NAMES = {"Cities": "Städte", "Counties, many electric cars": "Landkreise, viele E-Autos",
+              "Counties, few electric cars": "Landkreise, wenige E-Autos", "Counties, medium": "Landkreise, mittel"}
 SPEEDS = [  # (from kW, label, colour) – the same colours on the map and in the list
-    (150, "Ultra fast", "#0f766e"),
-    (23, "Fast", "#14b8a6"),
+    (150, "Ultraschnell", "#0f766e"),
+    (23, "Schnell", "#14b8a6"),
     (0, "Normal", "#94a3b8"),
 ]
-SOURCES = ("Data: Bundesnetzagentur (CC BY 4.0), Destatis, KBA · Boundaries: © GeoBasis-DE / BKG 2026 "
+SOURCES = ("Daten: Bundesnetzagentur (CC BY 4.0), Destatis, KBA · Grenzen: © GeoBasis-DE / BKG 2026 "
            "(dl-de/by-2-0)")
 STYLE = """
 <style>
@@ -49,7 +54,7 @@ p.subtitle {color: #6b7280; margin: 0 0 1rem 0;}
 </style>
 """
 
-st.set_page_config(page_title="EV charging in Germany", layout="centered")
+st.set_page_config(page_title="Laden in der Nähe", layout="centered")
 st.markdown(STYLE, unsafe_allow_html=True)
 
 
@@ -101,22 +106,33 @@ def rgb(color):
     return [int(color[i:i + 2], 16) for i in (1, 3, 5)]
 
 
+def german(number, decimals=1):
+    """0.25 -> '0,3' (German decimal comma)."""
+    return f"{number:,.{decimals}f}".replace(",", " ").replace(".", ",").replace(" ", ".")
+
+
+def plug_name(plug):
+    return PLUG_NAMES.get(plug, plug)
+
+
 def card(row, chosen=False):
     """One charger as a card: distance, operator, address, power, plugs and a route button."""
     label, color = speed(row["max_kw"])
-    chips = [f'<span class="power" style="background:{color}">{row["max_kw"]:g} kW · {label}</span>']
-    chips += [f"<span>{escape(plug)}</span>" for plug in str(row["plugs"]).split(", ") if plug and plug != "nan"]
+    kw = german(row["max_kw"], 0 if float(row["max_kw"]).is_integer() else 1)
+    chips = [f'<span class="power" style="background:{color}">{kw} kW · {label}</span>']
+    chips += [f"<span>{escape(plug_name(plug))}</span>" for plug in str(row["plugs"]).split(", ")
+              if plug and plug != "nan"]
     if row["n_points"] > 1:
-        chips.append(f"<span>{row['n_points']:.0f} points</span>")
+        chips.append(f"<span>{row['n_points']:.0f} Ladepunkte</span>")
     if row["opening_hours"]:
         chips.append(f"<span>{row['opening_hours']}</span>")
     if row["card"]:
-        chips.append("<span>bank card</span>")
+        chips.append("<span>Bankkarte</span>")
     if "price" in row and pd.notna(row["price"]):
         chips.append(f"<span>{escape(str(row['price']))}</span>")
     return f"""
 <div class="card{' chosen' if chosen else ''}">
-  <div class="km">{row['km']:.1f}<small>km</small></div>
+  <div class="km">{german(row['km'])}<small>km</small></div>
   <div class="info">
     <div class="operator">{escape(str(row['operator']))}</div>
     <div class="address">{escape(str(row['address']))}, {escape(str(row['city']))}</div>
@@ -129,16 +145,16 @@ def card(row, chosen=False):
 stations = load_stations(version("stations.csv.gz"))
 places = load_places(version("places.csv.gz"))
 
-st.markdown('<h1 class="title">Charge nearby</h1>', unsafe_allow_html=True)
-find_tab, build_tab = st.tabs(["Find a charger", "Where to build next"])
+st.markdown('<h1 class="title">Laden in der Nähe</h1>', unsafe_allow_html=True)
+find_tab, build_tab = st.tabs(["Ladesäule finden", "Wo fehlen Ladesäulen?"])
 
 # ---------------------------------------------------------------- find the nearest chargers
 with find_tab:
-    start = st.segmented_control("Search from", ["My location", "Place"], default="My location",
+    start = st.segmented_control("Suche ab", ["Mein Standort", "Ort"], default="Mein Standort",
                                  label_visibility="collapsed")
     origin = None
-    if start == "Place":
-        place = st.selectbox("Place", places["label"], index=None, placeholder="Town or city, e.g. Stuttgart",
+    if start == "Ort":
+        place = st.selectbox("Ort", places["label"], index=None, placeholder="Stadt oder Gemeinde, z. B. Stuttgart",
                              label_visibility="collapsed")
         if place:
             origin = places.loc[places["label"] == place].iloc[0][["lat", "lon"]]
@@ -148,25 +164,26 @@ with find_tab:
             position = streamlit_geolocation()
         if position and position.get("latitude") is not None:
             origin = pd.Series({"lat": position["latitude"], "lon": position["longitude"]})
-            text.caption(f"Your location (± {position.get('accuracy') or 0:.0f} m)")
+            text.caption(f"Dein Standort (± {position.get('accuracy') or 0:.0f} m)")
         else:
-            text.caption("Use my location")
+            text.caption("Meinen Standort verwenden")
 
-    with st.expander("Filters"):
-        min_kw = POWER_CHOICES[st.segmented_control("Power", list(POWER_CHOICES), default="Any power",
-                                                    help="11-22 kW: a few hours (shopping, overnight). "
-                                                         "50 kW and more: fast charging on a trip.")
-                               or "Any power"]
-        plug = st.selectbox("Plug", PLUG_CHOICES, help="Most new electric cars: CCS for fast, Type 2 for normal.")
-        limit = st.segmented_control("Show", [10, 20, 50], default=10, format_func=lambda n: f"{n} nearest") or 10
+    with st.expander("Filter"):
+        min_kw = POWER_CHOICES[st.segmented_control("Leistung", list(POWER_CHOICES), default="Alle",
+                                                    help="11–22 kW: einige Stunden (beim Einkaufen, über Nacht). "
+                                                         "Ab 50 kW: Schnellladen, etwa 20–40 Minuten unterwegs.")
+                               or "Alle"]
+        plug = st.selectbox("Stecker", PLUG_CHOICES, format_func=plug_name,
+                            help="Die meisten neuen E-Autos: CCS zum Schnellladen, Typ 2 zum normalen Laden.")
+        limit = st.segmented_control("Anzeigen", [10, 20, 50], default=10,
+                                     format_func=lambda n: f"{n} nächste") or 10
 
     if origin is None:
-        st.info("Tap the location button to search around you, or choose a place.")
+        st.info("Tippe auf den Standort-Knopf, um in deiner Nähe zu suchen, oder wähle einen Ort.")
     else:
-        nearest = nearest_stations(stations, origin["lat"], origin["lon"], min_kw=min_kw,
-                                   plug=None if plug == "Any plug" else plug, limit=limit)
+        nearest = nearest_stations(stations, origin["lat"], origin["lon"], min_kw=min_kw, plug=plug, limit=limit)
         if nearest.empty:
-            st.warning("No charger matches these filters.")
+            st.warning("Keine Ladesäule passt zu diesen Filtern.")
         else:
             nearest["color"] = nearest["max_kw"].map(lambda kw: rgb(speed(kw)[1]))
             layers = [
@@ -181,14 +198,14 @@ with find_tab:
             farthest = nearest["km"].max()
             view = pdk.ViewState(latitude=origin["lat"], longitude=origin["lon"],
                                  zoom=14 if farthest < 1.5 else 13 if farthest < 3 else 11 if farthest < 15 else 9)
-            tooltip = {"text": "{operator}\n{max_kw} kW · {plugs}"}
+            tooltip = {"text": "{operator}\n{max_kw} kW"}
             event = st.pydeck_chart(pdk.Deck(layers=layers, initial_view_state=view, map_style="light",
                                              tooltip=tooltip),
                                     height=330, on_select="rerun", selection_mode="single-object",
                                     key="charger_map")
             legend = "".join(f'<span style="background:{color}"></span>{label}' for _, label, color in SPEEDS)
             st.markdown(f'<div class="legend" style="font-size:.8rem;color:#6b7280">{legend}'
-                        f'<span style="background:#2563eb"></span>You</div>', unsafe_allow_html=True)
+                        f'<span style="background:#2563eb"></span>Du</div>', unsafe_allow_html=True)
 
             chosen = event.selection.get("objects", {}).get("stations", []) if event else []
             chosen_id = chosen[0]["station_id"] if chosen else None
@@ -198,31 +215,35 @@ with find_tab:
             st.markdown("".join(card(row, row["station_id"] == chosen_id) for _, row in nearest.iterrows()),
                         unsafe_allow_html=True)
             if "price" not in nearest:
-                st.caption("Prices are not in the register yet. Operators must publish them under the EU "
-                           "regulation AFIR; adding them is planned.")
-            st.caption("Distance as the crow flies. Opening hours and payment as reported by the operator.")
+                st.caption("Preise stehen noch nicht im Ladesäulenregister. Betreiber müssen sie nach der "
+                           "EU-Verordnung AFIR veröffentlichen; sie kommen in einer späteren Version dazu.")
+            st.caption("Entfernung in Luftlinie. Öffnungszeiten und Bezahlung laut Angabe der Betreiber.")
 
 # ---------------------------------------------------------------- where to build next
 with build_tab:
-    st.markdown("Where are new chargers needed most? Each district gets a priority score from three gaps: "
-                "charging power missing for 2028, power per electric car compared with similar districts, and "
-                "people living more than 10 km from a fast charger. **Red = build here first**; grey districts "
-                "have many fleet registrations and are not ranked.")
+    st.markdown("Wo werden neue Ladesäulen am dringendsten gebraucht? Jeder Kreis bekommt eine Priorität aus "
+                "drei Lücken: fehlende Ladeleistung bis 2028, Leistung pro E-Auto im Vergleich mit ähnlichen "
+                "Kreisen und Anteil der Menschen, die mehr als 10 km von der nächsten Schnellladesäule entfernt "
+                "wohnen. **Rot = hier zuerst bauen.** Graue Kreise haben viele Firmenzulassungen und werden nicht "
+                "bewertet.")
     districts = load_districts(version("districts.geojson"))
     ranking = pd.DataFrame([f["properties"] for f in districts["features"] if f["properties"].get("score") is not None])
     ranked = ranking["unit_name"].nunique()
     layer = pdk.Layer("GeoJsonLayer", districts, get_fill_color="properties.color", get_line_color=[255, 255, 255],
                       line_width_min_pixels=0.5, pickable=True)
-    tooltip = {"html": "<b>{name}</b><br>Rank {rank} of " + str(ranked) + "<br>Score {score}"
-                       "<br>kW per electric car {kw_per_ev}<br>Share of people &gt; 10 km from a fast charger "
-                       "{far_share}"}
+    tooltip = {"html": "<b>{name}</b><br>Platz {rank} von " + str(ranked) + "<br>Priorität {score}"
+                       "<br>kW pro E-Auto {kw_per_ev}<br>Anteil &gt; 10 km bis zur Schnellladesäule {far_share}"}
     st.pydeck_chart(pdk.Deck(layers=[layer], initial_view_state=pdk.ViewState(latitude=51.15, longitude=10.4,
                                                                               zoom=4.9),
                              map_style="light", tooltip=tooltip), height=520)
     top = ranking.drop_duplicates("unit_name").sort_values("rank").head(15)
-    st.dataframe(top[["rank", "unit_name", "type", "score", "kw_per_ev", "far_share"]].rename(columns={
-        "rank": "Rank", "unit_name": "District", "type": "District type", "score": "Score",
-        "kw_per_ev": "kW per electric car", "far_share": "Share > 10 km from fast charger"}),
-        hide_index=True, width="stretch")
+    top = top.assign(type=top["type"].map(TYPE_NAMES).fillna(top["type"]), far_share=100 * top["far_share"])
+    st.markdown("**Die 15 Kreise mit der höchsten Priorität**")
+    st.dataframe(top[["rank", "unit_name", "type", "score", "kw_per_ev", "far_share"]], hide_index=True,
+                 width="stretch", column_config={
+                     "rank": "Platz", "unit_name": "Kreis", "type": "Kreistyp",
+                     "score": st.column_config.NumberColumn("Priorität", format="%.2f"),
+                     "kw_per_ev": st.column_config.NumberColumn("kW pro E-Auto", format="%.1f"),
+                     "far_share": st.column_config.NumberColumn("> 10 km bis Schnelllader", format="%.0f %%")})
 
 st.markdown(f'<p style="font-size:.7rem;color:#9ca3af;margin-top:2rem">{SOURCES}</p>', unsafe_allow_html=True)
