@@ -74,7 +74,6 @@ with find_tab:
                                  help="Every German municipality; the search starts at its centre.")
             origin = places.loc[places["label"] == place].iloc[0][["lat", "lon"]]
         else:
-            st.caption("Tap the button and allow access to your location:")
             position = streamlit_geolocation()
             if position and position.get("latitude") is not None:
                 origin = pd.Series({"lat": position["latitude"], "lon": position["longitude"]})
@@ -96,7 +95,7 @@ with find_tab:
 
     with right:
         if origin is None:
-            st.info("Waiting for your location. If it does not work, choose \"A place\" instead.")
+            st.info("📍 Tap the location button on the left, or choose \"A place\".")
         elif nearest.empty:
             st.warning("No charger matches these filters.")
         else:
