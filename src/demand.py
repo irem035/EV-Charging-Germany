@@ -1,11 +1,11 @@
-"""Phase 4, step 2: is there enough charging power for the electric cars, today and in 2028?
+"""Phase 4, Schritt 2: Gibt es genug Ladeleistung für die E-Autos, heute und 2028?
 
-Benchmark: the EU Alternative Fuels Infrastructure Regulation (AFIR, Regulation (EU) 2023/1804) requires each
-member state to provide public charging power of at least 1.3 kW per registered battery electric car and
-0.8 kW per plug-in hybrid. AFIR applies to the whole country; here it is used per district as a yardstick,
-not as a legal obligation.
+Maßstab: Die EU-Verordnung über die Infrastruktur für alternative Kraftstoffe (AFIR, Verordnung (EU) 2023/1804)
+verlangt von jedem Mitgliedstaat öffentliche Ladeleistung von mindestens 1,3 kW pro zugelassenem Batterie-E-Auto
+und 0,8 kW pro Plug-in-Hybrid. AFIR gilt für das ganze Land; hier dient sie pro Kreis als Vergleichsmaßstab,
+nicht als gesetzliche Pflicht.
 
-Results: table district_demand, docs/district_demand.csv
+Ergebnisse: Tabelle district_demand, docs/district_demand.csv
 """
 
 import sqlite3
@@ -13,10 +13,10 @@ import sqlite3
 import pandas as pd
 
 DB_PATH = "data/charging.db"
-KW_PER_BEV, KW_PER_PHEV = 1.3, 0.8  # AFIR fleet-based targets
+KW_PER_BEV, KW_PER_PHEV = 1.3, 0.8  # AFIR-Ziele pro zugelassenem Fahrzeug
 PROJECTION_YEAR = 2028
-MAX_YEARLY_GROWTH = 0.6  # cap the growth rate, so small districts with few cars do not explode
-REPORTING_LAG_MONTHS = 6  # the newest months of the register are incomplete (see phase 2)
+MAX_YEARLY_GROWTH = 0.6  # Wachstumsrate begrenzen, damit kleine Kreise mit wenigen Autos nicht explodieren
+REPORTING_LAG_MONTHS = 6  # die neuesten Monate im Register sind unvollständig (siehe Phase 2)
 
 connection = sqlite3.connect(DB_PATH)
 units = pd.read_sql("SELECT * FROM unit_indicators", connection)
@@ -32,13 +32,13 @@ points = pd.read_sql(
     connection,
 )
 
-# 10,338 points have no power value: use the median power of points at the same station type instead
+# 10.338 Ladepunkte haben keine Leistung: stattdessen der Median der Punkte desselben Säulentyps
 median_kw = points.groupby("station_type")["power_kw"].median()
 points["power_imputed"] = points["power_kw"].isna()
 points["power_kw"] = points["power_kw"].fillna(points["station_type"].map(median_kw))
 print("Median power used for missing values:", median_kw.to_dict(), "| imputed points:", points["power_imputed"].sum())
 
-# Installed power today and how fast it grew in the last complete 12 months (before the reporting lag)
+# Installierte Leistung heute und wie schnell sie in den letzten vollständigen 12 Monaten wuchs (vor dem Meldeverzug)
 points["commissioned"] = pd.to_datetime(points["commissioned"])
 latest = points["commissioned"].max()
 window_end = latest - pd.DateOffset(months=REPORTING_LAG_MONTHS)
@@ -54,17 +54,17 @@ units = units.merge(power, left_on="car_unit", right_index=True, how="left")
 first = districts.drop_duplicates("car_unit").set_index("car_unit")[["bev_2023", "phev_2023"]]
 units = units.merge(first, left_on="car_unit", right_index=True, how="left")
 
-# ---------------------------------------------------------------- demand today (1 January 2026)
+# ---------------------------------------------------------------- Bedarf heute (1. Januar 2026)
 units["required_kw"] = KW_PER_BEV * units["bev"] + KW_PER_PHEV * units["phev"]
-units["afir_ratio"] = units["installed_kw"] / units["required_kw"]  # >= 1 means the benchmark is met
+units["afir_ratio"] = units["installed_kw"] / units["required_kw"]  # >= 1 heißt: Maßstab erfüllt
 
-# ---------------------------------------------------------------- projection to 1 January 2028
-# Growth per year from 2023 to 2026 (3 years), capped; plug-in hybrids are assumed to stay constant
+# ---------------------------------------------------------------- Prognose für 1. Januar 2028
+# Wachstum pro Jahr von 2023 bis 2026 (3 Jahre), begrenzt; Plug-in-Hybride bleiben laut Annahme gleich
 years_ahead = PROJECTION_YEAR - 2026
 units["bev_growth_per_year"] = ((units["bev"] / units["bev_2023"]) ** (1 / 3) - 1).clip(upper=MAX_YEARLY_GROWTH)
 units["bev_projected"] = units["bev"] * (1 + units["bev_growth_per_year"]) ** years_ahead
 units["required_kw_projected"] = KW_PER_BEV * units["bev_projected"] + KW_PER_PHEV * units["phev"]
-# Installed power in 2028 if the district keeps building at its recent pace (Nov 2026 -> Jan 2028 ~ 1.1 years)
+# Installierte Leistung 2028, wenn der Kreis im bisherigen Tempo weiterbaut (Nov. 2026 -> Jan. 2028 ~ 1,1 Jahre)
 build_years = (pd.Timestamp(f"{PROJECTION_YEAR}-01-01") - latest).days / 365.25
 units["installed_kw_projected"] = units["installed_kw"] + units["added_kw_per_year"] * build_years
 units["afir_ratio_projected"] = units["installed_kw_projected"] / units["required_kw_projected"]
@@ -81,12 +81,12 @@ ranked = units[~units["fleet_effect"].astype(bool)]
 print(f"\nDistricts (without fleet districts) below the AFIR benchmark today: {(ranked['afir_ratio'] < 1).sum()}, "
       f"in {PROJECTION_YEAR} at current pace: {(ranked['afir_ratio_projected'] < 1).sum()}")
 
-# Germany is far above the EU minimum everywhere, so the minimum cannot tell where to build next.
-# Relative target instead: every district should reach at least the median supply level of all districts
-# (installed power per AFIR-weighted demand) in 2028.
+# Deutschland liegt überall weit über dem EU-Minimum, deshalb zeigt das Minimum nicht, wo gebaut werden sollte.
+# Stattdessen ein relatives Ziel: Jeder Kreis soll 2028 mindestens das mittlere Versorgungsniveau aller Kreise
+# erreichen (installierte Leistung pro AFIR-gewichtetem Bedarf).
 median_ratio = ranked["afir_ratio_projected"].median()
 units["kw_to_median_projected"] = (median_ratio * units["required_kw_projected"] - units["installed_kw_projected"]).clip(lower=0)
-units.loc[units["fleet_effect"].astype(bool), "kw_to_median_projected"] = None  # not comparable
+units.loc[units["fleet_effect"].astype(bool), "kw_to_median_projected"] = None  # nicht vergleichbar
 units["kw_to_median_per_1000_evs"] = 1000 * units["kw_to_median_projected"] / (units["bev_projected"] + units["phev"])
 print(f"Median supply level {PROJECTION_YEAR}: {median_ratio:.2f} x the AFIR benchmark "
       f"(= {median_ratio * KW_PER_BEV:.1f} kW per battery electric car)")

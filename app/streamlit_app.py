@@ -1,7 +1,7 @@
-"""Interactive map: find the nearest public chargers, and see where new chargers are needed most.
+"""Interaktive Karte: die nächsten öffentlichen Ladesäulen finden und sehen, wo neue am dringendsten fehlen.
 
-Run:  streamlit run app/streamlit_app.py
-Data: app/assets (written by src/export_app_data.py)
+Starten:  streamlit run app/streamlit_app.py
+Daten:    app/assets (erzeugt von src/export_app_data.py)
 """
 
 import json
@@ -17,7 +17,7 @@ from streamlit_geolocation import streamlit_geolocation
 from logic import nearest_stations, route_url
 
 ASSETS = Path(__file__).parent / "assets"
-# The app is for people in Germany, so everything shown on screen is in German.
+# Die App ist für Menschen in Deutschland, deshalb sind alle Texte auf dem Bildschirm deutsch.
 HOURS = {"247": "24/7", "Keine Angabe": "", "Eingeschränkt": "eingeschränkt geöffnet"}
 POWER_CHOICES = {"Alle": 0, "ab 11 kW": 11, "ab 22 kW": 22, "ab 50 kW": 50, "ab 150 kW": 150}
 PLUG_CHOICES = [None, "CCS", "Type 2", "Type 2 cable", "CHAdeMO", "Schuko", "MCS"]
@@ -25,7 +25,7 @@ PLUG_NAMES = {None: "Alle Stecker", "Type 2": "Typ 2", "Type 2 cable": "Typ 2 mi
               "CEE 3-pin": "CEE 3-polig", "CEE 5-pin": "CEE 5-polig"}
 TYPE_NAMES = {"Cities": "Städte", "Counties, many electric cars": "Landkreise, viele E-Autos",
               "Counties, few electric cars": "Landkreise, wenige E-Autos", "Counties, medium": "Landkreise, mittel"}
-SPEEDS = [  # (from kW, label, colour) – the same colours on the map and in the list
+SPEEDS = [  # (ab kW, Bezeichnung, Farbe) – dieselben Farben auf der Karte und in der Liste
     (150, "Ultraschnell", "#0f766e"),
     (23, "Schnell", "#14b8a6"),
     (0, "Normal", "#94a3b8"),
@@ -61,7 +61,7 @@ st.markdown(STYLE, unsafe_allow_html=True)
 @st.cache_data(show_spinner=False)
 def load_stations(version):
     stations = pd.read_csv(ASSETS / "stations.csv.gz", dtype={"postcode": str})
-    prices = ASSETS / "prices.csv"  # optional: station_id, price (ad-hoc prices from AFIR data, see README)
+    prices = ASSETS / "prices.csv"  # optional: station_id, price (Ad-hoc-Preise aus AFIR-Daten, siehe README)
     if prices.exists():
         stations = stations.merge(pd.read_csv(prices), on="station_id", how="left")
     stations["opening_hours"] = stations["opening_hours"].astype(str).map(HOURS).fillna("")
@@ -80,7 +80,7 @@ def load_districts(version):
     colormap = plt.get_cmap("RdYlGn_r")
     for feature in data["features"]:
         score = feature["properties"].get("score")
-        if score is None:  # fleet districts are not ranked
+        if score is None:  # Kreise mit vielen Firmenzulassungen werden nicht bewertet
             feature["properties"]["color"] = [200, 204, 204, 160]
         else:
             r, g, b, _ = colormap(min(max((score - 0.2) / 0.7, 0), 1))
@@ -90,12 +90,12 @@ def load_districts(version):
 
 
 def version(name):
-    """Time the data file was written: the cache is renewed when the file changes."""
+    """Zeitpunkt, zu dem die Datei geschrieben wurde: Ändert sich die Datei, wird der Cache erneuert."""
     return (ASSETS / name).stat().st_mtime
 
 
 def speed(kw):
-    """(label, colour) for a charging power."""
+    """(Bezeichnung, Farbe) für eine Ladeleistung."""
     for limit, label, color in SPEEDS:
         if kw >= limit:
             return label, color
@@ -107,7 +107,7 @@ def rgb(color):
 
 
 def german(number, decimals=1):
-    """0.25 -> '0,3' (German decimal comma)."""
+    """0.25 -> '0,3' (deutsches Dezimalkomma)."""
     return f"{number:,.{decimals}f}".replace(",", " ").replace(".", ",").replace(" ", ".")
 
 
@@ -116,7 +116,7 @@ def plug_name(plug):
 
 
 def card(row, chosen=False):
-    """One charger as a card: distance, operator, address, power, plugs and a route button."""
+    """Eine Ladesäule als Karte: Entfernung, Betreiber, Adresse, Leistung, Stecker und Route-Knopf."""
     label, color = speed(row["max_kw"])
     kw = german(row["max_kw"], 0 if float(row["max_kw"]).is_integer() else 1)
     chips = [f'<span class="power" style="background:{color}">{kw} kW · {label}</span>']
@@ -148,7 +148,7 @@ places = load_places(version("places.csv.gz"))
 st.markdown('<h1 class="title">Laden in der Nähe</h1>', unsafe_allow_html=True)
 find_tab, build_tab = st.tabs(["Ladesäule finden", "Wo fehlen Ladesäulen?"])
 
-# ---------------------------------------------------------------- find the nearest chargers
+# ---------------------------------------------------------------- nächste Ladesäulen finden
 with find_tab:
     start = st.segmented_control("Suche ab", ["Mein Standort", "Ort"], default="Mein Standort",
                                  label_visibility="collapsed")
@@ -209,7 +209,7 @@ with find_tab:
 
             chosen = event.selection.get("objects", {}).get("stations", []) if event else []
             chosen_id = chosen[0]["station_id"] if chosen else None
-            if chosen_id is not None:  # the charger tapped on the map comes first
+            if chosen_id is not None:  # die auf der Karte angetippte Säule kommt zuerst
                 nearest = pd.concat([nearest[nearest["station_id"] == chosen_id],
                                      nearest[nearest["station_id"] != chosen_id]])
             st.markdown("".join(card(row, row["station_id"] == chosen_id) for _, row in nearest.iterrows()),
@@ -219,7 +219,7 @@ with find_tab:
                            "EU-Verordnung AFIR veröffentlichen; sie kommen in einer späteren Version dazu.")
             st.caption("Entfernung in Luftlinie. Öffnungszeiten und Bezahlung laut Angabe der Betreiber.")
 
-# ---------------------------------------------------------------- where to build next
+# ---------------------------------------------------------------- wo fehlen Ladesäulen?
 with build_tab:
     st.markdown("Wo werden neue Ladesäulen am dringendsten gebraucht? Jeder Kreis bekommt eine Priorität aus "
                 "drei Lücken: fehlende Ladeleistung bis 2028, Leistung pro E-Auto im Vergleich mit ähnlichen "

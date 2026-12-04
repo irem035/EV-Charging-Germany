@@ -1,8 +1,8 @@
-"""Load the BNetzA charging station register robustly into SQLite.
+"""Das Ladesäulenregister der BNetzA robust in SQLite laden.
 
-Creates two tables in data/charging.db:
-- stations:      one row per charging station (Ladeeinrichtung)
-- charge_points: one row per charging point (up to 6 per station in the raw file)
+Erzeugt zwei Tabellen in data/charging.db:
+- stations:      eine Zeile pro Ladeeinrichtung
+- charge_points: eine Zeile pro Ladepunkt (bis zu 6 pro Ladeeinrichtung in der Rohdatei)
 """
 
 import io
@@ -16,10 +16,10 @@ from utils import german_number
 
 RAW_DIR = Path("data/raw")
 DB_PATH = "data/charging.db"
-HEADER_START = "Ladeeinrichtungs-ID"  # first column name; used to find the header row
-MAX_POINTS = 6  # the raw file has columns for up to 6 charging points per station
+HEADER_START = "Ladeeinrichtungs-ID"  # Name der ersten Spalte; damit wird die Kopfzeile gefunden
+MAX_POINTS = 6  # die Rohdatei hat Spalten für bis zu 6 Ladepunkte pro Ladeeinrichtung
 
-# Raw German column names -> English names used in this project
+# Deutsche Spaltennamen der Rohdatei -> englische Namen in diesem Projekt
 STATION_COLUMNS = {
     "Ladeeinrichtungs-ID": "station_id",
     "Betreiber": "operator",
@@ -44,7 +44,7 @@ POINT_COLUMNS = {"Steckertypen": "plug_types", "Nennleistung Stecker": "power_kw
 
 
 def newest_raw_file():
-    """The register is published regularly; use the newest file (the date is in the file name)."""
+    """Das Register erscheint regelmäßig; die neueste Datei wird genommen (das Datum steht im Dateinamen)."""
     files = sorted(RAW_DIR.glob("Ladesaeulenregister_BNetzA_*.csv"))
     if not files:
         sys.exit(f"No register file found in {RAW_DIR}")
@@ -52,7 +52,7 @@ def newest_raw_file():
 
 
 def read_text(path):
-    """Decode the file: UTF-8 if possible, otherwise Latin-1 (used by the 2026 files)."""
+    """Datei dekodieren: UTF-8 wenn möglich, sonst Latin-1 (so sind die Dateien von 2026 kodiert)."""
     raw = path.read_bytes()
     try:
         return raw.decode("utf-8"), "utf-8"
@@ -65,7 +65,7 @@ path = newest_raw_file()
 text, encoding = read_text(path)
 lines = text.splitlines()
 
-# Find the header row instead of assuming a fixed number of information lines
+# Die Kopfzeile suchen, statt eine feste Zahl von Infozeilen anzunehmen
 header_index = next((i for i, line in enumerate(lines) if line.startswith(HEADER_START)), None)
 if header_index is None:
     sys.exit(f"Header row starting with '{HEADER_START}' not found: the file format has changed")
@@ -73,13 +73,13 @@ print(f"File: {path.name}, encoding: {encoding}, header in line {header_index + 
 
 raw = pd.read_csv(io.StringIO(text), sep=";", skiprows=header_index, dtype=str)
 
-# Check that every expected column exists, so a format change fails loudly instead of silently
+# Prüfen, ob jede erwartete Spalte da ist: Ein geändertes Format bricht so deutlich ab statt unbemerkt
 expected = list(STATION_COLUMNS) + [f"{name}{i}" for name in POINT_COLUMNS for i in range(1, MAX_POINTS + 1)]
 missing = [column for column in expected if column not in raw.columns]
 if missing:
     sys.exit(f"Columns missing, the file format has changed: {missing}")
 
-# ---- stations -----------------------------------------------------------------------------
+# ---- Ladeeinrichtungen -----------------------------------------------------------------------
 stations = raw[list(STATION_COLUMNS)].rename(columns=STATION_COLUMNS)
 stations["station_id"] = stations["station_id"].astype(int)
 stations["n_points"] = pd.to_numeric(stations["n_points"], errors="coerce")
@@ -93,7 +93,7 @@ stations["station_type"] = stations["station_type"].map(
 for column in ["operator", "street", "city", "district", "state"]:
     stations[column] = stations[column].str.strip()
 
-# ---- charging points: from wide (6 column groups per row) to long (one row per point) -----
+# ---- Ladepunkte: von breit (6 Spaltengruppen pro Zeile) zu lang (eine Zeile pro Punkt) -----
 points = []
 for i in range(1, MAX_POINTS + 1):
     part = raw[["Ladeeinrichtungs-ID"] + [f"{name}{i}" for name in POINT_COLUMNS]].copy()
@@ -101,14 +101,14 @@ for i in range(1, MAX_POINTS + 1):
     part["point_no"] = i
     points.append(part)
 charge_points = pd.concat(points, ignore_index=True)
-# A point exists if at least plug type or power is given
+# Ein Ladepunkt existiert, wenn mindestens Steckertyp oder Leistung angegeben ist
 charge_points = charge_points.dropna(subset=["plug_types", "power_kw"], how="all")
 charge_points["station_id"] = charge_points["station_id"].astype(int)
 charge_points["power_kw"] = german_number(charge_points["power_kw"])
 charge_points["plug_types"] = charge_points["plug_types"].str.strip()
 charge_points = charge_points[["station_id", "point_no", "plug_types", "power_kw", "evse_id"]]
 
-# ---- save -----------------------------------------------------------------------------------
+# ---- speichern -------------------------------------------------------------------------------
 connection = sqlite3.connect(DB_PATH)
 stations.to_sql("stations", connection, if_exists="replace", index=False)
 charge_points.to_sql("charge_points", connection, if_exists="replace", index=False)

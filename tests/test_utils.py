@@ -1,4 +1,4 @@
-"""Tests for the shared helpers in src/utils.py. They need no data."""
+"""Tests für die gemeinsamen Hilfsfunktionen in src/utils.py. Sie brauchen keine Daten."""
 
 import math
 
@@ -24,7 +24,7 @@ def test_german_number_keeps_numbers():
 
 
 def test_nearest_km_berlin_to_munich():
-    # Berlin Brandenburg Gate and Munich Marienplatz are about 504 km apart in a straight line
+    # Brandenburger Tor in Berlin und Marienplatz in München liegen etwa 504 km Luftlinie auseinander
     munich = pd.DataFrame({"lat": [48.1374], "lon": [11.5755]})
     berlin = pd.DataFrame({"lat": [52.5163], "lon": [13.3777]})
     assert nearest_km(munich, berlin)[0] == pytest.approx(504, abs=3)

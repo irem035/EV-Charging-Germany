@@ -1,8 +1,8 @@
-"""Phase 4, step 1: how far is it from each municipality to the next fast charger?
+"""Phase 4, Schritt 1: Wie weit ist es von jeder Gemeinde zur nächsten Schnellladesäule?
 
-Uses the geographic centre of every municipality (Destatis) and a nearest-neighbour search on the earth's
-surface (haversine distance). Results:
-- table municipality_coverage, docs/coverage_gaps.csv
+Nutzt den geografischen Mittelpunkt jeder Gemeinde (Destatis) und eine Nächste-Nachbarn-Suche auf der
+Erdoberfläche (Haversine-Distanz). Ergebnisse:
+- Tabelle municipality_coverage, docs/coverage_gaps.csv
 - docs/charts/coverage_curve.png, docs/charts/coverage_map.png
 """
 
@@ -18,32 +18,32 @@ from utils import german_number, nearest_km
 DB_PATH = "data/charging.db"
 CHART_DIR = "docs/charts"
 MUNICIPALITY_FILE = "data/raw/destatis_gemeinden_31122024.xlsx"
-FAST_KW = 22  # fast charging by regulation: more than 22 kW
-HPC_KW = 150  # high-power charging, typical for charging stops on longer trips
-GAP_KM = 15  # a municipality counts as a gap if the next high-power charger is further away than this
-MIN_POPULATION_GAP_LIST = 5000  # list only municipalities with at least this many inhabitants
+FAST_KW = 22  # Schnellladen laut Verordnung: mehr als 22 kW
+HPC_KW = 150  # Hochleistungsladen, typisch für Ladestopps auf längeren Fahrten
+GAP_KM = 15  # eine Gemeinde gilt als Lücke, wenn die nächste Hochleistungssäule weiter entfernt ist
+MIN_POPULATION_GAP_LIST = 5000  # nur Gemeinden mit mindestens so vielen Einwohnern auflisten
 
 
 
-# ---------------------------------------------------------------- municipalities
+# ---------------------------------------------------------------- Gemeinden
 raw = pd.read_excel(MUNICIPALITY_FILE, sheet_name=1, header=None, dtype=str)
-rows = raw[raw[0] == "60"]  # record type 60 = municipality
+rows = raw[raw[0] == "60"]  # Satzart 60 = Gemeinde
 municipalities = pd.DataFrame({
-    "ags": rows[2] + rows[3] + rows[4] + rows[6],  # state + region + district + municipality
-    "ars": rows[2] + rows[3] + rows[4],  # 5-digit district key
+    "ags": rows[2] + rows[3] + rows[4] + rows[6],  # Land + Regierungsbezirk + Kreis + Gemeinde
+    "ars": rows[2] + rows[3] + rows[4],  # 5-stelliger Kreisschlüssel
     "name": rows[7],
     "population": pd.to_numeric(rows[9], errors="coerce"),
     "lon": german_number(rows[14]),
     "lat": german_number(rows[15]),
     "urbanisation": rows[19],  # dicht / mittel / gering besiedelt
 }).dropna(subset=["lat", "lon", "population"])
-# The joint German-Luxembourg territory (border rivers, 0 inhabitants) has the placeholder coordinates 0/0
+# Das deutsch-luxemburgische Hoheitsgebiet (Grenzflüsse, 0 Einwohner) hat die Platzhalter-Koordinaten 0/0
 outside = ~(municipalities["lat"].between(47.2, 55.1) & municipalities["lon"].between(5.8, 15.1))
 print("Left out (coordinates outside Germany):", municipalities.loc[outside, "name"].tolist())
 municipalities = municipalities[~outside]
 print(f"Municipalities: {len(municipalities):,}, population {municipalities['population'].sum():,.0f}")
 
-# ---------------------------------------------------------------- chargers
+# ---------------------------------------------------------------- Ladesäulen
 connection = sqlite3.connect(DB_PATH)
 stations = pd.read_sql(
     """
@@ -63,7 +63,7 @@ municipalities["km_to_fast"] = nearest_km(fast, municipalities)
 municipalities["km_to_hpc"] = nearest_km(hpc, municipalities)
 print(f"Fast chargers (> {FAST_KW} kW): {len(fast):,}, high-power chargers (>= {HPC_KW} kW): {len(hpc):,}")
 
-# ---------------------------------------------------------------- population coverage
+# ---------------------------------------------------------------- Abdeckung der Bevölkerung
 total = municipalities["population"].sum()
 for km in (5, 10, 15, 20):
     share_fast = municipalities.loc[municipalities["km_to_fast"] <= km, "population"].sum() / total
@@ -80,7 +80,7 @@ municipalities.to_sql("municipality_coverage", connection, if_exists="replace", 
 connection.close()
 gaps.round(2).to_csv("docs/coverage_gaps.csv", index=False)
 
-# ---------------------------------------------------------------- charts
+# ---------------------------------------------------------------- Diagramme
 km_axis = np.arange(0, 41)
 fig, ax = plt.subplots(figsize=(8, 4.5))
 for column, label, color in (("km_to_fast", f"fast charger (> {FAST_KW} kW)", "#e67e22"),
@@ -98,13 +98,13 @@ plt.savefig(f"{CHART_DIR}/coverage_curve.png", dpi=150)
 plt.close()
 
 fig, ax = geo.base_map()
-ordered = municipalities.sort_values("km_to_hpc")  # far ones drawn last, on top
+ordered = municipalities.sort_values("km_to_hpc")  # weit entfernte zuletzt zeichnen, also obenauf
 points = ax.scatter(ordered["lon"], ordered["lat"], s=np.clip(ordered["population"] / 2000, 1, 60),
                     c=ordered["km_to_hpc"].clip(upper=30), cmap="YlOrRd", vmin=0, vmax=30, linewidths=0, zorder=2)
 ax.scatter(hpc["lon"], hpc["lat"], s=0.15, color="#1f4e79", alpha=0.25, zorder=2,
            label=f"high-power chargers (>= {HPC_KW} kW)")
 fig.colorbar(points, ax=ax, shrink=0.6, label="km to the next high-power charger (capped at 30)")
-# The three towns are on the eastern border, so their names go to the left (inside the map)
+# Die drei Orte liegen an der Ostgrenze, deshalb stehen ihre Namen links (innerhalb der Karte)
 named = gaps.head(3)
 texts = [f"{name.split(',')[0].split('/')[0]} ({km:.0f} km)" for name, km in zip(named["name"], named["km_to_hpc"])]
 for (_, row), text, side in zip(named.iterrows(), texts,

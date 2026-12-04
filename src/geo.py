@@ -1,8 +1,8 @@
-"""Official boundaries of Germany, its federal states and districts for maps.
+"""Amtliche Grenzen von Deutschland, den Bundesländern und Kreisen für Karten.
 
-Source: VG2500 (1:2,500,000) of the Bundesamt für Kartographie und Geodäsie (BKG), status 1 January 2026,
-licence Datenlizenz Deutschland – Namensnennung – Version 2.0 (© GeoBasis-DE / BKG 2026).
-The file is in UTM zone 32N; it is converted to longitude / latitude like the charging stations.
+Quelle: VG2500 (1:2.500.000) des Bundesamts für Kartographie und Geodäsie (BKG), Stand 1. Januar 2026,
+Lizenz Datenlizenz Deutschland – Namensnennung – Version 2.0 (© GeoBasis-DE / BKG 2026).
+Die Datei ist in UTM Zone 32N; sie wird wie die Ladesäulen in Längen- und Breitengrad umgerechnet.
 """
 
 from pathlib import Path
@@ -16,22 +16,22 @@ from pyproj import Transformer
 BOUNDARY_DIR = Path("data/raw/vg2500/vg2500")
 LEVELS = {"country": "STA", "states": "LAN", "districts": "KRS"}
 ATTRIBUTION = "Boundaries: © GeoBasis-DE / BKG 2026 (dl-de/by-2-0)"
-ASPECT = 1.6  # roughly corrects the map shape at German latitudes when plotting longitude / latitude
+ASPECT = 1.6  # korrigiert grob die Kartenform in deutschen Breiten, wenn Längen- / Breitengrad gezeichnet werden
 
 _to_lonlat = Transformer.from_crs("EPSG:25832", "EPSG:4326", always_xy=True)
 
 
 def signed_area(ring):
-    """Shoelace formula: negative for clockwise rings (outer boundaries in shapefiles), positive for holes."""
+    """Gaußsche Trapezformel: negativ für Ringe im Uhrzeigersinn (Außengrenzen in Shapefiles), positiv für Löcher."""
     x, y = ring[:, 0], ring[:, 1]
     return 0.5 * float(np.sum(x * np.roll(y, -1) - np.roll(x, -1) * y))
 
 
 def load(level):
-    """List of areas, each a dict with ars (key), name, type, area and rings (list of N x 2 arrays: lon, lat).
+    """Liste der Gebiete, je ein dict mit ars (Schlüssel), name, type, area und rings (Liste von N x 2 Arrays: lon, lat).
 
-    Only land areas are kept (GF = 9 in VG2500); lakes and the sea are left out. Holes (a city inside a county)
-    are dropped: the areas are sorted from large to small, so the city is drawn on top of the county.
+    Nur Landflächen bleiben (GF = 9 in VG2500); Seen und Meer fallen weg. Löcher (eine Stadt in einem Landkreis)
+    werden weggelassen: Die Gebiete sind von groß nach klein sortiert, so wird die Stadt über den Landkreis gezeichnet.
     """
     path = BOUNDARY_DIR / f"VG2500_{LEVELS[level]}.shp"
     if not path.exists():
@@ -49,7 +49,7 @@ def load(level):
                 x, y = np.array(shape.points[start:end]).T
                 lon, lat = _to_lonlat.transform(x, y)
                 ring = np.column_stack([lon, lat])
-                if signed_area(ring) < 0:  # outer boundary; holes are left out
+                if signed_area(ring) < 0:  # Außengrenze; Löcher fallen weg
                     rings.append(ring)
             size = sum(-signed_area(ring) for ring in rings)
             areas.append({"ars": record["ARS"], "name": record["GEN"], "type": record["BEZ"], "area": size,
@@ -58,9 +58,9 @@ def load(level):
 
 
 def draw(ax, level, facecolor="none", edgecolor="#7f8c8d", linewidth=0.5, zorder=1, colors=None):
-    """Draw the boundaries of one level on a matplotlib axis (longitude / latitude).
+    """Die Grenzen einer Ebene auf eine matplotlib-Achse zeichnen (Längen- / Breitengrad).
 
-    colors: optional dict ars -> colour to fill each area; areas without a colour get facecolor.
+    colors: optionales dict ars -> Füllfarbe pro Gebiet; Gebiete ohne Farbe bekommen facecolor.
     """
     polygons, faces = [], []
     for area in load(level):
@@ -73,7 +73,7 @@ def draw(ax, level, facecolor="none", edgecolor="#7f8c8d", linewidth=0.5, zorder
 
 
 def base_map(figsize=(8, 10), district_lines=False):
-    """An empty map of Germany with state borders (and district borders if wanted)."""
+    """Eine leere Deutschlandkarte mit Ländergrenzen (und auf Wunsch Kreisgrenzen)."""
     fig, ax = plt.subplots(figsize=figsize)
     draw(ax, "country", facecolor="#f4f6f6", edgecolor="#566573", linewidth=0.8, zorder=0)
     if district_lines:
@@ -93,10 +93,10 @@ def style(ax):
 
 
 def label_sides(points, texts, char_lon=0.1, height_lat=0.12, prefer="right"):
-    """Side for each label ('right' or 'left') so that labels of nearby places do not overlap.
+    """Seite für jede Beschriftung ('right' oder 'left'), damit sich Namen naher Orte nicht überdecken.
 
-    A label is approximated as a box in degrees: char_lon per character wide, height_lat high.
-    Each label goes to the preferred side unless it would overlap an earlier label; then it goes to the other.
+    Eine Beschriftung wird als Kasten in Grad angenähert: char_lon pro Zeichen breit, height_lat hoch.
+    Jede Beschriftung kommt auf die bevorzugte Seite, außer sie würde eine frühere überdecken; dann auf die andere.
     """
     boxes, sides = [], []
     for (lon, lat), text in zip(points, texts):
@@ -113,11 +113,11 @@ def label_sides(points, texts, char_lon=0.1, height_lat=0.12, prefer="right"):
 
 
 def colors_by_car_unit(connection, values, cmap, vmin, vmax):
-    """Colour per district key (ars) from a value per car unit, for draw(colors=...).
+    """Farbe pro Kreisschlüssel (ars) aus einem Wert pro car unit, für draw(colors=...).
 
-    The project uses car units (districts as the KBA counts cars, see load_districts.py) and 2024 boundaries;
-    VG2500 has the 2026 boundaries, where Hanau (06415) is a district of its own. Hanau gets the colour of
-    the Main-Kinzig-Kreis (06435), which it belonged to in 2024.
+    Das Projekt nutzt car units (Kreise so, wie das KBA Autos zählt, siehe load_districts.py) und die Grenzen
+    von 2024; VG2500 hat die Grenzen von 2026, in denen Hanau (06415) ein eigener Kreis ist. Hanau bekommt die
+    Farbe des Main-Kinzig-Kreises (06435), zu dem es 2024 gehörte.
     """
     import pandas as pd
 
@@ -133,7 +133,7 @@ def colors_by_car_unit(connection, values, cmap, vmin, vmax):
 
 
 def label(ax, lon, lat, text, side="right"):
-    """A place name in a small white box next to a dot, readable on top of coloured areas."""
+    """Ein Ortsname in einem kleinen weißen Kasten neben einem Punkt, gut lesbar auf farbigen Flächen."""
     dx, align = (6, "left") if side == "right" else (-6, "right")
     ax.annotate(text, (lon, lat), xytext=(dx, 4), textcoords="offset points", fontsize=7, zorder=6, ha=align,
                 bbox={"boxstyle": "round,pad=0.2", "fc": "white", "ec": "#566573", "lw": 0.4, "alpha": 0.9})

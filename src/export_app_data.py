@@ -1,10 +1,11 @@
-"""Write the small data files the web app needs (app/assets), so the app runs without the database.
+"""Die kleinen Datendateien für die Web-App schreiben (app/assets), damit die App ohne Datenbank läuft.
 
-- stations.csv.gz:       one row per site (stations of one operator at one address) with address, operator, power, plugs (BNetzA, CC BY 4.0)
-- places.csv.gz:         every municipality with its centre, for the location search (Destatis)
-- districts.geojson:     district boundaries (BKG VG2500, dl-de/by-2-0) with the priority ranking
+- stations.csv.gz:       eine Zeile pro Standort (Säulen eines Betreibers an einer Adresse) mit Adresse, Betreiber,
+                         Leistung, Steckern (BNetzA, CC BY 4.0)
+- places.csv.gz:         jede Gemeinde mit ihrem Mittelpunkt, für die Ortssuche (Destatis)
+- districts.geojson:     Kreisgrenzen (BKG VG2500, dl-de/by-2-0) mit der Rangliste
 
-Run after priorities.py.
+Nach priorities.py ausführen.
 """
 
 import json
@@ -24,7 +25,7 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 connection = sqlite3.connect(DB_PATH)
 
-# ---------------------------------------------------------------- stations
+# ---------------------------------------------------------------- Ladesäulen
 stations = pd.read_sql(
     """
     SELECT s.station_id, s.operator, s.station_type, s.n_points, s.power_kw AS station_kw, s.commissioned,
@@ -43,12 +44,12 @@ stations["lat"] = stations["lat"].round(5)
 stations["lon"] = stations["lon"].round(5)
 columns = ["station_id", "operator", "station_type", "max_kw", "n_points", "plugs", "address", "postcode", "city",
            "lat", "lon", "payment", "opening_hours", "commissioned"]
-sites = group_sites(stations[columns])  # stations of one operator at one address become one site
+sites = group_sites(stations[columns])  # Säulen eines Betreibers an einer Adresse werden ein Standort
 sites["lat"], sites["lon"] = sites["lat"].round(5), sites["lon"].round(5)
 sites.to_csv(OUT_DIR / "stations.csv.gz", index=False, compression="gzip")
 print(f"stations.csv.gz: {len(stations):,} stations at {len(sites):,} sites")
 
-# ---------------------------------------------------------------- places for the search box
+# ---------------------------------------------------------------- Orte für die Suche
 places = pd.read_sql("SELECT ags, ars, name, population, lat, lon FROM municipality_coverage", connection)
 district_names = pd.read_sql("SELECT ars, name AS district FROM districts", connection)
 places = places.merge(district_names, on="ars", how="left")
@@ -59,13 +60,13 @@ places[["label", "population", "lat", "lon"]].round(5).to_csv(OUT_DIR / "places.
                                                               compression="gzip")
 print(f"places.csv.gz: {len(places):,} municipalities")
 
-# ---------------------------------------------------------------- districts with the ranking
+# ---------------------------------------------------------------- Kreise mit Rangliste
 ranking = pd.read_sql(
     "SELECT car_unit, priority_rank, unit_name, type, priority_score, kw_per_ev, far_share FROM priorities",
     connection,
 ).set_index("car_unit")
 car_unit = pd.read_sql("SELECT ars, car_unit FROM districts", connection).set_index("ars")["car_unit"]
-car_unit["06415"] = car_unit["06435"]  # Hanau: 2026 district, counted in the Main-Kinzig-Kreis in this project
+car_unit["06415"] = car_unit["06435"]  # Hanau: seit 2026 eigener Kreis, in diesem Projekt zum Main-Kinzig-Kreis gezählt
 connection.close()
 
 features = []

@@ -1,11 +1,11 @@
-"""How stable is the priority ranking when the three signals are weighted differently?
+"""Wie stabil ist die Rangliste, wenn die drei Signale anders gewichtet werden?
 
-The ranking in priorities.py gives each signal (capacity gap 2028, peer gap, coverage gap) the same weight.
-That is a choice. This script repeats the ranking with every weighting in steps of 0.1 where each signal gets
-at least 0.1 (36 weightings), and with each signal left out once, and counts how often a district stays in
-the top 10.
+Die Rangliste in priorities.py gibt jedem Signal (Kapazitätslücke 2028, Vergleichslücke, Abdeckungslücke)
+das gleiche Gewicht. Das ist eine Entscheidung. Dieses Skript wiederholt die Rangliste mit jeder Gewichtung in
+Schritten von 0,1, bei der jedes Signal mindestens 0,1 bekommt (36 Gewichtungen), und lässt jedes Signal einmal
+weg. Es zählt, wie oft ein Kreis in den Top 10 bleibt.
 
-Results: docs/priority_sensitivity.csv, docs/charts/priority_stability.png
+Ergebnisse: docs/priority_sensitivity.csv, docs/charts/priority_stability.png
 """
 
 import itertools
@@ -23,10 +23,10 @@ SHOW = 15
 SIGNALS = ["capacity_gap", "peer_gap", "coverage_gap"]
 
 with sqlite3.connect(DB_PATH) as connection:
-    data = pd.read_sql("SELECT * FROM priorities", connection).set_index("car_unit")  # names are not unique
+    data = pd.read_sql("SELECT * FROM priorities", connection).set_index("car_unit")  # Namen sind nicht eindeutig
     raw = pd.read_sql("SELECT car_unit, kw_to_median_per_1000_evs FROM district_demand", connection)
 
-# Same three signals as in priorities.py (raw values; percentiles are computed again for each weighting)
+# Dieselben drei Signale wie in priorities.py (Rohwerte; Perzentile werden für jede Gewichtung neu berechnet)
 signals = {
     "capacity_gap": data.index.to_series().map(raw.set_index("car_unit")["kw_to_median_per_1000_evs"]).fillna(0),
     "peer_gap": data["peer_gap"],
@@ -69,7 +69,7 @@ stable = result.loc[result["share_of_weightings_in_top_10"] >= 0.75, "unit_name"
 print(f"\nIn the top {TOP} in at least 75 % of the weightings: {', '.join(stable)}")
 result.round(3).to_csv("docs/priority_sensitivity.csv")
 
-# ---------------------------------------------------------------- chart
+# ---------------------------------------------------------------- Diagramm
 top = result.head(SHOW).iloc[::-1]
 fig, ax = plt.subplots(figsize=(8, 5.5))
 colors = ["#1e8449" if value >= 0.75 else "#f5b041" if value >= 0.4 else "#cacfd2"

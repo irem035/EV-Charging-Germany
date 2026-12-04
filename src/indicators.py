@@ -1,9 +1,9 @@
-"""Phase 3, step 2: supply indicators per district, per federal state and per year.
+"""Phase 3, Schritt 2: Kennzahlen zur Versorgung pro Kreis, pro Bundesland und pro Jahr.
 
-Indicators:
-- charging points per 1,000 inhabitants (per district)
-- electric cars (BEV + plug-in hybrids) per charging point (per car unit, see load_districts.py)
-- fast charging points per 100,000 inhabitants
+Kennzahlen:
+- Ladepunkte pro 1.000 Einwohner (pro Kreis)
+- E-Autos (BEV + Plug-in-Hybride) pro Ladepunkt (pro car unit, siehe load_districts.py)
+- Schnellladepunkte pro 100.000 Einwohner
 """
 
 import sqlite3
@@ -29,12 +29,12 @@ points = pd.read_sql(
     connection,
 )
 
-# A point counts as fast if its power is above 22 kW; if its power is missing, the station type decides
+# Ein Ladepunkt gilt als schnell ab mehr als 22 kW; fehlt die Leistung, entscheidet der Säulentyp
 points["fast"] = points["power_kw"].gt(FAST_LIMIT_KW) | (points["power_kw"].isna() & (points["station_type"] == "fast"))
 
 per_district = points.groupby("ars").agg(
     points=("fast", "size"), fast_points=("fast", "sum"),
-    lat=("lat", "median"), lon=("lon", "median"),  # rough district position for the bubble map
+    lat=("lat", "median"), lon=("lon", "median"),  # ungefähre Lage des Kreises für die Blasenkarte
     state=("state", "first"),
 )
 districts = districts.merge(per_district, on="ars", how="left")
@@ -42,7 +42,7 @@ districts[["points", "fast_points"]] = districts[["points", "fast_points"]].fill
 districts["points_per_1000"] = 1000 * districts["points"] / districts["population"]
 districts["fast_per_100k"] = 100_000 * districts["fast_points"] / districts["population"]
 
-# Car numbers are shared within a car unit (Trier + Trier-Saarburg), so EV indicators are computed per unit
+# Autozahlen gelten für die ganze car unit (Trier + Trier-Saarburg), deshalb werden E-Auto-Kennzahlen pro Einheit berechnet
 units = districts.groupby("car_unit").agg(
     unit_name=("name", " + ".join), population=("population", "sum"), points=("points", "sum"),
     fast_points=("fast_points", "sum"), bev=("bev_2026", "first"), phev=("phev_2026", "first"),
@@ -55,16 +55,16 @@ units["bev_per_1000"] = 1000 * units["bev"] / units["population"]
 units["points_per_1000"] = 1000 * units["points"] / units["population"]
 units["bev_growth_2024_2026"] = units["bev"] / units["bev_2024"] - 1
 
-# Cars are registered where their owner is based. Carmakers, leasing and fleet companies register many cars
-# at their seat (e.g. Wolfsburg), although the cars are driven elsewhere. Such districts are flagged and left
-# out of the gap ranking: unusually many cars or electric cars per inhabitant compared with the median.
+# Autos werden am Sitz des Halters zugelassen. Hersteller, Leasing- und Flottenfirmen melden viele Autos
+# an ihrem Sitz an (z. B. Wolfsburg), obwohl die Autos woanders fahren. Solche Kreise werden markiert und
+# nicht bewertet: ungewöhnlich viele Autos oder E-Autos pro Einwohner im Vergleich zum Median.
 units["cars_per_1000"] = 1000 * units["cars"] / units["population"]
 units["fleet_effect"] = (units["cars_per_1000"] > 1.15 * units["cars_per_1000"].median()) | (
     units["bev_per_1000"] > 2 * units["bev_per_1000"].median()
 )
 print("Districts flagged for fleet registrations:", units.loc[units["fleet_effect"], "unit_name"].tolist())
 
-# ---------------------------------------------------------------- federal states
+# ---------------------------------------------------------------- Bundesländer
 states = units.groupby("state").agg(
     population=("population", "sum"), points=("points", "sum"), fast_points=("fast_points", "sum"),
     evs=("evs", "sum"), bev=("bev", "sum"),
@@ -77,7 +77,7 @@ print(f"Germany: {1000 * germany['points'] / germany['population']:.2f} points p
       f"{germany['evs'] / germany['points']:.1f} electric cars per point")
 print(states[["points_per_1000", "evs_per_point", "fast_per_100k"]].sort_values("evs_per_point").round(2).to_string())
 
-# ---------------------------------------------------------------- years: electric cars vs. new stations
+# ---------------------------------------------------------------- Jahre: E-Autos und neue Ladesäulen
 bev_stock = {year: districts.drop_duplicates("car_unit")[f"bev_{year}"].sum() for year in (2023, 2024, 2025, 2026)}
 new_bev = {year: bev_stock[year + 1] - bev_stock[year] for year in (2023, 2024, 2025)}
 stations_per_year = pd.read_sql(
@@ -90,22 +90,22 @@ years["stations_change_vs_previous"] = years["new_stations"].pct_change()
 print("\nElectric car stock change and new stations per year:")
 print(years.round(3).to_string())
 
-# ---------------------------------------------------------------- save
+# ---------------------------------------------------------------- speichern
 districts.to_sql("district_indicators", connection, if_exists="replace", index=False)
 units.reset_index().to_sql("unit_indicators", connection, if_exists="replace", index=False)
 connection.close()
 units.reset_index().round(3).to_csv("docs/district_indicators.csv", index=False)
 states.round(3).to_csv("docs/state_indicators.csv")
 
-# Avoid extreme ratios in districts with very few electric cars, and leave out fleet registration districts
+# Extreme Verhältnisse in Kreisen mit sehr wenigen E-Autos vermeiden und Flottenkreise weglassen
 relevant = units[(units["evs"] >= 2000) & ~units["fleet_effect"]]
 print("\nMost electric cars per charging point (possible gaps):")
 print(relevant.nlargest(10, "evs_per_point")[["unit_name", "state", "evs", "points", "evs_per_point"]].round(1).to_string())
 print("\nFewest electric cars per charging point:")
 print(relevant.nsmallest(5, "evs_per_point")[["unit_name", "state", "evs", "points", "evs_per_point"]].round(1).to_string())
 
-# ---------------------------------------------------------------- charts
-# 1. Federal states: charging points per 1,000 inhabitants and electric cars per point
+# ---------------------------------------------------------------- Diagramme
+# 1. Bundesländer: Ladepunkte pro 1.000 Einwohner und E-Autos pro Ladepunkt
 order = states.sort_values("evs_per_point").index
 fig, (left, right) = plt.subplots(1, 2, figsize=(13, 6), sharey=True)
 left.barh(order, states.loc[order, "points_per_1000"], color="#7fa7d1")
@@ -122,7 +122,7 @@ plt.tight_layout(rect=[0, 0, 1, 0.95])
 plt.savefig(f"{CHART_DIR}/states_per_capita.png", dpi=150)
 plt.close()
 
-# 2. Map: electric cars per charging point per district
+# 2. Karte: E-Autos pro Ladepunkt pro Kreis
 with sqlite3.connect(DB_PATH) as map_connection:
     colors = geo.colors_by_car_unit(map_connection, units["evs_per_point"], "RdYlGn_r", 5, 40)
 fig, ax = geo.base_map()
@@ -138,7 +138,7 @@ plt.tight_layout()
 plt.savefig(f"{CHART_DIR}/evs_per_point_map.png", dpi=150)
 plt.close()
 
-# 3. Years: electric car stock change vs. new stations
+# 3. Jahre: Veränderung des E-Auto-Bestands und neue Ladesäulen
 fig, ax1 = plt.subplots(figsize=(8, 4.5))
 labels = [str(year) for year in years.index]
 ax1.bar([i - 0.2 for i in range(len(years))], years["bev_stock_change"] / 1000, width=0.4, color="#2f855a",

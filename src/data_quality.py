@@ -1,8 +1,8 @@
-"""Data quality report for the charging station register.
+"""Bericht zur Datenqualität des Ladesäulenregisters.
 
-Each check marks stations with a problem. Results:
-- docs/data_quality.csv: one row per check with count and share
-- table station_flags: one row per station and check that failed (for filtering later)
+Jede Prüfung markiert Ladeeinrichtungen mit einem Problem. Ergebnisse:
+- docs/data_quality.csv: eine Zeile pro Prüfung mit Anzahl und Anteil
+- Tabelle station_flags: eine Zeile pro Ladeeinrichtung und nicht bestandener Prüfung (zum späteren Filtern)
 """
 
 import sqlite3
@@ -10,18 +10,18 @@ import sqlite3
 import pandas as pd
 
 DB_PATH = "data/charging.db"
-# Bounding box of Germany (approximate)
+# Rechteck um Deutschland (ungefähr)
 LAT_MIN, LAT_MAX = 47.2, 55.1
 LON_MIN, LON_MAX = 5.8, 15.1
-FAST_LIMIT_KW = 22  # by German regulation (LSV), fast charging means more than 22 kW
-EARLIEST_PLAUSIBLE = "2009-01-01"  # public EV charging hardly existed before
-MAX_PLAUSIBLE_POINT_KW = 400  # today's fastest public chargers deliver up to about 400 kW per point
+FAST_LIMIT_KW = 22  # laut Ladesäulenverordnung (LSV) heißt Schnellladen mehr als 22 kW
+EARLIEST_PLAUSIBLE = "2009-01-01"  # davor gab es kaum öffentliche Ladesäulen
+MAX_PLAUSIBLE_POINT_KW = 400  # die schnellsten öffentlichen Ladesäulen liefern heute bis etwa 400 kW pro Punkt
 
 connection = sqlite3.connect(DB_PATH)
 stations = pd.read_sql("SELECT * FROM stations", connection)
 points = pd.read_sql("SELECT * FROM charge_points", connection)
 
-# Per station: how many points have data, their total and highest power
+# Pro Ladeeinrichtung: wie viele Punkte Daten haben, ihre Summe und höchste Leistung
 per_station = points.groupby("station_id").agg(
     points_listed=("point_no", "count"),
     points_power_sum=("power_kw", "sum"),
@@ -41,7 +41,7 @@ checks = {
         stations["commissioned"].isna(),
     "Number of points differs from points listed":
         stations["n_points"] != stations["points_listed"],
-    # Only stations where every point has a power value; otherwise the sum is too small anyway
+    # Nur Ladeeinrichtungen, bei denen jeder Punkt eine Leistung hat; sonst ist die Summe sowieso zu klein
     "Station power above sum of its points (+1 kW)":
         (stations["points_missing_power"] == 0) & (stations["power_kw"] > stations["points_power_sum"] + 1),
     "Station power below its strongest point (-1 kW)":
@@ -63,7 +63,7 @@ checks = {
 rows, flags = [], []
 for name, mask in checks.items():
     mask = mask.fillna(False)
-    # "check_name" instead of "check": CHECK is a reserved word in SQL
+    # "check_name" statt "check": CHECK ist in SQL ein reserviertes Wort
     rows.append({"check_name": name, "stations": int(mask.sum()), "share_percent": round(100 * mask.mean(), 2)})
     flags.append(pd.DataFrame({"station_id": stations.loc[mask, "station_id"], "check_name": name}))
 
@@ -71,7 +71,7 @@ report = pd.DataFrame(rows).sort_values("stations", ascending=False)
 flags = pd.concat(flags, ignore_index=True)
 flags.to_sql("station_flags", connection, if_exists="replace", index=False)
 
-# Context numbers for the report (not errors)
+# Zahlen zur Einordnung für den Bericht (keine Fehler)
 context = {
     "Stations": len(stations),
     "Charging points": len(points),
