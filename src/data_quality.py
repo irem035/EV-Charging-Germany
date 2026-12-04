@@ -1,27 +1,21 @@
-"""Prüft, wie gut die Daten im Ladesäulenregister sind.
-
-Jede Prüfung markiert Säulen mit einem Problem. Ergebnis:
-- docs/data_quality.csv: pro Prüfung, wie viele Säulen betroffen sind
-- Tabelle station_flags: welche Säule welche Prüfung nicht bestanden hat (damit man sie später ausfiltern kann)
-"""
+"""Prüft die Datenqualität des Ladesäulenregisters."""
 
 import sqlite3
 
 import pandas as pd
 
 DB_PATH = "data/charging.db"
-# Rechteck um Deutschland (ungefähr)
+# ungefähre Grenzen von Deutschland
 LAT_MIN, LAT_MAX = 47.2, 55.1
 LON_MIN, LON_MAX = 5.8, 15.1
-FAST_LIMIT_KW = 22  # laut Ladesäulenverordnung (LSV) heißt Schnellladen mehr als 22 kW
-EARLIEST_PLAUSIBLE = "2009-01-01"  # davor gab es kaum öffentliche Ladesäulen
-MAX_PLAUSIBLE_POINT_KW = 400  # die schnellsten öffentlichen Ladesäulen liefern heute bis etwa 400 kW pro Punkt
+FAST_LIMIT_KW = 22  # Schnellladen = mehr als 22 kW
+EARLIEST_PLAUSIBLE = "2009-01-01"
+MAX_PLAUSIBLE_POINT_KW = 400
 
 connection = sqlite3.connect(DB_PATH)
 stations = pd.read_sql("SELECT * FROM stations", connection)
 points = pd.read_sql("SELECT * FROM charge_points", connection)
 
-# Pro Säule: wie viele Ladepunkte eine Leistung haben, zusammen und der höchste Wert
 per_station = points.groupby("station_id").agg(
     points_listed=("point_no", "count"),
     points_power_sum=("power_kw", "sum"),
@@ -41,7 +35,7 @@ checks = {
         stations["commissioned"].isna(),
     "Number of points differs from points listed":
         stations["n_points"] != stations["points_listed"],
-    # Nur Säulen, bei denen jeder Ladepunkt eine Leistung hat. Fehlt eine, ist die Summe sowieso zu klein
+    # nur Säulen mit vollständigen Leistungsangaben
     "Station power above sum of its points (+1 kW)":
         (stations["points_missing_power"] == 0) & (stations["power_kw"] > stations["points_power_sum"] + 1),
     "Station power below its strongest point (-1 kW)":
@@ -63,7 +57,7 @@ checks = {
 rows, flags = [], []
 for name, mask in checks.items():
     mask = mask.fillna(False)
-    # "check_name" statt "check", weil "check" in SQL schon ein Befehl ist
+    # "check" ist in SQL reserviert
     rows.append({"check_name": name, "stations": int(mask.sum()), "share_percent": round(100 * mask.mean(), 2)})
     flags.append(pd.DataFrame({"station_id": stations.loc[mask, "station_id"], "check_name": name}))
 
@@ -71,7 +65,7 @@ report = pd.DataFrame(rows).sort_values("stations", ascending=False)
 flags = pd.concat(flags, ignore_index=True)
 flags.to_sql("station_flags", connection, if_exists="replace", index=False)
 
-# Zusätzliche Zahlen für den Bericht (das sind keine Fehler)
+# Zusatzzahlen für den Bericht
 context = {
     "Stations": len(stations),
     "Charging points": len(points),

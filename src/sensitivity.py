@@ -1,11 +1,4 @@
-"""Bleibt die Rangliste gleich, wenn man die drei Lücken unterschiedlich wichtig nimmt?
-
-In priorities.py zählen alle drei Lücken gleich viel. Das ist eine Entscheidung, keine feste Regel.
-Dieses Skript rechnet die Rangliste deshalb 36-mal mit anderen Gewichten neu (z. B. 50 %, 30 %, 20 %)
-und lässt jede Lücke einmal ganz weg. Dann zählt es, wie oft ein Kreis trotzdem in den Top 10 bleibt.
-
-Ergebnisse: docs/priority_sensitivity.csv und docs/charts/priority_stability.png
-"""
+"""Prüft, ob die Rangliste stabil bleibt, wenn die drei Lücken anders gewichtet werden."""
 
 import itertools
 import sqlite3
@@ -22,10 +15,9 @@ SHOW = 15
 SIGNALS = ["capacity_gap", "peer_gap", "coverage_gap"]
 
 with sqlite3.connect(DB_PATH) as connection:
-    data = pd.read_sql("SELECT * FROM priorities", connection).set_index("car_unit")  # manche Kreisnamen gibt es doppelt, deshalb die Nummer als Schlüssel
+    data = pd.read_sql("SELECT * FROM priorities", connection).set_index("car_unit")  # Namen nicht eindeutig
     raw = pd.read_sql("SELECT car_unit, kw_to_median_per_1000_evs FROM district_demand", connection)
 
-# Dieselben drei Lücken wie in priorities.py
 signals = {
     "capacity_gap": data.index.to_series().map(raw.set_index("car_unit")["kw_to_median_per_1000_evs"]).fillna(0),
     "peer_gap": data["peer_gap"],
@@ -68,7 +60,7 @@ stable = result.loc[result["share_of_weightings_in_top_10"] >= 0.75, "unit_name"
 print(f"\nIn the top {TOP} in at least 75 % of the weightings: {', '.join(stable)}")
 result.round(3).to_csv("docs/priority_sensitivity.csv")
 
-# ---------------------------------------------------------------- Diagramm
+# Diagramm
 top = result.head(SHOW).iloc[::-1]
 fig, ax = plt.subplots(figsize=(8, 5.5))
 colors = ["#1e8449" if value >= 0.75 else "#f5b041" if value >= 0.4 else "#cacfd2"

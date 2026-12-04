@@ -1,4 +1,4 @@
-"""Tests für die Suchlogik der App (app/logic.py). Sie brauchen keine Daten."""
+"""Tests für app/logic.py."""
 
 import pandas as pd
 import pytest
@@ -8,7 +8,7 @@ from logic import group_sites, haversine_km, nearest_stations, route_url, short_
 
 @pytest.fixture
 def stations():
-    # Drei Ladesäulen nördlich der Stuttgarter Innenstadt (48.7758, 9.1829), etwa 1, 5 und 20 km entfernt
+    # drei Säulen etwa 1, 5 und 20 km von Stuttgart
     return pd.DataFrame({
         "station_id": [1, 2, 3],
         "lat": [48.7848, 48.8208, 48.9558],
@@ -81,7 +81,7 @@ def test_group_sites_merges_stations_at_the_same_address():
         "plugs": ["Type 2", "CCS", "Type 2"],
     })
     sites = group_sites(stations).set_index("operator")
-    assert len(sites) == 2  # verschiedene Betreiber bleiben getrennt
+    assert len(sites) == 2
     assert sites.loc["A", "max_kw"] == 150.0
     assert sites.loc["A", "n_points"] == 6
     assert sites.loc["A", "stations"] == 2
