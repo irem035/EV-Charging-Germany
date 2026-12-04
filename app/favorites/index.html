@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Speichert die Favoriten im Browser (localStorage), damit sie nach dem Schließen der App noch da sind. -->
+<html>
+<body>
+<script>
+const KEY = "ladesaeulen-favoriten";
+let lastSent;
+
+function send(type, data) {
+  window.parent.postMessage(Object.assign({isStreamlitMessage: true, type: type}, data), "*");
+}
+
+function setValue(value) {
+  const text = JSON.stringify(value);
+  if (text !== lastSent) {
+    lastSent = text;
+    send("streamlit:setComponentValue", {value: value, dataType: "json"});
+  }
+}
+
+function read() {
+  try {
+    const value = JSON.parse(localStorage.getItem(KEY) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+window.addEventListener("message", (event) => {
+  if (event.data.type !== "streamlit:render") return;
+  const save = event.data.args.save;
+  if (Array.isArray(save)) {
+    localStorage.setItem(KEY, JSON.stringify(save));
+    setValue(save);
+  } else {
+    setValue(read());
+  }
+});
+
+send("streamlit:componentReady", {apiVersion: 1});
+send("streamlit:setFrameHeight", {height: 0});
+</script>
+</body>
+</html>

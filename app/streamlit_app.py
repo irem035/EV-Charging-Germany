@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
+import streamlit.components.v1 as components
 from streamlit_geolocation import streamlit_geolocation
 
 from logic import nearest_stations, route_url
@@ -32,7 +33,7 @@ STYLE = """
 .block-container {padding-top: 2rem; max-width: 760px;}
 h1.title {font-size: 1.7rem; margin: 0 0 .2rem 0;}
 p.subtitle {color: #6b7280; margin: 0 0 1rem 0;}
-.card {background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+.card {background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 12px 14px; margin-bottom: 0;
        display: flex; align-items: center; gap: 14px; box-shadow: 0 1px 3px rgba(0, 0, 0, .05);}
 .card.chosen {border: 2px solid #0f766e;}
 .card .km {min-width: 58px; text-align: center; font-size: 1.2rem; font-weight: 700; color: #111827;}
@@ -51,6 +52,7 @@ p.subtitle {color: #6b7280; margin: 0 0 1rem 0;}
 
 st.set_page_config(page_title="Laden in der Nähe", layout="centered")
 st.markdown(STYLE, unsafe_allow_html=True)
+favorites_store = components.declare_component("favorites", path=str(Path(__file__).parent / "favorites"))
 
 
 @st.cache_data(show_spinner=False)
@@ -127,7 +129,7 @@ def card(row, chosen=False):
         chips.append(f"<span>{escape(str(row['price']))}</span>")
     return f"""
 <div class="card{' chosen' if chosen else ''}">
-  <div class="km">{german(row['km'])}<small>km</small></div>
+  {f'<div class="km">{german(row["km"])}<small>km</small></div>' if pd.notna(row["km"]) else ''}
   <div class="info">
     <div class="operator">{escape(str(row['operator']))}</div>
     <div class="address">{escape(str(row['address']))}, {escape(str(row['city']))}</div>
@@ -137,18 +139,53 @@ def card(row, chosen=False):
 </div>"""
 
 
+def toggle_favorite(station_id):
+    """Säule merken oder wieder entfernen."""
+    favorites = list(st.session_state.favorites or [])
+    if station_id in favorites:
+        favorites.remove(station_id)
+    else:
+        favorites.append(station_id)
+    st.session_state.favorites = favorites
+
+
+def show_cards(rows, chosen_id=None):
+    """Karten untereinander, jede mit Merken-Knopf."""
+    favorites = st.session_state.favorites or []
+    for _, row in rows.iterrows():
+        station_id = int(row["station_id"])
+        st.markdown(card(row, station_id == chosen_id), unsafe_allow_html=True)
+        saved = station_id in favorites
+        st.button("Gemerkt" if saved else "Merken", key=f"fav_{station_id}", type="tertiary",
+                  icon=":material/star:" if saved else ":material/star_border:",
+                  on_click=toggle_favorite, args=(station_id,))
+
+
 stations = load_stations(version("stations.csv.gz"))
 places = load_places(version("places.csv.gz"))
+
+# Favoriten aus dem Browser laden und Änderungen dort speichern
+if "favorites" not in st.session_state:
+    st.session_state.favorites = None
+stored = favorites_store(save=st.session_state.favorites, key="favorites_store", default=None)
+if st.session_state.favorites is None and stored is not None:
+    st.session_state.favorites = [int(station_id) for station_id in stored]
 
 st.markdown('<h1 class="title">Laden in der Nähe</h1>', unsafe_allow_html=True)
 find_tab, build_tab = st.tabs(["Ladesäule finden", "Wo fehlen Ladesäulen?"])
 
 # nächste Ladesäulen finden
 with find_tab:
-    start = st.segmented_control("Suche ab", ["Mein Standort", "Ort"], default="Mein Standort",
+    start = st.segmented_control("Suche ab", ["Mein Standort", "Ort", "Favoriten"], default="Mein Standort",
                                  label_visibility="collapsed")
     origin = None
-    if start == "Ort":
+    if start == "Favoriten":
+        saved = stations[stations["station_id"].isin(st.session_state.favorites or [])]
+        if saved.empty:
+            st.info("Noch keine Favoriten. Tippe bei einer Ladesäule auf „Merken“.")
+        else:
+            show_cards(saved.assign(km=float("nan")).sort_values(["city", "address"]))
+    elif start == "Ort":
         place = st.selectbox("Ort", places["label"], index=None, placeholder="Stadt oder Gemeinde, z. B. Stuttgart",
                              label_visibility="collapsed")
         if place:
@@ -163,17 +200,21 @@ with find_tab:
         else:
             text.caption("Meinen Standort verwenden")
 
-    with st.expander("Filter"):
-        min_kw = POWER_CHOICES[st.segmented_control("Leistung", list(POWER_CHOICES), default="Alle",
-                                                    help="11–22 kW: einige Stunden (beim Einkaufen, über Nacht). "
-                                                         "Ab 50 kW: Schnellladen, etwa 20–40 Minuten unterwegs.")
-                               or "Alle"]
-        plug = st.selectbox("Stecker", PLUG_CHOICES, format_func=plug_name,
-                            help="Die meisten neuen E-Autos: CCS zum Schnellladen, Typ 2 zum normalen Laden.")
-        limit = st.segmented_control("Anzeigen", [10, 20, 50], default=10,
-                                     format_func=lambda n: f"{n} nächste") or 10
+    if start != "Favoriten":
+        with st.expander("Filter"):
+            min_kw = POWER_CHOICES[st.segmented_control("Leistung", list(POWER_CHOICES), default="Alle",
+                                                        help="11–22 kW: einige Stunden (beim Einkaufen, über "
+                                                             "Nacht). Ab 50 kW: Schnellladen, etwa 20–40 Minuten "
+                                                             "unterwegs.")
+                                   or "Alle"]
+            plug = st.selectbox("Stecker", PLUG_CHOICES, format_func=plug_name,
+                                help="Die meisten neuen E-Autos: CCS zum Schnellladen, Typ 2 zum normalen Laden.")
+            limit = st.segmented_control("Anzeigen", [10, 20, 50], default=10,
+                                         format_func=lambda n: f"{n} nächste") or 10
 
-    if origin is None:
+    if start == "Favoriten":
+        pass
+    elif origin is None:
         st.info("Tippe auf den Standort-Knopf, um in deiner Nähe zu suchen, oder wähle einen Ort.")
     else:
         nearest = nearest_stations(stations, origin["lat"], origin["lon"], min_kw=min_kw, plug=plug, limit=limit)
@@ -207,8 +248,7 @@ with find_tab:
             if chosen_id is not None:  # angetippte Säule zuerst
                 nearest = pd.concat([nearest[nearest["station_id"] == chosen_id],
                                      nearest[nearest["station_id"] != chosen_id]])
-            st.markdown("".join(card(row, row["station_id"] == chosen_id) for _, row in nearest.iterrows()),
-                        unsafe_allow_html=True)
+            show_cards(nearest, chosen_id)
             if "price" not in nearest:
                 st.caption("Preise stehen noch nicht im Ladesäulenregister. Betreiber müssen sie nach der "
                            "EU-Verordnung AFIR veröffentlichen; sie kommen in einer späteren Version dazu.")
