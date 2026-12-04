@@ -300,7 +300,8 @@ Flags are stored per station in the table `station_flags`, so later analyses can
 
 - **Find a charger:** choose any of the 10,956 German municipalities, a minimum power and a plug type; the map and
   the table show the nearest public chargers with distance, operator, address, power, plugs, opening hours and
-  whether bank cards are accepted.
+  whether bank cards are accepted. Clicking a charger (or the route link in the table) opens the directions in
+  Google Maps; on a phone in the Google Maps app.
 - **Where to build next:** the priority score as a district map with tooltips and the top 15.
 
 The app reads small files in `app/assets` (written by `src/export_app_data.py`), so it runs without the database.
@@ -317,8 +318,8 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-20 unit tests for the number parsing, the nearest-neighbour distances, the priority score and the app search
-(distances, filters, plug names). They run on every push with GitHub Actions.
+21 unit tests for the number parsing, the nearest-neighbour distances, the priority score and the app search
+(distances, filters, plug names, route link). They run on every push with GitHub Actions.
 
 ## How to run
 

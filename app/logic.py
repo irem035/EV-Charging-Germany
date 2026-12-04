@@ -57,3 +57,8 @@ def nearest_stations(stations, lat, lon, min_kw=0, plug=None, limit=20, max_km=N
     if max_km is not None:
         result = result[result["km"] <= max_km]
     return result.nsmallest(limit, "km")
+
+
+def route_url(lat, lon):
+    """Google Maps link with directions to a point. On a phone it opens the Google Maps app if it is installed."""
+    return f"https://www.google.com/maps/dir/?api=1&destination={lat:.5f},{lon:.5f}"

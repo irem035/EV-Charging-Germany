@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from logic import haversine_km, nearest_stations, short_plugs
+from logic import haversine_km, nearest_stations, route_url, short_plugs
 
 
 @pytest.fixture
@@ -61,3 +61,8 @@ def test_no_match_gives_empty_table(stations):
 def test_limit_must_be_positive(stations):
     with pytest.raises(ValueError):
         nearest_stations(stations, 48.7758, 9.1829, limit=0)
+
+
+def test_route_url_points_to_the_station():
+    url = route_url(48.775556, 9.182778)
+    assert url == "https://www.google.com/maps/dir/?api=1&destination=48.77556,9.18278"

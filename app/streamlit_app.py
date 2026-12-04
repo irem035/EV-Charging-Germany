@@ -12,7 +12,7 @@ import pandas as pd
 import pydeck as pdk
 import streamlit as st
 
-from logic import nearest_stations
+from logic import nearest_stations, route_url
 
 ASSETS = Path(__file__).parent / "assets"
 HOURS = {"247": "24/7", "Keine Angabe": "not stated", "Eingeschränkt": "limited"}
@@ -69,12 +69,16 @@ with find_tab:
     with left:
         place = st.selectbox("Place", places["label"], index=0,
                              help="Every German municipality; the search starts at its centre.")
-        min_kw = st.select_slider("Minimum power (kW)", [0, 11, 22, 50, 150, 300], value=0)
-        plug = st.selectbox("Plug", PLUG_CHOICES)
-        limit = st.slider("Number of chargers", 5, 50, 15)
+        min_kw = st.select_slider("Minimum power (kW)", [0, 11, 22, 50, 150, 300], value=0,
+                                  help="How fast the car charges. 11-22 kW: a few hours (while shopping or at "
+                                       "night). 50 kW and more: fast charging, 20-40 minutes on a trip.")
+        plug = st.selectbox("Plug", PLUG_CHOICES,
+                            help="Most new electric cars use CCS for fast charging and Type 2 for normal charging.")
+        limit = st.slider("Number of chargers", 5, 50, 15, help="How many of the nearest chargers are shown.")
     origin = places.loc[places["label"] == place].iloc[0]
     nearest = nearest_stations(stations, origin["lat"], origin["lon"], min_kw=min_kw,
                                plug=None if plug == "any" else plug, limit=limit)
+    nearest["route"] = [route_url(lat, lon) for lat, lon in zip(nearest["lat"], nearest["lon"])]
 
     with right:
         if nearest.empty:
@@ -83,7 +87,7 @@ with find_tab:
             nearest["color"] = nearest["max_kw"].apply(
                 lambda kw: [192, 57, 43] if kw >= 150 else [230, 126, 34] if kw > 22 else [41, 128, 185])
             layers = [
-                pdk.Layer("ScatterplotLayer", nearest, get_position=["lon", "lat"], get_fill_color="color",
+                pdk.Layer("ScatterplotLayer", nearest, id="stations", get_position=["lon", "lat"], get_fill_color="color",
                           get_radius=30, radius_min_pixels=6, radius_max_pixels=12, pickable=True),
                 pdk.Layer("ScatterplotLayer", pd.DataFrame([origin]), get_position=["lon", "lat"],
                           get_fill_color=[20, 20, 20], get_radius=20, radius_min_pixels=7, radius_max_pixels=9),
@@ -91,17 +95,27 @@ with find_tab:
             view = pdk.ViewState(latitude=origin["lat"], longitude=origin["lon"],
                                  zoom=13 if nearest["km"].max() < 3 else 11 if nearest["km"].max() < 15 else 9)
             tooltip = {"text": "{operator}\n{address}, {city}\n{max_kw} kW · {plugs}"}
-            st.pydeck_chart(pdk.Deck(layers=layers, initial_view_state=view, map_style="light", tooltip=tooltip))
-            st.caption("Red: 150 kW or more · orange: fast (over 22 kW) · blue: normal charging · black: search point")
+            event = st.pydeck_chart(pdk.Deck(layers=layers, initial_view_state=view, map_style="light",
+                                             tooltip=tooltip),
+                                    on_select="rerun", selection_mode="single-object", key="charger_map")
+            st.caption("Red: 150 kW or more · orange: fast (over 22 kW) · blue: normal charging · black: search point."
+                       " Click a charger for the route.")
+            chosen = event.selection.get("objects", {}).get("stations", []) if event else []
+            if chosen:
+                station = chosen[0]
+                st.success(f"**{station['operator']}**, {station['address']}, {station['city']} · "
+                           f"{station['max_kw']} kW · {station['plugs']}")
+                st.link_button("🧭 Route in Google Maps", route_url(station["lat"], station["lon"]), type="primary")
 
     if not nearest.empty:
         table = nearest.assign(km=nearest["km"].round(1), where=nearest["address"] + ", " + nearest["city"])
-        columns = {"km": "Distance (km)", "operator": "Operator", "where": "Address", "max_kw": "Max. kW",
+        columns = {"route": "Route", "km": "Distance (km)", "operator": "Operator", "where": "Address", "max_kw": "Max. kW",
                    "n_points": "Points", "plugs": "Plugs", "opening_hours": "Opening hours",
                    "card": "Bank card"}
         if "price" in table:
             columns["price"] = "Price"
-        st.dataframe(table[list(columns)].rename(columns=columns), hide_index=True, width="stretch")
+        st.dataframe(table[list(columns)].rename(columns=columns), hide_index=True, width="stretch",
+                     column_config={"Route": st.column_config.LinkColumn(display_text="🧭 open")})
         if "price" not in table:
             st.info("Prices are not in the charging station register. Since 2024, operators must publish ad-hoc "
                     "prices under the EU regulation AFIR (via Mobilithek); adding them is planned.")
