@@ -1,8 +1,9 @@
-"""Phase 3, Schritt 1: Einwohner (Destatis) und Autos (KBA) pro Kreis und die Verbindung zu den Ladesäulen.
+"""Phase 3, Schritt 1: Einwohner und Autos pro Kreis einlesen und mit den Ladesäulen verbinden.
 
-Erzeugt in data/charging.db:
-- districts:        eine Zeile pro Kreis (5-stelliger Schlüssel): Name, Fläche, Einwohner, Autos, E-Autos
-- district_mapping: Kreisname im Ladesäulenregister -> 5-stelliger Schlüssel, mit Art der Zuordnung
+Einwohner kommen vom Statistischen Bundesamt (Destatis), Autos vom Kraftfahrt-Bundesamt (KBA).
+Die Datenbank data/charging.db bekommt:
+- districts:        eine Zeile pro Kreis: Name, Fläche, Einwohner, Autos, E-Autos
+- district_mapping: welcher Kreisname im Ladesäulenregister zu welchem Kreis gehört
 """
 
 import re
@@ -16,19 +17,19 @@ DESTATIS_FILE = "data/raw/destatis_04_kreise.xlsx"  # Einwohner am 31.12.2024 (B
 KBA_FILES = {year: f"data/raw/kba_fz1_{year}.xlsx" for year in (2023, 2024, 2025, 2026)}  # Bestand am 1. Januar
 CITY_TYPES = {"kreisfreie stadt", "stadtkreis"}  # alles andere ist ein Landkreis (Landkreis, Kreis, ...)
 
-# Hanau ist 2026 aus dem Main-Kinzig-Kreis ausgeschieden (neuer Schlüssel 06415). Die Einwohnerzahlen sind von
-# 2024, deshalb werden alle Quellen auf die Grenzen von 2024 gebracht: Hanau zählt zum Main-Kinzig-Kreis.
-BOUNDARY_CHANGES = {"06415": "06435"}  # neuer Schlüssel -> Schlüssel mit den Grenzen von 2024
+# Hanau gehört seit 2026 nicht mehr zum Main-Kinzig-Kreis. Die Einwohnerzahlen sind aber von 2024.
+# Deshalb gilt überall der Stand von 2024: Hanau zählt zum Main-Kinzig-Kreis.
+BOUNDARY_CHANGES = {"06415": "06435"}  # neue Kreisnummer -> Kreisnummer von 2024
 MANUAL_MAPPING = {"Kreisfreie Stadt Hanau": "06435"}
-# Das KBA zählt Trier (07211) und den Landkreis Trier-Saarburg (07235) als einen Zulassungsbezirk unter 07211.
-# Autozahlen gehören deshalb zu einer "car unit" (Zulassungseinheit), die mehrere Kreise umfassen kann.
-SHARED_REGISTRATION = {"07235": "07211"}  # Kreis -> Zulassungsbezirk in den KBA-Daten
+# Das KBA zählt die Autos von Trier und vom Landkreis Trier-Saarburg zusammen.
+# Deshalb gibt es "car units": Gebiete, für die es eigene Autozahlen gibt (meist ein Kreis, hier zwei).
+SHARED_REGISTRATION = {"07235": "07211"}  # Kreisnummer -> Nummer, unter der das KBA die Autos zählt
 # Gleicher Kreis, andere Schreibweise in den beiden Quellen
 NAME_ALIASES = {"oldenburgoldb": "oldenburgoldenburg"}
 
 
 def normalise(name):
-    """'München, Landeshauptstadt' und 'Kreisfreie Stadt München' -> Schlüssel wie 'munchen' ohne Typwörter."""
+    """Macht Kreisnamen vergleichbar: 'München, Landeshauptstadt' und 'Kreisfreie Stadt München' werden zu 'munchen'."""
     text = name.lower().split(",")[0]  # ', Stadt', ', Landeshauptstadt', ... entfernen
     text = re.sub(r"^(kreisfreie stadt|stadtkreis|landkreis|kreis)\s+", "", text)
     text = text.replace("ß", "ss")
@@ -51,11 +52,11 @@ districts = pd.DataFrame({
     "population": pd.to_numeric(destatis[5], errors="coerce"),
 })
 districts["state_code"] = districts["ars"].str[:2]
-districts["car_unit"] = districts["ars"].replace(SHARED_REGISTRATION)  # Schlüssel des KBA-Zulassungsbezirks
+districts["car_unit"] = districts["ars"].replace(SHARED_REGISTRATION)  # Nummer, unter der das KBA die Autos zählt
 print(f"Destatis: {len(districts)} districts, population {districts['population'].sum():,.0f}")
 
 # ---------------------------------------------------------------- KBA: Autos und E-Autos
-COLUMN_TOTAL, COLUMN_PHEV, COLUMN_BEV = 4, 9, 10  # Spaltenpositionen im Blatt FZ1.2 (unten mit der Kopfzeile geprüft)
+COLUMN_TOTAL, COLUMN_PHEV, COLUMN_BEV = 4, 9, 10  # in welcher Spalte von Blatt FZ1.2 welche Zahl steht (wird unten geprüft)
 for year, path in KBA_FILES.items():
     sheet = pd.read_excel(path, sheet_name="FZ1.2", header=None, dtype=str)
     header = " ".join(sheet.iloc[8].fillna("").astype(str)).lower()
@@ -75,15 +76,15 @@ for year, path in KBA_FILES.items():
     unmatched = sorted(set(kba["ars"]) - set(districts["car_unit"]))
     print(f"KBA {year}: {len(kba)} registration districts, BEV {kba[f'bev_{year}'].sum():,.0f}, "
           f"keys not in Destatis: {unmatched}")
-    # Autozahlen werden über die car unit verknüpft: Beide Trierer Kreise bekommen die gemeinsamen Zahlen.
-    # Auswertungen mit Autozahlen müssen deshalb nach car_unit gruppieren, nicht nach ars.
+    # Beide Trierer Kreise bekommen dieselben (gemeinsamen) Autozahlen.
+    # Wer mit Autozahlen rechnet, muss deshalb nach car_unit zusammenfassen, nicht nach Kreis (ars).
     districts = districts.merge(kba.rename(columns={"ars": "car_unit"}), on="car_unit", how="left")
 
 no_cars = districts[districts["cars_2026"].isna()]
 if len(no_cars):
     sys.exit(f"Districts without car numbers: {no_cars['name'].tolist()}")
 
-# ---------------------------------------------------------------- Kreisnamen im Register zuordnen
+# ---------------------------------------------------------------- Kreisnamen aus dem Register zuordnen
 connection = sqlite3.connect(DB_PATH)
 names = pd.read_sql("SELECT district, state, COUNT(*) AS stations FROM stations GROUP BY district, state", connection)
 names["type"] = names["district"].str.extract(r"^(Kreisfreie Stadt|Stadtkreis)", expand=False) \
@@ -94,7 +95,7 @@ districts["key"] = districts["name"].map(normalise)
 mapping = names.merge(districts[["ars", "key", "type"]], on=["key", "type"], how="left")
 mapping["method"] = mapping["ars"].notna().map({True: "name and type", False: None})
 
-# Zweiter Versuch für Namen ohne Treffer: gleicher Name, Typ wird ignoriert
+# Zweiter Versuch für Namen ohne Treffer: nur der Name zählt, nicht ob Stadt oder Landkreis
 missing = mapping["ars"].isna()
 by_name = districts.drop_duplicates("key", keep=False).set_index("key")["ars"]  # nur eindeutige Namen
 mapping.loc[missing, "ars"] = mapping.loc[missing, "key"].map(by_name)

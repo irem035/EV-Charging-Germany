@@ -1,15 +1,17 @@
-"""Phase 4, Schritte 3 und 4: Kreistypen (Clustering) und eine Rangliste, wo als Nächstes gebaut werden sollte.
+"""Phase 4, Schritte 3 und 4: Kreise in Typen einteilen und eine Rangliste erstellen, wo zuerst gebaut werden sollte.
 
-1. Kreistypen: k-means auf vier Merkmalen (Bevölkerungsdichte, Anteil der Menschen in dicht besiedelten
-   Gemeinden, Autos pro Einwohner, E-Autos pro Einwohner). Die Zahl der Typen wird mit dem Silhouettenwert
-   gewählt. Kreise werden dann mit ähnlichen Kreisen verglichen, nicht mit ganz Deutschland.
-2. Priorität pro Kreis (car unit) aus drei Signalen, jedes in ein Perzentil umgewandelt (0 = am besten, 1 = am schlechtesten):
-   - Kapazitätslücke 2028: fehlende Leistung bis zum mittleren Versorgungsniveau (pro 1.000 E-Autos)
-   - Vergleichslücke: Ladeleistung pro E-Auto im Vergleich zum Median desselben Kreistyps
-   - Abdeckungslücke: Anteil der Bevölkerung mehr als 10 km von der nächsten Hochleistungssäule
-   Die Priorität ist der Mittelwert der drei Perzentile. Kreise mit vielen Firmenzulassungen fallen weg.
+1. Kreistypen: Ein Algorithmus (k-means) sortiert ähnliche Kreise in Gruppen, z. B. Großstädte oder ländliche
+   Kreise. Er schaut auf Einwohner pro km², wie viele Menschen in dichten Orten wohnen, Autos und E-Autos pro
+   Einwohner. So wird jeder Kreis mit ähnlichen Kreisen verglichen, nicht mit ganz Deutschland.
+2. Priorität pro Kreis aus drei Lücken:
+   - Kapazitätslücke: Wie viel Ladeleistung fehlt 2028 bis zum mittleren Kreis?
+   - Vergleichslücke: Hat der Kreis weniger Leistung pro E-Auto als ähnliche Kreise?
+   - Abdeckungslücke: Wie viele Menschen wohnen mehr als 10 km von einer sehr schnellen Säule entfernt?
+   Jede Lücke wird in einen Rang von 0 bis 1 umgerechnet (1 = größte Lücke). Die Priorität ist der
+   Durchschnitt. Kreise mit vielen Firmenautos werden nicht bewertet.
 
-Ergebnisse: Tabellen district_types, priorities; docs/priorities.csv; Diagramme district_types.png, priority_map.png
+Ergebnisse: Tabellen district_types und priorities, Datei docs/priorities.csv, Diagramme district_types.png und
+priority_map.png
 """
 
 import sqlite3
@@ -63,7 +65,7 @@ features = pd.DataFrame({
     "cars_per_1000": data["cars_per_1000"],
     "bev_per_1000": data["bev_per_1000"],
 })
-X = StandardScaler().fit_transform(features)  # gleiche Skala für alle Merkmale, sonst würde die Dichte alles bestimmen
+X = StandardScaler().fit_transform(features)  # alle Merkmale auf dieselbe Größenordnung bringen, sonst würde die Einwohnerdichte alles bestimmen
 best_k, best_score = None, -1
 for k in range(3, 7):
     labels = KMeans(n_clusters=k, n_init=20, random_state=RANDOM_STATE).fit_predict(X)
@@ -73,14 +75,14 @@ for k in range(3, 7):
         best_k, best_score = k, score
 data["type_id"] = KMeans(n_clusters=best_k, n_init=20, random_state=RANDOM_STATE).fit_predict(X)
 
-# Die Typen nach ihrer typischen Dichte benennen (von dicht nach dünn besiedelt)
+# Die Gruppen nach ihrer Einwohnerdichte sortieren (von dicht nach dünn besiedelt)
 profile = data.groupby("type_id").agg(
     districts=("car_unit", "count"), density=("density", "median"), dense_share=("dense_share", "median"),
     bev_per_1000=("bev_per_1000", "median"), cars_per_1000=("cars_per_1000", "median"),
     kw_per_ev=("kw_per_ev", "median"),
 ).sort_values("density", ascending=False)
-# Die Namen ergeben sich aus dem Profil: Typen, deren Einwohner meist in dicht besiedelten Gemeinden leben, sind Städte;
-# die anderen Typen sind Landkreise, sortiert nach E-Autos pro Einwohner.
+# Namen für die Gruppen: Wohnen die meisten Menschen in dichten Orten, heißt die Gruppe "Städte".
+# Die anderen Gruppen heißen "Landkreise" und werden nach E-Autos pro Einwohner unterschieden.
 profile["type"] = None
 cities = profile["dense_share"] >= 0.5
 profile.loc[cities, "type"] = ["Cities" if i == 0 else f"Cities {i + 1}" for i in range(cities.sum())]
@@ -102,7 +104,7 @@ signals = {
 data["priority_score"], percentiles = priority_score(signals)  # gleiche Gewichte; siehe sensitivity.py
 for name in signals:
     data[f"{name}_pct"] = percentiles[name]  # 1 = größte Lücke
-# Gleiche Werte werden nach Namen sortiert, damit die Rangliste nicht von winzigen Rundungsunterschieden abhängt
+# Bei gleicher Priorität entscheidet der Name, damit die Reihenfolge bei jedem Lauf gleich ist
 data["priority_score"] = data["priority_score"].round(10)
 data = data.sort_values(["priority_score", "unit_name"], ascending=[False, True])
 data["priority_rank"] = range(1, len(data) + 1)

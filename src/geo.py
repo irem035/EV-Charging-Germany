@@ -1,8 +1,8 @@
-"""Amtliche Grenzen von Deutschland, den Bundesländern und Kreisen für Karten.
+"""Zeichnet Karten mit den echten Grenzen von Deutschland, den Bundesländern und den Kreisen.
 
-Quelle: VG2500 (1:2.500.000) des Bundesamts für Kartographie und Geodäsie (BKG), Stand 1. Januar 2026,
-Lizenz Datenlizenz Deutschland – Namensnennung – Version 2.0 (© GeoBasis-DE / BKG 2026).
-Die Datei ist in UTM Zone 32N; sie wird wie die Ladesäulen in Längen- und Breitengrad umgerechnet.
+Die Grenzen kommen vom Bundesamt für Kartographie und Geodäsie (BKG), Datei VG2500, Stand 1. Januar 2026,
+Lizenz dl-de/by-2-0 (© GeoBasis-DE / BKG 2026). Die Koordinaten werden in Längen- und Breitengrad umgerechnet,
+damit sie zu den Ladesäulen passen.
 """
 
 from pathlib import Path
@@ -16,22 +16,23 @@ from pyproj import Transformer
 BOUNDARY_DIR = Path("data/raw/vg2500/vg2500")
 LEVELS = {"country": "STA", "states": "LAN", "districts": "KRS"}
 ATTRIBUTION = "Boundaries: © GeoBasis-DE / BKG 2026 (dl-de/by-2-0)"
-ASPECT = 1.6  # korrigiert grob die Kartenform in deutschen Breiten, wenn Längen- / Breitengrad gezeichnet werden
+ASPECT = 1.6  # damit Deutschland auf der Karte nicht gestaucht aussieht
 
 _to_lonlat = Transformer.from_crs("EPSG:25832", "EPSG:4326", always_xy=True)
 
 
 def signed_area(ring):
-    """Gaußsche Trapezformel: negativ für Ringe im Uhrzeigersinn (Außengrenzen in Shapefiles), positiv für Löcher."""
+    """Fläche einer Grenzlinie mit Vorzeichen: negativ bei einer Außengrenze, positiv bei einem Loch."""
     x, y = ring[:, 0], ring[:, 1]
     return 0.5 * float(np.sum(x * np.roll(y, -1) - np.roll(x, -1) * y))
 
 
 def load(level):
-    """Liste der Gebiete, je ein dict mit ars (Schlüssel), name, type, area und rings (Liste von N x 2 Arrays: lon, lat).
+    """Lädt alle Gebiete einer Ebene (Land, Bundesländer oder Kreise) mit Name, Nummer und Grenzlinien.
 
-    Nur Landflächen bleiben (GF = 9 in VG2500); Seen und Meer fallen weg. Löcher (eine Stadt in einem Landkreis)
-    werden weggelassen: Die Gebiete sind von groß nach klein sortiert, so wird die Stadt über den Landkreis gezeichnet.
+    Seen und Meer fallen weg. Liegt eine Stadt mitten in einem Landkreis, hat der Landkreis dort ein Loch.
+    Das Loch wird weggelassen und die Gebiete von groß nach klein sortiert. So wird die Stadt über den
+    Landkreis gezeichnet und ist trotzdem zu sehen.
     """
     path = BOUNDARY_DIR / f"VG2500_{LEVELS[level]}.shp"
     if not path.exists():
@@ -49,7 +50,7 @@ def load(level):
                 x, y = np.array(shape.points[start:end]).T
                 lon, lat = _to_lonlat.transform(x, y)
                 ring = np.column_stack([lon, lat])
-                if signed_area(ring) < 0:  # Außengrenze; Löcher fallen weg
+                if signed_area(ring) < 0:  # nur Außengrenzen behalten, Löcher weglassen
                     rings.append(ring)
             size = sum(-signed_area(ring) for ring in rings)
             areas.append({"ars": record["ARS"], "name": record["GEN"], "type": record["BEZ"], "area": size,
@@ -58,9 +59,9 @@ def load(level):
 
 
 def draw(ax, level, facecolor="none", edgecolor="#7f8c8d", linewidth=0.5, zorder=1, colors=None):
-    """Die Grenzen einer Ebene auf eine matplotlib-Achse zeichnen (Längen- / Breitengrad).
+    """Zeichnet die Grenzen einer Ebene in ein Diagramm.
 
-    colors: optionales dict ars -> Füllfarbe pro Gebiet; Gebiete ohne Farbe bekommen facecolor.
+    colors: Farbe pro Gebiet (optional). Gebiete ohne eigene Farbe bekommen facecolor.
     """
     polygons, faces = [], []
     for area in load(level):
@@ -93,10 +94,10 @@ def style(ax):
 
 
 def label_sides(points, texts, char_lon=0.1, height_lat=0.12, prefer="right"):
-    """Seite für jede Beschriftung ('right' oder 'left'), damit sich Namen naher Orte nicht überdecken.
+    """Entscheidet für jeden Ortsnamen, ob er rechts oder links vom Punkt steht.
 
-    Eine Beschriftung wird als Kasten in Grad angenähert: char_lon pro Zeichen breit, height_lat hoch.
-    Jede Beschriftung kommt auf die bevorzugte Seite, außer sie würde eine frühere überdecken; dann auf die andere.
+    Ziel: Namen von Orten, die nah beieinander liegen, sollen sich nicht überdecken. Jeder Name kommt auf die
+    bevorzugte Seite. Würde er dort einen anderen Namen überdecken, kommt er auf die andere Seite.
     """
     boxes, sides = [], []
     for (lon, lat), text in zip(points, texts):
@@ -113,11 +114,10 @@ def label_sides(points, texts, char_lon=0.1, height_lat=0.12, prefer="right"):
 
 
 def colors_by_car_unit(connection, values, cmap, vmin, vmax):
-    """Farbe pro Kreisschlüssel (ars) aus einem Wert pro car unit, für draw(colors=...).
+    """Macht aus einem Wert pro Kreis eine Farbe pro Kreis, für draw(colors=...).
 
-    Das Projekt nutzt car units (Kreise so, wie das KBA Autos zählt, siehe load_districts.py) und die Grenzen
-    von 2024; VG2500 hat die Grenzen von 2026, in denen Hanau (06415) ein eigener Kreis ist. Hanau bekommt die
-    Farbe des Main-Kinzig-Kreises (06435), zu dem es 2024 gehörte.
+    Die Karte hat schon die Grenzen von 2026, in denen Hanau ein eigener Kreis ist. Im Projekt zählt Hanau noch
+    zum Main-Kinzig-Kreis (Stand 2024), deshalb bekommt Hanau dessen Farbe.
     """
     import pandas as pd
 

@@ -1,8 +1,8 @@
-"""Phase 3, Schritt 2: Kennzahlen zur Versorgung pro Kreis, pro Bundesland und pro Jahr.
+"""Phase 3, Schritt 2: Wie gut ist jeder Kreis und jedes Bundesland mit Ladesäulen versorgt?
 
-Kennzahlen:
-- Ladepunkte pro 1.000 Einwohner (pro Kreis)
-- E-Autos (BEV + Plug-in-Hybride) pro Ladepunkt (pro car unit, siehe load_districts.py)
+Berechnet werden:
+- Ladepunkte pro 1.000 Einwohner
+- E-Autos (reine E-Autos und Plug-in-Hybride) pro Ladepunkt
 - Schnellladepunkte pro 100.000 Einwohner
 """
 
@@ -29,7 +29,7 @@ points = pd.read_sql(
     connection,
 )
 
-# Ein Ladepunkt gilt als schnell ab mehr als 22 kW; fehlt die Leistung, entscheidet der Säulentyp
+# Ein Ladepunkt ist schnell, wenn er mehr als 22 kW hat. Fehlt die Leistung, zählt die Angabe zur Säule
 points["fast"] = points["power_kw"].gt(FAST_LIMIT_KW) | (points["power_kw"].isna() & (points["station_type"] == "fast"))
 
 per_district = points.groupby("ars").agg(
@@ -42,7 +42,7 @@ districts[["points", "fast_points"]] = districts[["points", "fast_points"]].fill
 districts["points_per_1000"] = 1000 * districts["points"] / districts["population"]
 districts["fast_per_100k"] = 100_000 * districts["fast_points"] / districts["population"]
 
-# Autozahlen gelten für die ganze car unit (Trier + Trier-Saarburg), deshalb werden E-Auto-Kennzahlen pro Einheit berechnet
+# Trier und Trier-Saarburg haben gemeinsame Autozahlen, deshalb wird hier pro car unit gerechnet (siehe load_districts.py)
 units = districts.groupby("car_unit").agg(
     unit_name=("name", " + ".join), population=("population", "sum"), points=("points", "sum"),
     fast_points=("fast_points", "sum"), bev=("bev_2026", "first"), phev=("phev_2026", "first"),
@@ -55,9 +55,9 @@ units["bev_per_1000"] = 1000 * units["bev"] / units["population"]
 units["points_per_1000"] = 1000 * units["points"] / units["population"]
 units["bev_growth_2024_2026"] = units["bev"] / units["bev_2024"] - 1
 
-# Autos werden am Sitz des Halters zugelassen. Hersteller, Leasing- und Flottenfirmen melden viele Autos
-# an ihrem Sitz an (z. B. Wolfsburg), obwohl die Autos woanders fahren. Solche Kreise werden markiert und
-# nicht bewertet: ungewöhnlich viele Autos oder E-Autos pro Einwohner im Vergleich zum Median.
+# Autos werden dort angemeldet, wo der Halter sitzt. Autohersteller und Leasingfirmen melden deshalb sehr viele
+# Autos an ihrem Firmensitz an (z. B. Wolfsburg), obwohl sie überall in Deutschland fahren.
+# Kreise mit auffällig vielen Autos pro Einwohner werden deshalb markiert und nicht bewertet.
 units["cars_per_1000"] = 1000 * units["cars"] / units["population"]
 units["fleet_effect"] = (units["cars_per_1000"] > 1.15 * units["cars_per_1000"].median()) | (
     units["bev_per_1000"] > 2 * units["bev_per_1000"].median()
@@ -97,7 +97,7 @@ connection.close()
 units.reset_index().round(3).to_csv("docs/district_indicators.csv", index=False)
 states.round(3).to_csv("docs/state_indicators.csv")
 
-# Extreme Verhältnisse in Kreisen mit sehr wenigen E-Autos vermeiden und Flottenkreise weglassen
+# Kreise mit sehr wenigen E-Autos und Kreise mit vielen Firmenautos weglassen, sonst gibt es Ausreißer
 relevant = units[(units["evs"] >= 2000) & ~units["fleet_effect"]]
 print("\nMost electric cars per charging point (possible gaps):")
 print(relevant.nlargest(10, "evs_per_point")[["unit_name", "state", "evs", "points", "evs_per_point"]].round(1).to_string())

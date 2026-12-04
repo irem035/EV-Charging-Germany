@@ -1,11 +1,10 @@
-"""Die kleinen Datendateien für die Web-App schreiben (app/assets), damit die App ohne Datenbank läuft.
+"""Erstellt die Dateien, die die App braucht (Ordner app/assets). So läuft die App auch ohne Datenbank.
 
-- stations.csv.gz:       eine Zeile pro Standort (Säulen eines Betreibers an einer Adresse) mit Adresse, Betreiber,
-                         Leistung, Steckern (BNetzA, CC BY 4.0)
-- places.csv.gz:         jede Gemeinde mit ihrem Mittelpunkt, für die Ortssuche (Destatis)
-- districts.geojson:     Kreisgrenzen (BKG VG2500, dl-de/by-2-0) mit der Rangliste
+- stations.csv.gz:    alle Ladestandorte mit Adresse, Betreiber, Leistung und Steckern
+- places.csv.gz:      alle Gemeinden mit ihrer Lage, für die Ortssuche
+- districts.geojson:  die Grenzen der Kreise und ihr Platz in der Rangliste
 
-Nach priorities.py ausführen.
+Erst priorities.py ausführen, dann diese Datei.
 """
 
 import json
@@ -44,7 +43,7 @@ stations["lat"] = stations["lat"].round(5)
 stations["lon"] = stations["lon"].round(5)
 columns = ["station_id", "operator", "station_type", "max_kw", "n_points", "plugs", "address", "postcode", "city",
            "lat", "lon", "payment", "opening_hours", "commissioned"]
-sites = group_sites(stations[columns])  # Säulen eines Betreibers an einer Adresse werden ein Standort
+sites = group_sites(stations[columns])  # mehrere Säulen desselben Betreibers an derselben Adresse werden zu einem Eintrag
 sites["lat"], sites["lon"] = sites["lat"].round(5), sites["lon"].round(5)
 sites.to_csv(OUT_DIR / "stations.csv.gz", index=False, compression="gzip")
 print(f"stations.csv.gz: {len(stations):,} stations at {len(sites):,} sites")
@@ -66,7 +65,7 @@ ranking = pd.read_sql(
     connection,
 ).set_index("car_unit")
 car_unit = pd.read_sql("SELECT ars, car_unit FROM districts", connection).set_index("ars")["car_unit"]
-car_unit["06415"] = car_unit["06435"]  # Hanau: seit 2026 eigener Kreis, in diesem Projekt zum Main-Kinzig-Kreis gezählt
+car_unit["06415"] = car_unit["06435"]  # Hanau ist seit 2026 ein eigener Kreis; hier zählt es noch zum Main-Kinzig-Kreis
 connection.close()
 
 features = []

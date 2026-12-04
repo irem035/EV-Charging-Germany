@@ -1,4 +1,4 @@
-"""Kleine Hilfsfunktionen für mehrere Skripte. Sie brauchen keine Daten, deshalb können die Tests sie direkt prüfen."""
+"""Kleine Hilfsfunktionen, die mehrere Skripte nutzen. Die Tests prüfen sie direkt."""
 
 import numpy as np
 import pandas as pd
@@ -8,15 +8,15 @@ EARTH_RADIUS_KM = 6371.0
 
 
 def german_number(series):
-    """Deutsches Dezimalkomma in eine Zahl: '48,442398' -> 48.442398; leer oder ungültig -> NaN."""
+    """Macht aus Text mit Komma eine Zahl: '48,442398' -> 48.442398. Leer oder ungültig -> leer (NaN)."""
     text = series.map(lambda value: value.replace(",", ".").strip() if isinstance(value, str) else value)
     return pd.to_numeric(text, errors="coerce").astype(float)
 
 
 def nearest_km(targets, sources):
-    """Entfernung in km von jedem Ausgangspunkt zum nächsten Zielpunkt (Haversine auf einer Kugel).
+    """Für jeden Punkt in sources: Luftlinie in km zum nächsten Punkt in targets.
 
-    Beide Tabellen brauchen die Spalten lat und lon in Grad.
+    Beide Tabellen brauchen die Spalten lat (Breitengrad) und lon (Längengrad).
     """
     tree = BallTree(np.radians(targets[["lat", "lon"]].to_numpy()), metric="haversine")
     distance, _ = tree.query(np.radians(sources[["lat", "lon"]].to_numpy()), k=1)
@@ -24,11 +24,13 @@ def nearest_km(targets, sources):
 
 
 def priority_score(signals, weights=None):
-    """Jedes Signal in ein Perzentil umwandeln (1 = größte Lücke) und den gewichteten Mittelwert zurückgeben.
+    """Berechnet die Priorität aus mehreren Signalen.
 
-    signals: dict Name -> Series (höherer Wert = größere Lücke), alle mit demselben Index.
-    weights: dict Name -> Gewicht; None heißt gleiche Gewichte. Gewichte müssen >= 0 sein und zusammen 1 ergeben.
-    Gibt (score, percentiles) zurück; percentiles ist ein DataFrame mit einer Spalte pro Signal.
+    Jedes Signal wird in einen Rang von 0 bis 1 umgerechnet (1 = größte Lücke aller Kreise). Die Priorität ist
+    der Durchschnitt dieser Ränge.
+    signals: Name -> Werte pro Kreis (höher = größere Lücke)
+    weights: Name -> Gewicht. None heißt: alle gleich wichtig. Die Gewichte müssen zusammen 1 ergeben.
+    Gibt (Priorität, Ränge) zurück.
     """
     if weights is None:
         weights = {name: 1 / len(signals) for name in signals}

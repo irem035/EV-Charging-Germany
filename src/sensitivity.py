@@ -1,11 +1,10 @@
-"""Wie stabil ist die Rangliste, wenn die drei Signale anders gewichtet werden?
+"""Bleibt die Rangliste gleich, wenn man die drei Lücken unterschiedlich wichtig nimmt?
 
-Die Rangliste in priorities.py gibt jedem Signal (Kapazitätslücke 2028, Vergleichslücke, Abdeckungslücke)
-das gleiche Gewicht. Das ist eine Entscheidung. Dieses Skript wiederholt die Rangliste mit jeder Gewichtung in
-Schritten von 0,1, bei der jedes Signal mindestens 0,1 bekommt (36 Gewichtungen), und lässt jedes Signal einmal
-weg. Es zählt, wie oft ein Kreis in den Top 10 bleibt.
+In priorities.py zählen alle drei Lücken gleich viel. Das ist eine Entscheidung, keine feste Regel.
+Dieses Skript rechnet die Rangliste deshalb 36-mal mit anderen Gewichten neu (z. B. 50 %, 30 %, 20 %)
+und lässt jede Lücke einmal ganz weg. Dann zählt es, wie oft ein Kreis trotzdem in den Top 10 bleibt.
 
-Ergebnisse: docs/priority_sensitivity.csv, docs/charts/priority_stability.png
+Ergebnisse: docs/priority_sensitivity.csv und docs/charts/priority_stability.png
 """
 
 import itertools
@@ -23,10 +22,10 @@ SHOW = 15
 SIGNALS = ["capacity_gap", "peer_gap", "coverage_gap"]
 
 with sqlite3.connect(DB_PATH) as connection:
-    data = pd.read_sql("SELECT * FROM priorities", connection).set_index("car_unit")  # Namen sind nicht eindeutig
+    data = pd.read_sql("SELECT * FROM priorities", connection).set_index("car_unit")  # manche Kreisnamen gibt es doppelt, deshalb die Nummer als Schlüssel
     raw = pd.read_sql("SELECT car_unit, kw_to_median_per_1000_evs FROM district_demand", connection)
 
-# Dieselben drei Signale wie in priorities.py (Rohwerte; Perzentile werden für jede Gewichtung neu berechnet)
+# Dieselben drei Lücken wie in priorities.py
 signals = {
     "capacity_gap": data.index.to_series().map(raw.set_index("car_unit")["kw_to_median_per_1000_evs"]).fillna(0),
     "peer_gap": data["peer_gap"],

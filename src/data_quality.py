@@ -1,8 +1,8 @@
-"""Bericht zur Datenqualität des Ladesäulenregisters.
+"""Prüft, wie gut die Daten im Ladesäulenregister sind.
 
-Jede Prüfung markiert Ladeeinrichtungen mit einem Problem. Ergebnisse:
-- docs/data_quality.csv: eine Zeile pro Prüfung mit Anzahl und Anteil
-- Tabelle station_flags: eine Zeile pro Ladeeinrichtung und nicht bestandener Prüfung (zum späteren Filtern)
+Jede Prüfung markiert Säulen mit einem Problem. Ergebnis:
+- docs/data_quality.csv: pro Prüfung, wie viele Säulen betroffen sind
+- Tabelle station_flags: welche Säule welche Prüfung nicht bestanden hat (damit man sie später ausfiltern kann)
 """
 
 import sqlite3
@@ -21,7 +21,7 @@ connection = sqlite3.connect(DB_PATH)
 stations = pd.read_sql("SELECT * FROM stations", connection)
 points = pd.read_sql("SELECT * FROM charge_points", connection)
 
-# Pro Ladeeinrichtung: wie viele Punkte Daten haben, ihre Summe und höchste Leistung
+# Pro Säule: wie viele Ladepunkte eine Leistung haben, zusammen und der höchste Wert
 per_station = points.groupby("station_id").agg(
     points_listed=("point_no", "count"),
     points_power_sum=("power_kw", "sum"),
@@ -41,7 +41,7 @@ checks = {
         stations["commissioned"].isna(),
     "Number of points differs from points listed":
         stations["n_points"] != stations["points_listed"],
-    # Nur Ladeeinrichtungen, bei denen jeder Punkt eine Leistung hat; sonst ist die Summe sowieso zu klein
+    # Nur Säulen, bei denen jeder Ladepunkt eine Leistung hat. Fehlt eine, ist die Summe sowieso zu klein
     "Station power above sum of its points (+1 kW)":
         (stations["points_missing_power"] == 0) & (stations["power_kw"] > stations["points_power_sum"] + 1),
     "Station power below its strongest point (-1 kW)":
@@ -63,7 +63,7 @@ checks = {
 rows, flags = [], []
 for name, mask in checks.items():
     mask = mask.fillna(False)
-    # "check_name" statt "check": CHECK ist in SQL ein reserviertes Wort
+    # "check_name" statt "check", weil "check" in SQL schon ein Befehl ist
     rows.append({"check_name": name, "stations": int(mask.sum()), "share_percent": round(100 * mask.mean(), 2)})
     flags.append(pd.DataFrame({"station_id": stations.loc[mask, "station_id"], "check_name": name}))
 
@@ -71,7 +71,7 @@ report = pd.DataFrame(rows).sort_values("stations", ascending=False)
 flags = pd.concat(flags, ignore_index=True)
 flags.to_sql("station_flags", connection, if_exists="replace", index=False)
 
-# Zahlen zur Einordnung für den Bericht (keine Fehler)
+# Zusätzliche Zahlen für den Bericht (das sind keine Fehler)
 context = {
     "Stations": len(stations),
     "Charging points": len(points),
