@@ -1,390 +1,390 @@
-priority_rank,unit_name,state,type,priority_score,kw_per_ev,afir_ratio_projected,kw_to_median_projected,far_share,capacity_gap_pct,peer_gap_pct,coverage_gap_pct
-1,Odenwaldkreis,Hessen,"Counties, many electric cars",0.986,1.612,1.063,15561.343,0.189,0.997,0.99,0.972
-2,Calw,Baden-Württemberg,"Counties, many electric cars",0.959,1.505,1.23,31817.733,0.089,0.995,0.995,0.887
-3,Kusel,Rheinland-Pfalz,"Counties, many electric cars",0.958,2.049,1.433,7862.504,0.123,0.979,0.974,0.92
-4,Uelzen,Niedersachsen,"Counties, many electric cars",0.957,2.163,1.724,11990.783,0.149,0.964,0.959,0.949
-5,Hameln-Pyrmont,Niedersachsen,"Counties, many electric cars",0.946,2.156,1.53,21283.691,0.108,0.977,0.961,0.9
-6,Oldenburg,Niedersachsen,"Counties, many electric cars",0.936,2.457,1.839,19432.606,0.118,0.954,0.938,0.915
-7,Weilheim-Schongau,Bayern,"Counties, many electric cars",0.921,3.035,1.992,17767.672,0.288,0.936,0.838,0.99
-8,Biberach,Baden-Württemberg,"Counties, many electric cars",0.919,2.412,1.881,29813.846,0.082,0.949,0.943,0.864
-9,Sigmaringen,Baden-Württemberg,"Counties, many electric cars",0.919,2.604,1.917,15517.945,0.108,0.941,0.913,0.902
-10,Spree-Neiße,Brandenburg,"Counties, few electric cars",0.915,3.149,2.872,3288.285,0.593,0.758,0.987,1.0
-11,Kronach,Bayern,"Counties, many electric cars",0.909,2.957,2.087,5956.881,0.165,0.913,0.853,0.961
-12,Landshut,Bayern,"Counties, many electric cars",0.889,3.132,2.122,24050.095,0.131,0.923,0.823,0.923
-13,Waldshut,Baden-Württemberg,"Counties, many electric cars",0.889,3.131,2.409,17751.674,0.215,0.859,0.825,0.982
-14,Nienburg (Weser),Niedersachsen,"Counties, many electric cars",0.882,2.486,2.021,12438.439,0.046,0.928,0.931,0.787
-15,Neuburg-Schrobenhausen,Bayern,"Counties, many electric cars",0.88,2.778,1.802,12454.404,0.049,0.959,0.889,0.792
-16,Cochem-Zell,Rheinland-Pfalz,"Counties, many electric cars",0.863,3.123,2.785,3756.726,0.192,0.784,0.83,0.974
-17,Lüchow-Dannenberg,Niedersachsen,"Counties, many electric cars",0.863,3.714,2.227,4320.765,0.318,0.895,0.702,0.992
-18,Zollernalbkreis,Baden-Württemberg,"Counties, many electric cars",0.863,1.993,1.548,26924.672,0.01,0.972,0.977,0.64
-19,Gifhorn,Niedersachsen,"Counties, many electric cars",0.857,3.387,2.591,13854.141,0.15,0.83,0.787,0.954
-20,Tuttlingen,Baden-Württemberg,"Counties, many electric cars",0.853,2.984,2.209,14605.678,0.064,0.887,0.843,0.828
-21,Steinburg,Schleswig-Holstein,"Counties, many electric cars",0.848,3.388,2.253,12941.203,0.085,0.892,0.784,0.869
-22,Bad Dürkheim,Rheinland-Pfalz,"Counties, many electric cars",0.846,2.904,1.857,19050.429,0.028,0.951,0.864,0.722
-23,Eifelkreis Bitburg-Prüm,Rheinland-Pfalz,"Counties, many electric cars",0.839,3.584,2.802,6647.127,0.338,0.787,0.735,0.995
-24,Rhein-Lahn-Kreis,Rheinland-Pfalz,"Counties, many electric cars",0.826,2.58,2.311,11860.993,0.021,0.874,0.915,0.689
-25,Wittenberg,Sachsen-Anhalt,"Counties, few electric cars",0.822,4.735,3.38,1780.489,0.141,0.638,0.892,0.936
-26,Märkisch-Oderland,Brandenburg,"Counties, few electric cars",0.813,4.629,3.464,3718.834,0.134,0.62,0.895,0.925
-27,Straubing-Bogen,Bayern,"Counties, many electric cars",0.807,3.732,2.615,8771.371,0.113,0.828,0.684,0.91
-28,Rendsburg-Eckernförde,Schleswig-Holstein,"Counties, many electric cars",0.803,3.621,2.521,26449.631,0.074,0.848,0.72,0.841
-29,Reutlingen,Baden-Württemberg,"Counties, many electric cars",0.802,2.859,2.255,30752.919,0.013,0.884,0.871,0.65
-30,Regen,Bayern,"Counties, many electric cars",0.799,3.972,2.672,5114.9,0.17,0.815,0.617,0.964
-31,Rastatt,Baden-Württemberg,"Counties, many electric cars",0.793,3.013,2.375,23080.483,0.02,0.861,0.841,0.676
-32,Erzgebirgskreis,Sachsen,"Counties, few electric cars",0.786,4.335,3.7,1647.388,0.087,0.548,0.928,0.882
-33,Dillingen a.d.Donau,Bayern,"Counties, many electric cars",0.784,3.256,2.813,5887.701,0.037,0.781,0.812,0.758
-34,Freyung-Grafenau,Bayern,"Counties, many electric cars",0.783,4.012,2.902,4800.133,0.283,0.761,0.602,0.987
-35,Rhein-Neckar-Kreis,Baden-Württemberg,"Counties, many electric cars",0.783,2.968,2.206,95434.864,0.004,0.897,0.846,0.607
-36,Landsberg am Lech,Bayern,"Counties, many electric cars",0.782,3.808,2.474,16075.485,0.066,0.853,0.663,0.83
-37,Neckar-Odenwald-Kreis,Baden-Württemberg,"Counties, many electric cars",0.782,3.426,2.692,9228.041,0.038,0.81,0.776,0.761
-38,Bad Tölz-Wolfratshausen,Bayern,"Counties, many electric cars",0.77,3.168,2.392,12751.949,0.006,0.864,0.82,0.627
-39,"München, Landeshauptstadt",Bayern,Cities,0.766,1.43,1.055,418454.727,0.0,1.0,1.0,0.298
-40,Havelland,Brandenburg,"Counties, few electric cars",0.761,4.483,3.855,166.622,0.079,0.514,0.91,0.859
-41,Hochtaunuskreis,Hessen,"Counties, many electric cars",0.761,1.519,1.198,57571.676,0.0,0.992,0.992,0.298
-42,Fürth,Bayern,"Counties, many electric cars",0.756,1.884,1.33,22012.183,0.0,0.987,0.982,0.298
-43,Saarlouis,Saarland,"Counties, many electric cars",0.756,1.863,1.278,28606.275,0.0,0.985,0.985,0.298
-44,Weißenburg-Gunzenhausen,Bayern,"Counties, many electric cars",0.756,3.766,2.991,5013.193,0.075,0.746,0.676,0.846
-45,Hochsauerlandkreis,Nordrhein-Westfalen,"Counties, many electric cars",0.754,3.521,3.174,11360.61,0.064,0.684,0.753,0.825
-46,Lüneburg,Niedersachsen,"Counties, many electric cars",0.754,3.517,2.733,13686.339,0.026,0.805,0.756,0.702
-47,"Offenbach am Main, Stadt",Hessen,Cities,0.754,1.583,1.67,15053.679,0.0,0.967,0.997,0.298
-48,Rhein-Pfalz-Kreis,Rheinland-Pfalz,"Counties, many electric cars",0.751,2.093,1.315,26631.307,0.0,0.99,0.967,0.298
-49,Holzminden,Niedersachsen,"Counties, many electric cars",0.748,2.088,1.546,8258.947,0.0,0.974,0.972,0.298
-50,"Darmstadt, Wissenschaftsstadt",Hessen,Cities,0.741,2.483,1.785,23540.972,0.0,0.961,0.964,0.298
-51,Oberhavel,Brandenburg,"Counties, few electric cars",0.74,5.038,3.654,2440.135,0.052,0.566,0.856,0.799
-52,"Bonn, Stadt",Nordrhein-Westfalen,Cities,0.738,2.905,1.479,99447.863,0.0,0.982,0.933,0.298
-53,"Düsseldorf, Stadt",Nordrhein-Westfalen,Cities,0.736,2.557,1.807,148217.703,0.0,0.956,0.954,0.298
-54,Prignitz,Brandenburg,"Counties, few electric cars",0.735,3.696,4.032,0.0,0.34,0.252,0.956,0.997
-55,Lippe,Nordrhein-Westfalen,"Counties, many electric cars",0.732,2.239,1.906,43291.037,0.0,0.946,0.951,0.298
-56,Amberg-Sulzbach,Bayern,"Counties, many electric cars",0.731,3.951,3.318,3774.31,0.12,0.65,0.625,0.918
-57,Esslingen,Baden-Württemberg,"Counties, many electric cars",0.728,2.287,1.871,79499.97,0.0,0.938,0.949,0.298
-58,"Frankfurt am Main, Stadt",Hessen,Cities,0.728,2.243,2.041,97395.678,0.0,0.907,0.979,0.298
-59,Enzkreis,Baden-Württemberg,"Counties, many electric cars",0.726,2.337,1.952,26586.158,0.0,0.933,0.946,0.298
-60,"Leverkusen, Stadt",Nordrhein-Westfalen,Cities,0.726,2.451,2.092,19538.665,0.0,0.91,0.969,0.298
-61,Südliche Weinstraße,Rheinland-Pfalz,"Counties, many electric cars",0.722,2.546,1.944,15158.017,0.0,0.943,0.925,0.298
-62,Donau-Ries,Bayern,"Counties, many electric cars",0.722,3.987,2.859,9615.491,0.045,0.771,0.614,0.779
-63,Ludwigsburg,Baden-Württemberg,"Counties, many electric cars",0.722,2.461,1.959,76126.532,0.0,0.931,0.936,0.298
-64,Potsdam-Mittelmark,Brandenburg,"Counties, many electric cars",0.72,4.046,2.818,13688.671,0.048,0.779,0.591,0.789
-65,Siegen-Wittgenstein,Nordrhein-Westfalen,"Counties, many electric cars",0.716,3.551,3.09,13097.613,0.025,0.71,0.74,0.697
-66,Olpe,Nordrhein-Westfalen,"Counties, many electric cars",0.712,2.578,2.052,16991.979,0.0,0.92,0.918,0.298
-67,Schwäbisch Hall,Baden-Württemberg,"Counties, many electric cars",0.71,3.726,3.105,10828.965,0.03,0.712,0.689,0.728
-68,Miltenberg,Bayern,"Counties, many electric cars",0.708,2.657,2.065,14339.845,0.0,0.918,0.907,0.298
-69,"Köln, Stadt",Nordrhein-Westfalen,Cities,0.707,2.995,2.152,136991.55,0.0,0.902,0.92,0.298
-70,Main-Spessart,Bayern,"Counties, many electric cars",0.704,3.824,3.238,5246.567,0.045,0.671,0.658,0.781
-71,Heilbronn,Baden-Württemberg,"Counties, many electric cars",0.695,3.965,2.773,34937.268,0.019,0.789,0.622,0.674
-72,Bodenseekreis,Baden-Württemberg,"Counties, many electric cars",0.694,2.86,2.044,30328.11,0.0,0.915,0.869,0.298
-73,Stade,Niedersachsen,"Counties, many electric cars",0.694,2.843,2.128,23262.969,0.0,0.905,0.879,0.298
-74,Wetteraukreis,Hessen,"Counties, many electric cars",0.693,2.672,2.296,33172.211,0.0,0.877,0.905,0.298
-75,Rheingau-Taunus-Kreis,Hessen,"Counties, many electric cars",0.689,2.693,2.322,21455.407,0.0,0.871,0.897,0.298
-76,"Wuppertal, Stadt",Nordrhein-Westfalen,Cities,0.687,2.995,2.491,22221.513,0.0,0.841,0.923,0.298
-77,Starnberg,Bayern,"Counties, many electric cars",0.686,3.096,2.07,26009.038,0.0,0.925,0.835,0.298
-78,Celle,Niedersachsen,"Counties, many electric cars",0.683,4.003,3.416,4984.585,0.054,0.632,0.609,0.807
-79,Groß-Gerau,Hessen,"Counties, many electric cars",0.683,3.388,1.684,77339.477,0.0,0.969,0.781,0.298
-80,Rheinisch-Bergischer Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.683,2.685,2.459,28670.836,0.0,0.851,0.9,0.298
-81,Böblingen,Baden-Württemberg,"Counties, many electric cars",0.68,2.787,2.353,72097.503,0.0,0.856,0.887,0.298
-82,Görlitz,Sachsen,"Counties, few electric cars",0.68,4.879,3.882,0.0,0.117,0.252,0.877,0.913
-83,"Krefeld, Stadt",Nordrhein-Westfalen,Cities,0.68,3.432,2.285,17976.476,0.0,0.882,0.861,0.298
-84,Sömmerda,Thüringen,"Counties, few electric cars",0.68,5.014,4.02,0.0,0.137,0.252,0.859,0.931
-85,Offenbach,Hessen,"Counties, many electric cars",0.68,2.961,2.227,36690.965,0.0,0.889,0.851,0.298
-86,Neustadt a.d.Aisch-Bad Windsheim,Bayern,"Counties, many electric cars",0.679,4.571,3.182,5192.825,0.086,0.686,0.47,0.879
-87,"Stuttgart, Stadtkreis",Baden-Württemberg,Cities,0.678,3.147,2.498,79474.328,0.0,0.833,0.902,0.298
-88,Traunstein,Bayern,"Counties, many electric cars",0.677,4.121,2.727,16097.027,0.012,0.812,0.571,0.648
-89,"Essen, Stadt",Nordrhein-Westfalen,Cities,0.675,3.294,2.479,50424.22,0.0,0.843,0.884,0.298
-90,Ennepe-Ruhr-Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.672,2.821,2.519,26307.262,0.0,0.835,0.882,0.298
-91,"Bielefeld, Stadt",Nordrhein-Westfalen,Cities,0.671,3.479,2.38,36466.805,0.0,0.866,0.848,0.298
-92,Kelheim,Bayern,"Counties, many electric cars",0.669,3.275,2.214,12714.428,0.0,0.9,0.81,0.298
-93,Passau,Bayern,"Counties, many electric cars",0.669,4.328,3.042,11259.611,0.035,0.738,0.517,0.753
-94,Aschaffenburg,Bayern,"Counties, many electric cars",0.666,4.217,2.755,14995.605,0.013,0.797,0.548,0.653
-95,Märkischer Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.664,3.23,2.26,34740.358,0.0,0.879,0.815,0.298
-96,Herzogtum Lauenburg,Schleswig-Holstein,"Counties, many electric cars",0.659,4.36,3.058,10154.049,0.032,0.73,0.512,0.735
-97,Rems-Murr-Kreis,Baden-Württemberg,"Counties, many electric cars",0.657,3.129,2.477,40176.145,0.0,0.846,0.828,0.298
-98,Bautzen,Sachsen,"Counties, few electric cars",0.656,5.856,5.135,0.0,0.143,0.252,0.774,0.941
-99,"Münster, Stadt",Nordrhein-Westfalen,Cities,0.655,3.352,2.77,23783.538,0.0,0.792,0.874,0.298
-100,Rottal-Inn,Bayern,"Counties, many electric cars",0.655,3.358,2.379,13435.591,0.0,0.869,0.797,0.298
-101,Segeberg,Schleswig-Holstein,"Counties, many electric cars",0.655,4.039,3.12,13869.14,0.016,0.707,0.594,0.663
-102,Aurich,Niedersachsen,"Counties, many electric cars",0.644,4.272,3.315,5741.994,0.034,0.653,0.527,0.751
-103,Sächsische Schweiz-Osterzgebirge,Sachsen,"Counties, few electric cars",0.644,5.74,4.928,0.0,0.087,0.252,0.794,0.884
-104,Breisgau-Hochschwarzwald,Baden-Württemberg,"Counties, many electric cars",0.638,4.23,3.255,10744.889,0.027,0.663,0.54,0.71
-105,Elbe-Elster,Brandenburg,"Counties, few electric cars",0.638,5.595,5.096,0.0,0.078,0.252,0.807,0.853
-106,Lörrach,Baden-Württemberg,"Counties, many electric cars",0.636,3.449,2.528,19596.317,0.0,0.838,0.771,0.298
-107,"Potsdam, Stadt",Brandenburg,Cities,0.635,3.394,2.994,6180.247,0.0,0.74,0.866,0.298
-108,"Baden-Baden, Stadtkreis",Baden-Württemberg,"Counties, many electric cars",0.634,3.391,2.595,5122.459,0.0,0.825,0.779,0.298
-109,Bayreuth,Bayern,"Counties, many electric cars",0.634,4.912,3.722,1009.538,0.153,0.542,0.404,0.956
-110,Germersheim,Rheinland-Pfalz,"Counties, many electric cars",0.633,3.989,3.241,5608.619,0.005,0.668,0.612,0.62
-111,Jerichower Land,Sachsen-Anhalt,"Counties, few electric cars",0.629,6.533,4.637,0.0,0.214,0.252,0.656,0.979
-112,Sonneberg,Thüringen,"Counties, few electric cars",0.625,4.193,3.378,758.778,0.0,0.635,0.941,0.298
-113,Warendorf,Nordrhein-Westfalen,"Counties, many electric cars",0.625,4.169,3.736,2413.055,0.045,0.535,0.555,0.784
-114,Neunkirchen,Saarland,"Counties, many electric cars",0.622,3.31,2.865,6712.449,0.0,0.766,0.802,0.298
-115,"Trier, kreisfreie Stadt + Trier-Saarburg",Rheinland-Pfalz,"Counties, many electric cars",0.62,4.07,3.7,2644.295,0.029,0.55,0.586,0.725
-116,Bad Kreuznach,Rheinland-Pfalz,"Counties, many electric cars",0.619,4.404,3.133,7068.376,0.014,0.699,0.501,0.656
-117,Donnersbergkreis,Rheinland-Pfalz,"Counties, many electric cars",0.619,3.97,4.534,0.0,0.221,0.252,0.62,0.985
-118,Emmendingen,Baden-Württemberg,"Counties, many electric cars",0.618,3.586,2.652,12839.959,0.0,0.823,0.733,0.298
-119,Höxter,Nordrhein-Westfalen,"Counties, many electric cars",0.616,4.73,3.803,665.408,0.096,0.524,0.429,0.895
-120,Ahrweiler,Rheinland-Pfalz,"Counties, many electric cars",0.614,4.256,3.142,5869.987,0.004,0.692,0.532,0.617
-121,Eichsfeld,Thüringen,"Counties, few electric cars",0.614,6.2,5.069,0.0,0.085,0.252,0.717,0.871
-122,Gütersloh,Nordrhein-Westfalen,"Counties, many electric cars",0.613,3.288,3.039,22548.118,0.0,0.735,0.805,0.298
-123,Rhein-Sieg-Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.611,3.633,2.657,47924.618,0.0,0.82,0.715,0.298
-124,Mühldorf a.Inn,Bayern,"Counties, many electric cars",0.61,5.086,3.364,4241.285,0.063,0.643,0.368,0.82
-125,Cham,Bayern,"Counties, many electric cars",0.609,4.572,3.311,4602.195,0.026,0.656,0.468,0.704
-126,St. Wendel,Saarland,"Counties, many electric cars",0.607,3.122,3.132,2871.974,0.0,0.689,0.833,0.298
-127,"Dortmund, Stadt",Nordrhein-Westfalen,Cities,0.605,4.101,2.921,33880.019,0.0,0.756,0.761,0.298
-128,Karlsruhe,Baden-Württemberg,"Counties, many electric cars",0.602,3.683,2.731,35835.707,0.0,0.802,0.704,0.298
-129,Saalekreis,Sachsen-Anhalt,"Counties, few electric cars",0.602,6.013,4.876,0.0,0.052,0.252,0.751,0.802
-130,Fürstenfeldbruck,Bayern,"Counties, many electric cars",0.599,3.724,2.715,15651.22,0.0,0.807,0.692,0.298
-131,"Mainz, kreisfreie Stadt",Rheinland-Pfalz,Cities,0.596,4.058,3.08,10232.213,0.0,0.72,0.769,0.298
-132,Augsburg,Bayern,Cities,0.593,4.177,2.968,13096.031,0.0,0.743,0.738,0.298
-133,Mittelsachsen,Sachsen,"Counties, few electric cars",0.592,6.248,4.58,0.0,0.056,0.252,0.71,0.815
-134,Altenkirchen (Westerwald),Rheinland-Pfalz,"Counties, many electric cars",0.587,3.532,3.09,6566.971,0.0,0.715,0.748,0.298
-135,Minden-Lübbecke,Nordrhein-Westfalen,"Counties, many electric cars",0.586,3.801,2.784,25313.524,0.0,0.794,0.666,0.298
-136,Merzig-Wadern,Saarland,"Counties, many electric cars",0.584,3.602,3.073,4346.753,0.0,0.725,0.728,0.298
-137,Friesland,Niedersachsen,"Counties, many electric cars",0.583,4.159,3.706,1028.122,0.01,0.545,0.56,0.643
-138,Wesermarsch,Niedersachsen,"Counties, many electric cars",0.583,3.925,2.689,5991.387,0.0,0.817,0.632,0.298
-139,Saalfeld-Rudolstadt,Thüringen,"Counties, few electric cars",0.581,6.372,4.832,0.0,0.053,0.252,0.686,0.805
-140,Rosenheim,Bayern,"Counties, many electric cars",0.579,5.065,3.571,5999.499,0.042,0.591,0.375,0.771
-141,Tübingen,Baden-Württemberg,"Counties, many electric cars",0.578,3.907,2.745,16932.804,0.0,0.799,0.635,0.298
-142,Birkenfeld,Rheinland-Pfalz,"Counties, few electric cars",0.576,5.767,4.455,0.0,0.021,0.252,0.789,0.686
-143,Darmstadt-Dieburg,Hessen,"Counties, many electric cars",0.572,3.87,2.827,21718.946,0.0,0.776,0.64,0.298
-144,Steinfurt,Nordrhein-Westfalen,"Counties, many electric cars",0.572,3.619,3.143,24112.559,0.0,0.694,0.722,0.298
-145,Altmarkkreis Salzwedel,Sachsen-Anhalt,"Counties, few electric cars",0.566,7.708,7.22,0.0,0.171,0.252,0.481,0.967
-146,Kleve,Nordrhein-Westfalen,"Counties, many electric cars",0.565,3.864,2.944,17561.782,0.0,0.751,0.645,0.298
-147,Schwarzwald-Baar-Kreis,Baden-Württemberg,"Counties, many electric cars",0.565,3.716,3.114,9238.365,0.0,0.697,0.699,0.298
-148,"Bottrop, Stadt",Nordrhein-Westfalen,Cities,0.562,4.104,3.435,2445.661,0.0,0.63,0.758,0.298
-149,Mayen-Koblenz,Rheinland-Pfalz,"Counties, many electric cars",0.561,4.648,3.547,4615.469,0.009,0.594,0.455,0.635
-150,Wittmund,Niedersachsen,"Counties, many electric cars",0.56,5.274,3.331,1472.353,0.024,0.645,0.339,0.694
-151,Mansfeld-Südharz,Sachsen-Anhalt,"Counties, few electric cars",0.556,7.813,6.889,0.0,0.15,0.252,0.465,0.951
-152,Rhein-Kreis Neuss,Nordrhein-Westfalen,"Counties, many electric cars",0.554,3.869,3.08,24683.236,0.0,0.722,0.643,0.298
-153,Augsburg,Bayern,"Counties, many electric cars",0.55,4.535,3.67,3810.224,0.004,0.563,0.476,0.612
-154,Unstrut-Hainich-Kreis,Thüringen,"Counties, few electric cars",0.548,5.745,5.224,0.0,0.002,0.252,0.792,0.599
-155,Osnabrück,Niedersachsen,"Counties, many electric cars",0.546,3.81,3.2,18133.304,0.0,0.679,0.661,0.298
-156,"Mülheim an der Ruhr, Stadt",Nordrhein-Westfalen,Cities,0.543,4.098,3.649,2168.806,0.0,0.568,0.763,0.298
-157,Oder-Spree,Brandenburg,"Counties, few electric cars",0.543,6.355,4.273,0.0,0.021,0.252,0.694,0.684
-158,Ostalbkreis,Baden-Württemberg,"Counties, many electric cars",0.543,3.938,3.121,15701.618,0.0,0.704,0.627,0.298
-159,Coesfeld,Nordrhein-Westfalen,"Counties, many electric cars",0.542,4.037,3.052,13935.303,0.0,0.733,0.596,0.298
-160,Lichtenfels,Bayern,"Counties, many electric cars",0.542,3.83,3.227,2159.475,0.0,0.676,0.653,0.298
-161,Vogtlandkreis,Sachsen,"Counties, few electric cars",0.542,6.036,5.333,0.0,0.007,0.252,0.746,0.63
-162,Grafschaft Bentheim,Niedersachsen,"Counties, many electric cars",0.542,4.157,2.89,10774.133,0.0,0.763,0.563,0.298
-163,"Solingen, Klingenstadt",Nordrhein-Westfalen,Cities,0.542,4.227,3.516,2960.031,0.0,0.602,0.725,0.298
-164,Göttingen,Niedersachsen,"Counties, many electric cars",0.541,4.685,3.679,3566.997,0.004,0.558,0.45,0.614
-165,Erlangen,Bayern,Cities,0.539,4.362,3.465,2784.001,0.0,0.622,0.697,0.298
-166,Neustadt a.d.Waldnaab,Bayern,"Counties, many electric cars",0.539,5.048,3.871,19.567,0.031,0.504,0.38,0.733
-167,Schwabach,Bayern,"Counties, many electric cars",0.539,3.745,3.383,1127.873,0.0,0.64,0.679,0.298
-168,Herford,Nordrhein-Westfalen,"Counties, many electric cars",0.535,3.854,3.258,10562.007,0.0,0.658,0.648,0.298
-169,Oberbergischer Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.535,3.743,3.45,7956.225,0.0,0.625,0.681,0.298
-170,"Hamm, Stadt",Nordrhein-Westfalen,Cities,0.534,4.15,3.669,1630.803,0.0,0.56,0.743,0.298
-171,Kyffhäuserkreis,Thüringen,"Counties, few electric cars",0.534,6.955,6.149,0.0,0.04,0.252,0.584,0.766
-172,Kempten (Allgäu),Bayern,Cities,0.533,4.913,2.997,5654.791,0.0,0.748,0.553,0.298
-173,Pinneberg,Schleswig-Holstein,"Counties, many electric cars",0.533,4.841,3.647,4164.595,0.004,0.571,0.419,0.609
-174,Anhalt-Bitterfeld,Sachsen-Anhalt,"Counties, few electric cars",0.532,8.319,6.002,0.0,0.138,0.252,0.411,0.933
-175,Alb-Donau-Kreis,Baden-Württemberg,"Counties, many electric cars",0.531,5.681,3.6,3703.869,0.028,0.586,0.293,0.715
-176,Mecklenburgische Seenplatte,Mecklenburg-Vorpommern,"Counties, few electric cars",0.529,8.694,7.859,0.0,0.179,0.252,0.365,0.969
-177,Mainz-Bingen,Rheinland-Pfalz,"Counties, many electric cars",0.524,4.283,2.945,16030.699,0.0,0.753,0.522,0.298
-178,Barnim,Brandenburg,"Counties, few electric cars",0.522,7.098,6.398,0.0,0.034,0.252,0.566,0.748
-179,Bamberg,Bayern,"Counties, many electric cars",0.519,5.239,3.766,1027.631,0.021,0.53,0.347,0.681
-180,Hildburghausen,Thüringen,"Counties, few electric cars",0.516,8.519,6.218,0.0,0.111,0.252,0.388,0.907
-181,Erlangen-Höchstadt,Bayern,"Counties, many electric cars",0.515,4.524,2.895,15384.544,0.0,0.769,0.478,0.298
-182,"Ulm, Stadtkreis",Baden-Württemberg,Cities,0.515,5.006,3.091,7052.705,0.0,0.717,0.53,0.298
-183,Kaiserslautern,Rheinland-Pfalz,"Counties, many electric cars",0.514,4.227,3.128,4815.725,0.0,0.702,0.542,0.298
-184,Heidenheim,Baden-Württemberg,"Counties, many electric cars",0.513,4.846,3.889,0.0,0.085,0.252,0.414,0.874
-185,Ravensburg,Baden-Württemberg,"Counties, many electric cars",0.507,5.634,3.694,3594.483,0.017,0.555,0.301,0.666
-186,Borken,Nordrhein-Westfalen,"Counties, many electric cars",0.506,4.114,3.322,17052.581,0.0,0.648,0.573,0.298
-187,Vechta,Niedersachsen,"Counties, many electric cars",0.506,4.689,2.862,12954.364,0.0,0.774,0.445,0.298
-188,Göppingen,Baden-Württemberg,"Counties, many electric cars",0.505,4.195,3.238,10340.803,0.0,0.666,0.55,0.298
-189,Nürnberg,Bayern,Cities,0.505,4.768,3.443,12634.764,0.0,0.627,0.589,0.298
-190,Freudenstadt,Baden-Württemberg,"Counties, many electric cars",0.502,5.638,3.723,1196.695,0.017,0.54,0.298,0.668
-191,"Mannheim, Stadtkreis",Baden-Württemberg,Cities,0.501,4.695,3.525,7272.403,0.0,0.599,0.607,0.298
-192,"Frankenthal (Pfalz), kreisfreie Stadt",Rheinland-Pfalz,Cities,0.5,4.441,3.743,284.155,0.0,0.532,0.671,0.298
-193,Rhein-Erft-Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.5,4.317,3.178,20580.319,0.0,0.681,0.519,0.298
-194,Recklinghausen,Nordrhein-Westfalen,Cities,0.496,4.443,3.806,1984.169,0.0,0.522,0.668,0.298
-195,Soest,Nordrhein-Westfalen,"Counties, many electric cars",0.494,4.374,3.232,13876.118,0.0,0.674,0.509,0.298
-196,"Berlin, Stadt",Berlin,Cities,0.493,4.44,3.871,444.989,0.0,0.506,0.674,0.298
-197,Uckermark,Brandenburg,"Counties, few electric cars",0.493,9.776,7.781,0.0,0.154,0.252,0.267,0.959
-198,Greiz,Thüringen,"Counties, few electric cars",0.485,7.103,4.688,0.0,0.012,0.252,0.558,0.645
-199,Harburg,Niedersachsen,"Counties, many electric cars",0.482,4.442,3.258,11815.743,0.0,0.661,0.488,0.298
-200,Nordsachsen,Sachsen,"Counties, few electric cars",0.479,8.959,7.936,0.0,0.075,0.252,0.342,0.843
-201,Stendal,Sachsen-Anhalt,"Counties, few electric cars",0.479,9.82,7.486,0.0,0.135,0.252,0.257,0.928
-202,Dachau,Bayern,"Counties, many electric cars",0.475,4.918,3.068,8218.199,0.0,0.728,0.398,0.298
-203,"Heidelberg, Stadtkreis",Baden-Württemberg,Cities,0.474,4.975,3.583,2354.162,0.0,0.589,0.535,0.298
-204,"Hagen, Stadt der FernUniversität",Nordrhein-Westfalen,Cities,0.471,4.718,3.843,234.798,0.0,0.517,0.599,0.298
-205,Bamberg,Bayern,Cities,0.47,4.801,3.727,599.097,0.0,0.537,0.576,0.298
-206,Forchheim,Bayern,"Counties, many electric cars",0.47,5.244,5.013,0.0,0.055,0.252,0.344,0.812
-207,Dithmarschen,Schleswig-Holstein,"Counties, many electric cars",0.464,5.94,5.819,0.0,0.109,0.252,0.237,0.905
-208,Altötting,Bayern,"Counties, many electric cars",0.463,4.432,3.542,2885.064,0.0,0.596,0.494,0.298
-209,Mettmann,Nordrhein-Westfalen,"Counties, many electric cars",0.463,4.355,3.619,8579.977,0.0,0.576,0.514,0.298
-210,Vorpommern-Rügen,Mecklenburg-Vorpommern,"Counties, few electric cars",0.459,11.081,10.685,0.0,0.142,0.252,0.188,0.938
-211,"Ludwigshafen am Rhein, kreisfreie Stadt",Rheinland-Pfalz,Cities,0.458,5.389,3.473,3429.621,0.0,0.617,0.46,0.298
-212,Nordfriesland,Schleswig-Holstein,"Counties, many electric cars",0.458,6.033,4.62,0.0,0.105,0.252,0.226,0.897
-213,Leipzig,Sachsen,"Counties, few electric cars",0.456,5.443,4.159,0.0,0.0,0.252,0.817,0.298
-214,Vulkaneifel,Rheinland-Pfalz,"Counties, many electric cars",0.456,4.744,3.982,0.0,0.023,0.252,0.424,0.692
-215,Schweinfurt,Bayern,"Counties, many electric cars",0.455,4.58,3.523,3041.85,0.0,0.604,0.463,0.298
-216,Ilm-Kreis,Thüringen,"Counties, few electric cars",0.453,9.837,9.169,0.0,0.078,0.252,0.252,0.856
-217,Ebersberg,Bayern,"Counties, many electric cars",0.452,4.688,3.507,4508.519,0.0,0.609,0.447,0.298
-218,Fulda,Hessen,"Counties, many electric cars",0.451,5.181,3.986,0.0,0.033,0.252,0.355,0.746
-219,Salzlandkreis,Sachsen-Anhalt,"Counties, few electric cars",0.451,9.157,7.694,0.0,0.043,0.252,0.326,0.774
-220,"Dessau-Roßlau, Stadt",Sachsen-Anhalt,"Counties, few electric cars",0.45,5.732,4.279,0.0,0.0,0.252,0.799,0.298
-221,"Oldenburg (Oldenburg), Stadt",Niedersachsen,Cities,0.448,5.338,3.652,3361.524,0.0,0.573,0.473,0.298
-222,Heinsberg,Nordrhein-Westfalen,"Counties, many electric cars",0.447,4.729,3.487,6262.169,0.0,0.612,0.432,0.298
-223,Dahme-Spreewald,Brandenburg,"Counties, few electric cars",0.446,9.828,7.539,0.0,0.068,0.252,0.254,0.833
-224,Ludwigslust-Parchim,Mecklenburg-Vorpommern,"Counties, few electric cars",0.444,13.119,11.628,0.0,0.192,0.252,0.103,0.977
-225,Landkreis Rostock,Mecklenburg-Vorpommern,"Counties, few electric cars",0.443,11.843,9.922,0.0,0.145,0.252,0.134,0.943
-226,Wunsiedel i.Fichtelgebirge,Bayern,"Counties, many electric cars",0.442,6.169,4.338,0.0,0.085,0.252,0.208,0.866
-227,Cuxhaven,Niedersachsen,"Counties, many electric cars",0.44,5.474,5.462,0.0,0.036,0.252,0.314,0.756
-228,"Worms, kreisfreie Stadt",Rheinland-Pfalz,"Counties, few electric cars",0.439,5.967,4.206,0.0,0.0,0.252,0.766,0.298
-229,Börde,Sachsen-Anhalt,"Counties, few electric cars",0.438,11.384,7.394,0.0,0.093,0.252,0.172,0.889
-230,Wolfenbüttel,Niedersachsen,"Counties, many electric cars",0.438,4.701,3.616,2048.212,0.0,0.578,0.437,0.298
-231,Burgenlandkreis,Sachsen-Anhalt,"Counties, few electric cars",0.437,8.398,6.676,0.0,0.015,0.252,0.401,0.658
-232,Werra-Meißner-Kreis,Hessen,"Counties, many electric cars",0.437,7.413,5.709,0.0,0.147,0.252,0.113,0.946
-233,Vorpommern-Greifswald,Mecklenburg-Vorpommern,"Counties, few electric cars",0.435,11.524,10.295,0.0,0.095,0.252,0.162,0.892
-234,Würzburg,Bayern,"Counties, many electric cars",0.434,5.528,4.687,0.0,0.032,0.252,0.308,0.74
-235,"Pirmasens, kreisfreie Stadt",Rheinland-Pfalz,"Counties, few electric cars",0.427,6.148,5.237,0.0,0.0,0.252,0.73,0.298
-236,Tirschenreuth,Bayern,"Counties, many electric cars",0.427,6.828,4.144,0.0,0.086,0.252,0.152,0.877
-237,Westerwaldkreis,Rheinland-Pfalz,"Counties, many electric cars",0.426,5.073,3.508,5604.212,0.0,0.607,0.373,0.298
-238,Schmalkalden-Meiningen,Thüringen,"Counties, few electric cars",0.424,10.005,7.391,0.0,0.044,0.252,0.244,0.776
-239,Diepholz,Niedersachsen,"Counties, many electric cars",0.423,5.776,4.457,0.0,0.041,0.252,0.249,0.769
-240,Neumarkt i.d.OPf.,Bayern,"Counties, many electric cars",0.422,5.532,3.932,0.0,0.027,0.252,0.306,0.707
-241,Erding,Bayern,"Counties, many electric cars",0.421,4.655,3.865,90.744,0.0,0.512,0.452,0.298
-242,"Remscheid, Stadt",Nordrhein-Westfalen,Cities,0.421,4.275,4.012,0.0,0.0,0.252,0.712,0.298
-243,Regionalverband Saarbrücken,Saarland,Cities,0.419,4.318,4.243,0.0,0.0,0.252,0.707,0.298
-244,Stormarn,Schleswig-Holstein,"Counties, many electric cars",0.419,4.901,3.955,0.0,0.002,0.252,0.409,0.596
-245,Eichstätt,Bayern,"Counties, many electric cars",0.418,5.926,4.163,0.0,0.04,0.252,0.239,0.763
-246,Teltow-Fläming,Brandenburg,"Counties, many electric cars",0.418,6.171,4.143,0.0,0.051,0.252,0.206,0.797
-247,Bergstraße,Hessen,"Counties, many electric cars",0.416,5.302,3.482,7396.703,0.0,0.614,0.334,0.298
-248,Waldeck-Frankenberg,Hessen,"Counties, many electric cars",0.413,5.44,4.922,0.0,0.018,0.252,0.316,0.671
-249,Coburg,Bayern,"Counties, many electric cars",0.412,5.167,3.608,1422.719,0.0,0.581,0.357,0.298
-250,Haßberge,Bayern,"Counties, many electric cars",0.412,6.926,4.687,0.0,0.076,0.252,0.136,0.848
-251,Plön,Schleswig-Holstein,"Counties, many electric cars",0.412,5.017,4.449,0.0,0.002,0.252,0.383,0.602
-252,Lindau (Bodensee),Bayern,"Counties, many electric cars",0.404,5.306,3.605,1402.731,0.0,0.584,0.332,0.298
-253,Landshut,Bayern,Cities,0.4,4.502,4.269,0.0,0.0,0.252,0.65,0.298
-254,Nordwestmecklenburg,Mecklenburg-Vorpommern,"Counties, few electric cars",0.4,11.661,10.231,0.0,0.05,0.252,0.154,0.794
-255,Meißen,Sachsen,"Counties, few electric cars",0.398,9.792,9.486,0.0,0.02,0.252,0.262,0.679
-256,Ostholstein,Schleswig-Holstein,"Counties, many electric cars",0.398,8.007,6.187,0.0,0.081,0.252,0.08,0.861
-257,Aschaffenburg,Bayern,Cities,0.396,4.544,3.953,0.0,0.0,0.252,0.638,0.298
-258,Altenburger Land,Thüringen,"Counties, few electric cars",0.393,6.705,4.984,0.0,0.0,0.252,0.63,0.298
-259,Ostprignitz-Ruppin,Brandenburg,"Counties, few electric cars",0.393,12.75,8.705,0.0,0.059,0.252,0.111,0.817
-260,Peine,Niedersachsen,"Counties, many electric cars",0.393,5.318,3.702,1639.658,0.0,0.553,0.329,0.298
-261,Saale-Holzland-Kreis,Thüringen,"Counties, few electric cars",0.391,13.266,10.141,0.0,0.063,0.252,0.098,0.823
-262,Main-Tauber-Kreis,Baden-Württemberg,"Counties, many electric cars",0.387,8.109,6.871,0.0,0.07,0.252,0.075,0.835
-263,Bernkastel-Wittlich,Rheinland-Pfalz,"Counties, many electric cars",0.386,6.704,5.925,0.0,0.032,0.252,0.165,0.743
-264,Gießen,Hessen,"Counties, many electric cars",0.386,5.208,3.868,112.804,0.0,0.509,0.352,0.298
-265,"Hamburg, Freie und Hansestadt",Hamburg,Cities,0.385,4.696,3.901,0.0,0.0,0.252,0.604,0.298
-266,Unterallgäu,Bayern,"Counties, many electric cars",0.383,7.927,5.59,0.0,0.055,0.252,0.087,0.81
-267,Emsland,Niedersachsen,"Counties, many electric cars",0.382,6.773,4.97,0.0,0.032,0.252,0.157,0.738
-268,Zwickau,Sachsen,"Counties, few electric cars",0.377,6.979,5.387,0.0,0.0,0.252,0.581,0.298
-269,Amberg,Bayern,"Counties, many electric cars",0.376,4.087,4.358,0.0,0.0,0.252,0.578,0.298
-270,Hof,Bayern,"Counties, many electric cars",0.374,9.69,7.927,0.0,0.074,0.252,0.031,0.838
-271,Main-Kinzig-Kreis,Hessen,"Counties, many electric cars",0.374,6.866,5.956,0.0,0.028,0.252,0.149,0.72
-272,"Wilhelmshaven, Stadt",Niedersachsen,"Counties, few electric cars",0.373,7.082,5.365,0.0,0.0,0.252,0.568,0.298
-273,Kulmbach,Bayern,"Counties, many electric cars",0.37,16.19,11.3,0.0,0.077,0.252,0.008,0.851
-274,Osterholz,Niedersachsen,"Counties, many electric cars",0.367,5.69,3.819,421.776,0.0,0.519,0.283,0.298
-275,"Herne, Stadt",Nordrhein-Westfalen,Cities,0.365,4.956,3.894,0.0,0.0,0.252,0.545,0.298
-276,Ostallgäu,Bayern,"Counties, many electric cars",0.365,5.71,3.788,819.316,0.0,0.527,0.27,0.298
-277,"Salzgitter, Stadt",Niedersachsen,"Counties, few electric cars",0.362,7.237,4.735,0.0,0.0,0.252,0.537,0.298
-278,"Bremen, Stadt",Bremen,Cities,0.358,5.011,3.984,0.0,0.0,0.252,0.524,0.298
-279,"Emden, Stadt",Niedersachsen,"Counties, few electric cars",0.352,7.485,6.537,0.0,0.0,0.252,0.506,0.298
-280,Weimarer Land,Thüringen,"Counties, few electric cars",0.352,11.204,7.675,0.0,0.006,0.252,0.183,0.622
-281,"Braunschweig, Stadt",Niedersachsen,Cities,0.351,5.145,5.698,0.0,0.0,0.252,0.504,0.298
-282,"Karlsruhe, Stadtkreis",Baden-Württemberg,Cities,0.35,5.183,4.421,0.0,0.0,0.252,0.499,0.298
-283,Gotha,Thüringen,"Counties, few electric cars",0.349,7.559,7.294,0.0,0.0,0.252,0.496,0.298
-284,"Duisburg, Stadt",Nordrhein-Westfalen,Cities,0.347,5.197,4.248,0.0,0.0,0.252,0.491,0.298
-285,Leer,Niedersachsen,"Counties, many electric cars",0.347,7.892,6.471,0.0,0.026,0.252,0.09,0.699
-286,Wartburgkreis,Thüringen,"Counties, few electric cars",0.345,7.703,8.761,0.0,0.0,0.252,0.486,0.298
-287,"Kassel, documenta-Stadt",Hessen,Cities,0.344,5.291,3.929,0.0,0.0,0.252,0.483,0.298
-288,Oberspreewald-Lausitz,Brandenburg,"Counties, few electric cars",0.344,14.337,12.962,0.0,0.028,0.252,0.064,0.717
-289,Rhein-Hunsrück-Kreis,Rheinland-Pfalz,"Counties, many electric cars",0.342,8.491,5.73,0.0,0.027,0.252,0.062,0.712
-290,Düren,Nordrhein-Westfalen,"Counties, many electric cars",0.336,4.599,3.916,0.0,0.0,0.252,0.458,0.298
-291,Ansbach,Bayern,"Counties, many electric cars",0.335,11.158,8.353,0.0,0.03,0.252,0.023,0.73
-292,"Bochum, Stadt",Nordrhein-Westfalen,Cities,0.331,5.506,4.582,0.0,0.0,0.252,0.442,0.298
-293,Ammerland,Niedersachsen,"Counties, many electric cars",0.33,4.698,4.105,0.0,0.0,0.252,0.44,0.298
-294,"Pforzheim, Stadtkreis",Baden-Württemberg,Cities,0.328,5.544,4.241,0.0,0.0,0.252,0.434,0.298
-295,Regensburg,Bayern,"Counties, many electric cars",0.328,7.737,5.294,0.0,0.008,0.252,0.1,0.632
-296,Schleswig-Flensburg,Schleswig-Holstein,"Counties, many electric cars",0.326,8.359,6.242,0.0,0.015,0.252,0.067,0.661
-297,"Weimar, Stadt",Thüringen,"Counties, few electric cars",0.326,8.1,5.954,0.0,0.0,0.252,0.427,0.298
-298,Paderborn,Nordrhein-Westfalen,"Counties, many electric cars",0.324,4.827,4.022,0.0,0.0,0.252,0.422,0.298
-299,Region Hannover,Niedersachsen,Cities,0.322,5.676,4.439,0.0,0.0,0.252,0.416,0.298
-300,Oberallgäu,Bayern,"Counties, many electric cars",0.32,7.557,5.381,0.0,0.002,0.252,0.105,0.604
-301,Rottweil,Baden-Württemberg,"Counties, many electric cars",0.319,4.903,3.969,0.0,0.0,0.252,0.406,0.298
-302,Städteregion Aachen,Nordrhein-Westfalen,Cities,0.315,5.773,5.139,0.0,0.0,0.252,0.396,0.298
-303,"Suhl, Stadt",Thüringen,"Counties, few electric cars",0.314,8.494,8.09,0.0,0.0,0.252,0.393,0.298
-304,"Brandenburg an der Havel, Stadt",Brandenburg,"Counties, few electric cars",0.314,8.512,9.942,0.0,0.0,0.252,0.391,0.298
-305,Deggendorf,Bayern,"Counties, many electric cars",0.314,8.779,6.519,0.0,0.01,0.252,0.051,0.638
-306,Saarpfalz-Kreis,Saarland,"Counties, many electric cars",0.312,5.016,4.721,0.0,0.0,0.252,0.386,0.298
-307,"Freiburg im Breisgau, Stadtkreis",Baden-Württemberg,Cities,0.309,5.938,5.229,0.0,0.0,0.252,0.378,0.298
-308,Harz,Sachsen-Anhalt,"Counties, few electric cars",0.307,8.677,8.64,0.0,0.0,0.252,0.37,0.298
-309,"Heilbronn, Stadtkreis",Baden-Württemberg,Cities,0.304,6.015,4.257,0.0,0.0,0.252,0.362,0.298
-310,Regensburg,Bayern,Cities,0.303,6.04,3.937,0.0,0.0,0.252,0.36,0.298
-311,Rhön-Grabfeld,Bayern,"Counties, many electric cars",0.3,5.211,6.052,0.0,0.0,0.252,0.35,0.298
-312,"Osnabrück, Stadt",Niedersachsen,Cities,0.296,6.209,4.454,0.0,0.0,0.252,0.337,0.298
-313,Saale-Orla-Kreis,Thüringen,"Counties, few electric cars",0.294,30.045,26.167,0.0,0.006,0.252,0.005,0.625
-314,Hildesheim,Niedersachsen,"Counties, many electric cars",0.291,5.363,3.926,0.0,0.0,0.252,0.324,0.298
-315,Marburg-Biedenkopf,Hessen,"Counties, many electric cars",0.29,5.393,4.111,0.0,0.0,0.252,0.321,0.298
-316,Viersen,Nordrhein-Westfalen,"Counties, many electric cars",0.29,5.411,4.117,0.0,0.0,0.252,0.319,0.298
-317,Bad Kissingen,Bayern,"Counties, many electric cars",0.287,5.513,4.277,0.0,0.0,0.252,0.311,0.298
-318,"Jena, Stadt",Thüringen,Cities,0.284,6.602,5.112,0.0,0.0,0.252,0.303,0.298
-319,Konstanz,Baden-Württemberg,"Counties, many electric cars",0.282,5.66,4.773,0.0,0.0,0.252,0.296,0.298
-320,"Mönchengladbach, Stadt",Nordrhein-Westfalen,Cities,0.28,6.666,5.13,0.0,0.0,0.252,0.29,0.298
-321,Bayreuth,Bayern,Cities,0.279,6.67,6.671,0.0,0.0,0.252,0.288,0.298
-322,Wesel,Nordrhein-Westfalen,"Counties, many electric cars",0.278,5.69,4.968,0.0,0.0,0.252,0.285,0.298
-323,Garmisch-Partenkirchen,Bayern,"Counties, few electric cars",0.277,9.72,9.105,0.0,0.0,0.252,0.28,0.298
-324,Schaumburg,Niedersachsen,"Counties, many electric cars",0.276,5.696,3.874,0.0,0.0,0.252,0.278,0.298
-325,"Erfurt, Stadt",Thüringen,Cities,0.275,6.68,5.712,0.0,0.0,0.252,0.275,0.298
-326,"Leipzig, Stadt",Sachsen,Cities,0.274,6.683,5.668,0.0,0.0,0.252,0.272,0.298
-327,"Kiel, Landeshauptstadt",Schleswig-Holstein,Cities,0.272,6.717,6.085,0.0,0.0,0.252,0.265,0.298
-328,Hof,Bayern,"Counties, few electric cars",0.27,9.812,10.322,0.0,0.0,0.252,0.26,0.298
-329,Ansbach,Bayern,"Counties, many electric cars",0.266,5.776,4.646,0.0,0.0,0.252,0.247,0.298
-330,"Neustadt an der Weinstraße, kreisfreie Stadt",Rheinland-Pfalz,"Counties, many electric cars",0.264,5.899,5.146,0.0,0.0,0.252,0.242,0.298
-331,Limburg-Weilburg,Hessen,"Counties, many electric cars",0.261,6.007,4.77,0.0,0.0,0.252,0.234,0.298
-332,Kassel,Hessen,"Counties, many electric cars",0.26,6.022,4.974,0.0,0.0,0.252,0.231,0.298
-333,"Gelsenkirchen, Stadt",Nordrhein-Westfalen,Cities,0.26,7.062,5.662,0.0,0.0,0.252,0.229,0.298
-334,Goslar,Niedersachsen,"Counties, many electric cars",0.258,6.067,3.952,0.0,0.0,0.252,0.224,0.298
-335,Straubing,Bayern,"Counties, many electric cars",0.257,6.116,4.252,0.0,0.0,0.252,0.221,0.298
-336,Würzburg,Bayern,Cities,0.256,7.185,5.154,0.0,0.0,0.252,0.219,0.298
-337,Fürth,Bayern,Cities,0.255,7.193,6.606,0.0,0.0,0.252,0.216,0.298
-338,"Cottbus, Stadt",Brandenburg,Cities,0.254,7.193,6.454,0.0,0.0,0.252,0.213,0.298
-339,"Landau in der Pfalz, kreisfreie Stadt",Rheinland-Pfalz,"Counties, many electric cars",0.254,6.156,4.686,0.0,0.0,0.252,0.211,0.298
-340,Roth,Bayern,"Counties, many electric cars",0.251,6.189,3.966,0.0,0.0,0.252,0.203,0.298
-341,Unna,Nordrhein-Westfalen,"Counties, many electric cars",0.25,6.202,4.379,0.0,0.0,0.252,0.201,0.298
-342,Alzey-Worms,Rheinland-Pfalz,"Counties, many electric cars",0.249,6.24,4.73,0.0,0.0,0.252,0.198,0.298
-343,Berchtesgadener Land,Bayern,"Counties, many electric cars",0.249,6.355,4.756,0.0,0.0,0.252,0.195,0.298
-344,Ortenaukreis,Baden-Württemberg,"Counties, many electric cars",0.248,6.42,5.137,0.0,0.0,0.252,0.193,0.298
-345,"Oberhausen, Stadt",Nordrhein-Westfalen,Cities,0.247,7.576,6.322,0.0,0.0,0.252,0.19,0.298
-346,"Dresden, Stadt",Sachsen,Cities,0.245,7.655,6.267,0.0,0.0,0.252,0.185,0.298
-347,"Flensburg, Stadt",Schleswig-Holstein,Cities,0.243,7.744,6.025,0.0,0.0,0.252,0.18,0.298
-348,Neuwied,Rheinland-Pfalz,"Counties, many electric cars",0.243,6.645,4.719,0.0,0.0,0.252,0.177,0.298
-349,Dingolfing-Landau,Bayern,"Counties, many electric cars",0.242,6.663,4.259,0.0,0.0,0.252,0.175,0.298
-350,"Bremerhaven, Stadt",Bremen,Cities,0.24,7.829,6.653,0.0,0.0,0.252,0.17,0.298
-351,Rosenheim,Bayern,Cities,0.239,7.86,4.819,0.0,0.0,0.252,0.167,0.298
-352,"Speyer, kreisfreie Stadt",Rheinland-Pfalz,"Counties, many electric cars",0.237,6.751,5.004,0.0,0.0,0.252,0.159,0.298
-353,Lahn-Dill-Kreis,Hessen,"Counties, many electric cars",0.232,6.87,5.629,0.0,0.0,0.252,0.147,0.298
-354,Freising,Bayern,"Counties, many electric cars",0.231,6.877,5.524,0.0,0.0,0.252,0.144,0.298
-355,"Halle (Saale), Stadt",Sachsen-Anhalt,Cities,0.231,8.1,7.063,0.0,0.0,0.252,0.141,0.298
-356,Nürnberger Land,Bayern,"Counties, many electric cars",0.23,6.923,4.952,0.0,0.0,0.252,0.139,0.298
-357,Aichach-Friedberg,Bayern,"Counties, many electric cars",0.227,6.968,4.663,0.0,0.0,0.252,0.131,0.298
-358,Cloppenburg,Niedersachsen,"Counties, many electric cars",0.226,6.977,5.749,0.0,0.0,0.252,0.129,0.298
-359,Miesbach,Bayern,"Counties, many electric cars",0.225,7.108,4.89,0.0,0.0,0.252,0.126,0.298
-360,"Koblenz, kreisfreie Stadt",Rheinland-Pfalz,Cities,0.225,8.452,5.357,0.0,0.0,0.252,0.123,0.298
-361,"Chemnitz, Stadt",Sachsen,Cities,0.224,8.474,6.904,0.0,0.0,0.252,0.121,0.298
-362,Pfaffenhofen a.d.Ilm,Bayern,"Counties, many electric cars",0.223,7.249,5.245,0.0,0.0,0.252,0.118,0.298
-363,Neu-Ulm,Bayern,"Counties, many electric cars",0.222,7.353,5.968,0.0,0.0,0.252,0.116,0.298
-364,Verden,Niedersachsen,"Counties, many electric cars",0.219,7.52,4.803,0.0,0.0,0.252,0.108,0.298
-365,Weiden i.d.OPf.,Bayern,"Counties, many electric cars",0.215,7.833,5.485,0.0,0.0,0.252,0.095,0.298
-366,"Frankfurt (Oder), Stadt",Brandenburg,Cities,0.214,9.206,8.518,0.0,0.0,0.252,0.093,0.298
-367,"Neumünster, Stadt",Schleswig-Holstein,Cities,0.212,9.346,6.938,0.0,0.0,0.252,0.085,0.298
-368,"Delmenhorst, Stadt",Niedersachsen,Cities,0.211,9.37,6.034,0.0,0.0,0.252,0.082,0.298
-369,"Lübeck, Hansestadt",Schleswig-Holstein,Cities,0.209,9.485,8.401,0.0,0.0,0.252,0.077,0.298
-370,Schwandorf,Bayern,"Counties, many electric cars",0.207,8.153,6.126,0.0,0.0,0.252,0.072,0.298
-371,Helmstedt,Niedersachsen,"Counties, many electric cars",0.207,8.207,6.064,0.0,0.0,0.252,0.069,0.298
-372,Schwalm-Eder-Kreis,Hessen,"Counties, many electric cars",0.203,8.554,6.743,0.0,0.0,0.252,0.059,0.298
-373,"Magdeburg, Landeshauptstadt",Sachsen-Anhalt,Cities,0.202,10.058,10.528,0.0,0.0,0.252,0.057,0.298
-374,Nordhausen,Thüringen,"Counties, few electric cars",0.201,14.961,12.35,0.0,0.0,0.252,0.054,0.298
-375,Günzburg,Bayern,"Counties, many electric cars",0.2,8.907,6.22,0.0,0.0,0.252,0.049,0.298
-376,Schweinfurt,Bayern,Cities,0.199,10.447,9.748,0.0,0.0,0.252,0.046,0.298
-377,Rostock,Mecklenburg-Vorpommern,Cities,0.198,10.57,8.59,0.0,0.0,0.252,0.044,0.298
-378,Schwerin,Mecklenburg-Vorpommern,Cities,0.197,10.702,7.638,0.0,0.0,0.252,0.041,0.298
-379,"Kaiserslautern, kreisfreie Stadt",Rheinland-Pfalz,Cities,0.196,10.938,11.214,0.0,0.0,0.252,0.039,0.298
-380,Northeim,Niedersachsen,"Counties, many electric cars",0.195,9.376,6.705,0.0,0.0,0.252,0.036,0.298
-381,Coburg,Bayern,"Counties, many electric cars",0.195,9.494,8.512,0.0,0.0,0.252,0.033,0.298
-382,Kaufbeuren,Bayern,"Counties, many electric cars",0.193,10.955,7.585,0.0,0.0,0.252,0.028,0.298
-383,Memmingen,Bayern,"Counties, many electric cars",0.192,11.123,7.523,0.0,0.0,0.252,0.026,0.298
-384,"Zweibrücken, kreisfreie Stadt",Rheinland-Pfalz,"Counties, many electric cars",0.19,12.728,10.41,0.0,0.0,0.252,0.021,0.298
-385,"Gera, Stadt",Thüringen,Cities,0.189,15.091,12.138,0.0,0.0,0.252,0.018,0.298
-386,Passau,Bayern,"Counties, many electric cars",0.189,12.883,10.663,0.0,0.0,0.252,0.015,0.298
-387,Kitzingen,Bayern,"Counties, many electric cars",0.188,13.043,9.353,0.0,0.0,0.252,0.013,0.298
-388,Hersfeld-Rotenburg,Hessen,"Counties, many electric cars",0.187,14.597,11.785,0.0,0.0,0.252,0.01,0.298
-389,Heidekreis,Niedersachsen,"Counties, many electric cars",0.184,19.033,12.917,0.0,0.0,0.252,0.003,0.298
+priority_rank,unit_name,state,type,priority_score,kw_per_ev,afir_ratio,kw_to_median,far_share,capacity_gap_pct,peer_gap_pct,coverage_gap_pct
+1,Odenwaldkreis,Hessen,"Counties, many electric cars",0.985,1.612,1.447,11593.352,0.189,0.995,0.99,0.972
+2,Calw,Baden-Württemberg,"Counties, many electric cars",0.961,1.505,1.304,28592.884,0.089,1.0,0.995,0.887
+3,Uelzen,Niedersachsen,"Counties, many electric cars",0.96,2.163,1.89,10020.96,0.149,0.972,0.959,0.949
+4,Kusel,Rheinland-Pfalz,"Counties, many electric cars",0.956,2.049,1.823,5737.442,0.123,0.974,0.974,0.92
+5,Hameln-Pyrmont,Niedersachsen,"Counties, many electric cars",0.946,2.156,1.878,15420.245,0.108,0.977,0.961,0.9
+6,Spree-Neiße,Brandenburg,"Counties, few electric cars",0.94,3.149,2.917,3444.054,0.593,0.833,0.987,1.0
+7,Oldenburg,Niedersachsen,"Counties, many electric cars",0.937,2.457,2.163,14487.517,0.118,0.956,0.938,0.915
+8,Biberach,Baden-Württemberg,"Counties, many electric cars",0.924,2.412,2.082,24088.035,0.082,0.964,0.943,0.864
+9,Sigmaringen,Baden-Württemberg,"Counties, many electric cars",0.918,2.604,2.297,11900.934,0.108,0.938,0.913,0.902
+10,Weilheim-Schongau,Bayern,"Counties, many electric cars",0.91,3.035,2.625,11929.124,0.288,0.902,0.838,0.99
+11,Kronach,Bayern,"Counties, many electric cars",0.904,2.957,2.618,4256.24,0.165,0.897,0.853,0.961
+12,Waldshut,Baden-Württemberg,"Counties, many electric cars",0.896,3.131,2.723,14439.428,0.215,0.882,0.825,0.982
+13,Cochem-Zell,Rheinland-Pfalz,"Counties, many electric cars",0.895,3.123,2.752,4326.208,0.192,0.879,0.83,0.974
+14,Prignitz,Brandenburg,"Counties, few electric cars",0.893,3.696,3.445,1482.379,0.34,0.725,0.956,0.997
+15,Nienburg (Weser),Niedersachsen,"Counties, many electric cars",0.889,2.486,2.182,10788.484,0.046,0.951,0.931,0.787
+16,Landshut,Bayern,"Counties, many electric cars",0.88,3.132,2.696,15670.336,0.131,0.895,0.823,0.923
+17,Gifhorn,Niedersachsen,"Counties, many electric cars",0.866,3.387,2.883,12243.59,0.15,0.859,0.787,0.954
+18,Neuburg-Schrobenhausen,Bayern,"Counties, many electric cars",0.865,2.778,2.45,8117.629,0.049,0.915,0.889,0.792
+19,Zollernalbkreis,Baden-Württemberg,"Counties, many electric cars",0.865,1.993,1.791,21770.997,0.01,0.979,0.977,0.64
+20,Rhein-Lahn-Kreis,Rheinland-Pfalz,"Counties, many electric cars",0.847,2.58,2.29,11318.081,0.021,0.936,0.915,0.689
+21,Tuttlingen,Baden-Württemberg,"Counties, many electric cars",0.847,2.984,2.724,11362.225,0.064,0.869,0.843,0.828
+22,Eifelkreis Bitburg-Prüm,Rheinland-Pfalz,"Counties, many electric cars",0.846,3.584,3.113,5652.532,0.338,0.807,0.735,0.995
+23,Steinburg,Schleswig-Holstein,"Counties, many electric cars",0.834,3.388,2.911,8092.904,0.085,0.848,0.784,0.869
+24,Bad Dürkheim,Rheinland-Pfalz,"Counties, many electric cars",0.833,2.904,2.539,12547.28,0.028,0.913,0.864,0.722
+25,Lüchow-Dannenberg,Niedersachsen,"Counties, many electric cars",0.826,3.714,3.245,2153.619,0.318,0.784,0.702,0.992
+26,Reutlingen,Baden-Württemberg,"Counties, many electric cars",0.809,2.859,2.56,25013.303,0.013,0.905,0.871,0.65
+27,Dillingen a.d.Donau,Bayern,"Counties, many electric cars",0.805,3.256,2.893,6038.947,0.037,0.846,0.812,0.758
+28,Erzgebirgskreis,Sachsen,"Counties, few electric cars",0.805,4.335,3.962,3197.214,0.087,0.604,0.928,0.882
+29,Rastatt,Baden-Württemberg,"Counties, many electric cars",0.8,3.013,2.673,19917.55,0.02,0.884,0.841,0.676
+30,Straubing-Bogen,Bayern,"Counties, many electric cars",0.794,3.732,3.222,5670.581,0.113,0.789,0.684,0.91
+31,Rendsburg-Eckernförde,Schleswig-Holstein,"Counties, many electric cars",0.793,3.621,3.104,17980.928,0.074,0.817,0.72,0.841
+32,Hochsauerlandkreis,Nordrhein-Westfalen,"Counties, many electric cars",0.792,3.521,3.138,15312.242,0.064,0.797,0.753,0.825
+33,Märkisch-Oderland,Brandenburg,"Counties, few electric cars",0.79,4.629,4.208,1435.636,0.134,0.55,0.895,0.925
+34,Havelland,Brandenburg,"Counties, few electric cars",0.787,4.483,4.021,2569.023,0.079,0.594,0.91,0.859
+35,Neckar-Odenwald-Kreis,Baden-Württemberg,"Counties, many electric cars",0.782,3.426,3.059,7942.588,0.038,0.81,0.776,0.761
+36,Rhein-Neckar-Kreis,Baden-Württemberg,"Counties, many electric cars",0.781,2.968,2.648,65907.928,0.004,0.889,0.846,0.607
+37,Donnersbergkreis,Rheinland-Pfalz,"Counties, many electric cars",0.78,3.97,3.477,2934.038,0.221,0.735,0.62,0.985
+38,Wittenberg,Sachsen-Anhalt,"Counties, few electric cars",0.778,4.735,4.422,51.429,0.141,0.506,0.892,0.936
+39,Bad Tölz-Wolfratshausen,Bayern,"Counties, many electric cars",0.774,3.168,2.769,9612.74,0.006,0.874,0.82,0.627
+40,Freyung-Grafenau,Bayern,"Counties, many electric cars",0.77,4.012,3.516,2940.048,0.283,0.722,0.602,0.987
+41,Weißenburg-Gunzenhausen,Bayern,"Counties, many electric cars",0.768,3.766,3.258,4884.843,0.075,0.781,0.676,0.846
+42,Amberg-Sulzbach,Bayern,"Counties, many electric cars",0.765,3.951,3.415,5125.474,0.12,0.753,0.625,0.918
+43,"München, Landeshauptstadt",Bayern,Cities,0.765,1.43,1.297,312972.395,0.0,0.997,1.0,0.298
+44,Landsberg am Lech,Bayern,"Counties, many electric cars",0.763,3.808,3.219,9813.797,0.066,0.794,0.663,0.83
+45,"Offenbach am Main, Stadt",Hessen,Cities,0.762,1.583,1.438,13724.872,0.0,0.99,0.997,0.298
+46,Hochtaunuskreis,Hessen,"Counties, many electric cars",0.761,1.519,1.392,46082.287,0.0,0.992,0.992,0.298
+47,Lüneburg,Niedersachsen,"Counties, many electric cars",0.761,3.517,3.055,11191.239,0.026,0.825,0.756,0.702
+48,Regen,Bayern,"Counties, many electric cars",0.759,3.972,3.574,2607.351,0.17,0.697,0.617,0.964
+49,Fürth,Bayern,"Counties, many electric cars",0.756,1.884,1.638,16105.902,0.0,0.987,0.982,0.298
+50,Saarlouis,Saarland,"Counties, many electric cars",0.756,1.863,1.69,21558.941,0.0,0.985,0.985,0.298
+51,Rhein-Pfalz-Kreis,Rheinland-Pfalz,"Counties, many electric cars",0.749,2.093,1.827,17790.543,0.0,0.982,0.967,0.298
+52,Holzminden,Niedersachsen,"Counties, many electric cars",0.746,2.088,1.876,6340.604,0.0,0.969,0.972,0.298
+53,"Frankfurt am Main, Stadt",Hessen,Cities,0.742,2.243,2.07,99302.286,0.0,0.949,0.979,0.298
+54,Lippe,Nordrhein-Westfalen,"Counties, many electric cars",0.739,2.239,1.964,38909.921,0.0,0.967,0.951,0.298
+55,"Darmstadt, Wissenschaftsstadt",Hessen,Cities,0.736,2.483,2.212,16401.867,0.0,0.946,0.964,0.298
+56,"Leverkusen, Stadt",Nordrhein-Westfalen,Cities,0.736,2.451,2.225,16237.388,0.0,0.941,0.969,0.298
+57,Enzkreis,Baden-Württemberg,"Counties, many electric cars",0.735,2.337,2.074,24143.027,0.0,0.961,0.946,0.298
+58,Esslingen,Baden-Württemberg,"Counties, many electric cars",0.735,2.287,2.067,72963.053,0.0,0.959,0.949,0.298
+59,Siegen-Wittgenstein,Nordrhein-Westfalen,"Counties, many electric cars",0.735,3.551,3.248,14759.013,0.025,0.769,0.74,0.697
+60,Main-Spessart,Bayern,"Counties, many electric cars",0.732,3.824,3.364,6124.459,0.045,0.756,0.658,0.781
+61,Schwäbisch Hall,Baden-Württemberg,"Counties, many electric cars",0.73,3.726,3.277,11322.656,0.03,0.774,0.689,0.728
+62,Ludwigsburg,Baden-Württemberg,"Counties, many electric cars",0.726,2.461,2.214,62140.43,0.0,0.943,0.936,0.298
+63,Südliche Weinstraße,Rheinland-Pfalz,"Counties, many electric cars",0.726,2.546,2.206,12076.07,0.0,0.954,0.925,0.298
+64,"Düsseldorf, Stadt",Nordrhein-Westfalen,Cities,0.725,2.557,2.347,87104.412,0.0,0.923,0.954,0.298
+65,"Bonn, Stadt",Nordrhein-Westfalen,Cities,0.72,2.905,2.481,41386.267,0.0,0.928,0.933,0.298
+66,Olpe,Nordrhein-Westfalen,"Counties, many electric cars",0.716,2.578,2.331,13679.219,0.0,0.933,0.918,0.298
+67,Celle,Niedersachsen,"Counties, many electric cars",0.709,4.003,3.551,6497.572,0.054,0.71,0.609,0.807
+68,Rheingau-Taunus-Kreis,Hessen,"Counties, many electric cars",0.709,2.693,2.385,19739.01,0.0,0.931,0.897,0.298
+69,Miltenberg,Bayern,"Counties, many electric cars",0.708,2.657,2.395,10939.094,0.0,0.918,0.907,0.298
+70,Rheinisch-Bergischer Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.708,2.685,2.397,29827.696,0.0,0.925,0.9,0.298
+71,Wetteraukreis,Hessen,"Counties, many electric cars",0.708,2.672,2.401,29373.944,0.0,0.92,0.905,0.298
+72,Donau-Ries,Bayern,"Counties, many electric cars",0.704,3.987,3.517,5911.989,0.045,0.717,0.614,0.779
+73,"Wuppertal, Stadt",Nordrhein-Westfalen,Cities,0.698,2.995,2.717,20365.771,0.0,0.871,0.923,0.298
+74,Ennepe-Ruhr-Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.696,2.821,2.531,25913.59,0.0,0.907,0.882,0.298
+75,Stade,Niedersachsen,"Counties, many electric cars",0.696,2.843,2.529,17152.939,0.0,0.91,0.879,0.298
+76,Böblingen,Baden-Württemberg,"Counties, many electric cars",0.695,2.787,2.544,65415.998,0.0,0.9,0.887,0.298
+77,"Köln, Stadt",Nordrhein-Westfalen,Cities,0.693,2.995,2.747,82774.828,0.0,0.861,0.92,0.298
+78,Potsdam-Mittelmark,Brandenburg,"Counties, many electric cars",0.691,4.046,3.61,7506.591,0.048,0.692,0.591,0.789
+79,Bodenseekreis,Baden-Württemberg,"Counties, many electric cars",0.686,2.86,2.602,21598.512,0.0,0.892,0.869,0.298
+80,Görlitz,Sachsen,"Counties, few electric cars",0.68,4.879,4.581,0.0,0.117,0.251,0.877,0.913
+81,Sömmerda,Thüringen,"Counties, few electric cars",0.68,5.014,4.568,0.0,0.137,0.251,0.859,0.931
+82,"Stuttgart, Stadtkreis",Baden-Württemberg,Cities,0.679,3.147,2.911,64317.379,0.0,0.835,0.902,0.298
+83,Warendorf,Nordrhein-Westfalen,"Counties, many electric cars",0.678,4.169,3.621,10165.302,0.045,0.694,0.555,0.784
+84,Offenbach,Hessen,"Counties, many electric cars",0.675,2.961,2.698,26562.57,0.0,0.877,0.851,0.298
+85,Starnberg,Bayern,"Counties, many electric cars",0.674,3.096,2.699,17076.03,0.0,0.887,0.835,0.298
+86,Heilbronn,Baden-Württemberg,"Counties, many electric cars",0.672,3.965,3.509,19108.548,0.019,0.72,0.622,0.674
+87,"Münster, Stadt",Nordrhein-Westfalen,Cities,0.671,3.352,2.954,21951.436,0.0,0.841,0.874,0.298
+88,"Trier, kreisfreie Stadt + Trier-Saarburg",Rheinland-Pfalz,"Counties, many electric cars",0.671,4.07,3.574,9920.319,0.029,0.702,0.586,0.725
+89,"Essen, Stadt",Nordrhein-Westfalen,Cities,0.668,3.294,3.007,33531.428,0.0,0.82,0.884,0.298
+90,St. Wendel,Saarland,"Counties, many electric cars",0.665,3.122,2.786,6000.729,0.0,0.864,0.833,0.298
+91,"Bielefeld, Stadt",Nordrhein-Westfalen,Cities,0.662,3.479,3.009,23892.794,0.0,0.838,0.848,0.298
+92,Rems-Murr-Kreis,Baden-Württemberg,"Counties, many electric cars",0.661,3.129,2.81,34113.631,0.0,0.856,0.828,0.298
+93,Kelheim,Bayern,"Counties, many electric cars",0.658,3.275,2.822,8701.694,0.0,0.866,0.81,0.298
+94,Neustadt a.d.Aisch-Bad Windsheim,Bayern,"Counties, many electric cars",0.658,4.571,3.926,2626.27,0.086,0.625,0.47,0.879
+95,Bautzen,Sachsen,"Counties, few electric cars",0.655,5.856,5.389,0.0,0.143,0.251,0.774,0.941
+96,"Krefeld, Stadt",Nordrhein-Westfalen,Cities,0.655,3.432,3.099,10457.922,0.0,0.805,0.861,0.298
+97,"Potsdam, Stadt",Brandenburg,Cities,0.655,3.394,3.089,6775.691,0.0,0.799,0.866,0.298
+98,Segeberg,Schleswig-Holstein,"Counties, many electric cars",0.652,4.039,3.584,11064.822,0.016,0.699,0.594,0.663
+99,Aurich,Niedersachsen,"Counties, many electric cars",0.651,4.272,3.715,5230.571,0.034,0.676,0.527,0.751
+100,Gütersloh,Nordrhein-Westfalen,"Counties, many electric cars",0.651,3.288,2.881,29571.389,0.0,0.851,0.805,0.298
+101,Rottal-Inn,Bayern,"Counties, many electric cars",0.65,3.358,2.895,8893.554,0.0,0.853,0.797,0.298
+102,Märkischer Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.648,3.23,2.965,22696.793,0.0,0.83,0.815,0.298
+103,Germersheim,Rheinland-Pfalz,"Counties, many electric cars",0.646,3.989,3.552,5204.646,0.005,0.707,0.612,0.62
+104,Breisgau-Hochschwarzwald,Baden-Württemberg,"Counties, many electric cars",0.644,4.23,3.663,9602.636,0.027,0.684,0.54,0.71
+105,Traunstein,Bayern,"Counties, many electric cars",0.644,4.121,3.549,8294.818,0.012,0.715,0.571,0.648
+106,Passau,Bayern,"Counties, many electric cars",0.644,4.328,3.755,6323.328,0.035,0.661,0.517,0.753
+107,Sächsische Schweiz-Osterzgebirge,Sachsen,"Counties, few electric cars",0.643,5.74,5.256,0.0,0.087,0.251,0.794,0.884
+108,Groß-Gerau,Hessen,"Counties, many electric cars",0.641,3.388,2.962,24873.527,0.0,0.843,0.781,0.298
+109,Neunkirchen,Saarland,"Counties, many electric cars",0.641,3.31,2.997,6930.766,0.0,0.823,0.802,0.298
+110,Elbe-Elster,Brandenburg,"Counties, few electric cars",0.637,5.595,5.176,0.0,0.078,0.251,0.807,0.853
+111,Oberhavel,Brandenburg,"Counties, few electric cars",0.635,5.038,4.54,0.0,0.052,0.251,0.856,0.799
+112,Bayreuth,Bayern,"Counties, many electric cars",0.635,4.912,4.264,780.341,0.153,0.545,0.404,0.956
+113,Lörrach,Baden-Württemberg,"Counties, many electric cars",0.632,3.449,3.032,14731.675,0.0,0.828,0.771,0.298
+114,Herzogtum Lauenburg,Schleswig-Holstein,"Counties, many electric cars",0.632,4.36,3.809,5332.701,0.032,0.648,0.512,0.735
+115,"Baden-Baden, Stadtkreis",Baden-Württemberg,"Counties, many electric cars",0.631,3.391,3.045,4204.449,0.0,0.815,0.779,0.298
+116,Friesland,Niedersachsen,"Counties, many electric cars",0.63,4.159,3.64,3407.539,0.01,0.686,0.56,0.643
+117,Höxter,Nordrhein-Westfalen,"Counties, many electric cars",0.63,4.73,4.14,1969.477,0.096,0.566,0.429,0.895
+118,Jerichower Land,Sachsen-Anhalt,"Counties, few electric cars",0.629,6.533,5.926,0.0,0.214,0.251,0.656,0.979
+119,Aschaffenburg,Bayern,"Counties, many electric cars",0.625,4.217,3.709,6728.989,0.013,0.674,0.548,0.653
+120,Sonneberg,Thüringen,"Counties, few electric cars",0.618,4.193,3.912,605.882,0.0,0.614,0.941,0.298
+121,Emmendingen,Baden-Württemberg,"Counties, many electric cars",0.614,3.586,3.099,9826.29,0.0,0.812,0.733,0.298
+122,Eichsfeld,Thüringen,"Counties, few electric cars",0.613,6.2,5.57,0.0,0.085,0.251,0.717,0.871
+123,Altenkirchen (Westerwald),Rheinland-Pfalz,"Counties, many electric cars",0.613,3.532,3.165,7234.426,0.0,0.792,0.748,0.298
+124,Steinfurt,Nordrhein-Westfalen,"Counties, many electric cars",0.608,3.619,3.149,29858.773,0.0,0.802,0.722,0.298
+125,Merzig-Wadern,Saarland,"Counties, many electric cars",0.604,3.602,3.192,4848.776,0.0,0.787,0.728,0.298
+126,Saalekreis,Sachsen-Anhalt,"Counties, few electric cars",0.601,6.013,5.584,0.0,0.052,0.251,0.751,0.802
+127,Heidenheim,Baden-Württemberg,"Counties, many electric cars",0.601,4.846,4.409,161.516,0.085,0.514,0.414,0.874
+128,Ahrweiler,Rheinland-Pfalz,"Counties, many electric cars",0.597,4.256,3.824,3324.241,0.004,0.643,0.532,0.617
+129,Rhein-Sieg-Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.597,3.633,3.23,32110.303,0.0,0.779,0.715,0.298
+130,Bad Kreuznach,Rheinland-Pfalz,"Counties, many electric cars",0.596,4.404,3.882,3638.588,0.014,0.632,0.501,0.656
+131,Cham,Bayern,"Counties, many electric cars",0.593,4.572,3.961,2679.488,0.026,0.607,0.468,0.704
+132,Karlsruhe,Baden-Württemberg,"Counties, many electric cars",0.593,3.683,3.251,26070.355,0.0,0.776,0.704,0.298
+133,Mittelsachsen,Sachsen,"Counties, few electric cars",0.592,6.248,5.742,0.0,0.056,0.251,0.71,0.815
+134,Fürstenfeldbruck,Bayern,"Counties, many electric cars",0.585,3.724,3.289,10766.904,0.0,0.766,0.692,0.298
+135,"Mainz, kreisfreie Stadt",Rheinland-Pfalz,Cities,0.583,4.058,3.641,6816.944,0.0,0.681,0.769,0.298
+136,Schwarzwald-Baar-Kreis,Baden-Württemberg,"Counties, many electric cars",0.583,3.716,3.369,9552.879,0.0,0.751,0.699,0.298
+137,Saalfeld-Rudolstadt,Thüringen,"Counties, few electric cars",0.581,6.372,5.84,0.0,0.053,0.251,0.686,0.805
+138,Oberbergischer Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.579,3.743,3.336,14040.073,0.0,0.758,0.681,0.298
+139,Minden-Lübbecke,Nordrhein-Westfalen,"Counties, many electric cars",0.578,3.801,3.299,17503.625,0.0,0.771,0.666,0.298
+140,"Bottrop, Stadt",Nordrhein-Westfalen,Cities,0.576,4.104,3.693,2965.319,0.0,0.671,0.758,0.298
+141,"Dortmund, Stadt",Nordrhein-Westfalen,Cities,0.576,4.101,3.696,17088.852,0.0,0.668,0.761,0.298
+142,Birkenfeld,Rheinland-Pfalz,"Counties, few electric cars",0.575,5.767,5.188,0.0,0.021,0.251,0.789,0.686
+143,Osnabrück,Niedersachsen,"Counties, many electric cars",0.574,3.81,3.325,19910.206,0.0,0.763,0.661,0.298
+144,Schwabach,Bayern,"Counties, many electric cars",0.574,3.745,3.382,1953.29,0.0,0.746,0.679,0.298
+145,"Mülheim an der Ruhr, Stadt",Nordrhein-Westfalen,Cities,0.573,4.098,3.729,4766.505,0.0,0.658,0.763,0.298
+146,Lichtenfels,Bayern,"Counties, many electric cars",0.571,3.83,3.347,2513.297,0.0,0.761,0.653,0.298
+147,"Hamm, Stadt",Nordrhein-Westfalen,Cities,0.569,4.15,3.715,4251.504,0.0,0.666,0.743,0.298
+148,Mühldorf a.Inn,Bayern,"Counties, many electric cars",0.568,5.086,4.407,191.457,0.063,0.517,0.368,0.82
+149,Altmarkkreis Salzwedel,Sachsen-Anhalt,"Counties, few electric cars",0.566,7.708,6.967,0.0,0.171,0.251,0.481,0.967
+150,Herford,Nordrhein-Westfalen,"Counties, many electric cars",0.565,3.854,3.401,13243.248,0.0,0.748,0.648,0.298
+151,Augsburg,Bayern,"Counties, many electric cars",0.562,4.535,4.012,5491.163,0.004,0.599,0.476,0.612
+152,Augsburg,Bayern,Cities,0.56,4.177,3.793,6242.453,0.0,0.645,0.738,0.298
+153,Darmstadt-Dieburg,Hessen,"Counties, many electric cars",0.56,3.87,3.451,14377.348,0.0,0.74,0.64,0.298
+154,Rhein-Kreis Neuss,Nordrhein-Westfalen,"Counties, many electric cars",0.56,3.869,3.457,20523.123,0.0,0.738,0.643,0.298
+155,Tübingen,Baden-Württemberg,"Counties, many electric cars",0.559,3.907,3.442,10202.696,0.0,0.743,0.635,0.298
+156,Kleve,Nordrhein-Westfalen,"Counties, many electric cars",0.558,3.864,3.464,12918.57,0.0,0.73,0.645,0.298
+157,"Solingen, Klingenstadt",Nordrhein-Westfalen,Cities,0.558,4.227,3.768,4643.451,0.0,0.65,0.725,0.298
+158,Mansfeld-Südharz,Sachsen-Anhalt,"Counties, few electric cars",0.556,7.813,7.188,0.0,0.15,0.251,0.465,0.951
+159,Rosenheim,Bayern,"Counties, many electric cars",0.555,5.065,4.397,617.582,0.042,0.519,0.375,0.771
+160,Vulkaneifel,Rheinland-Pfalz,"Counties, many electric cars",0.554,4.744,4.233,507.863,0.023,0.548,0.424,0.692
+161,Mayen-Koblenz,Rheinland-Pfalz,"Counties, many electric cars",0.553,4.648,4.133,2965.845,0.009,0.568,0.455,0.635
+162,Wesermarsch,Niedersachsen,"Counties, many electric cars",0.553,3.925,3.484,3147.111,0.0,0.728,0.632,0.298
+163,Unstrut-Hainich-Kreis,Thüringen,"Counties, few electric cars",0.547,5.745,5.281,0.0,0.002,0.251,0.792,0.599
+164,Göttingen,Niedersachsen,"Counties, many electric cars",0.546,4.685,4.109,4182.721,0.004,0.573,0.45,0.614
+165,Ostalbkreis,Baden-Württemberg,"Counties, many electric cars",0.546,3.938,3.53,13120.282,0.0,0.712,0.627,0.298
+166,Erlangen,Bayern,Cities,0.543,4.362,3.868,2637.378,0.0,0.635,0.697,0.298
+167,Oder-Spree,Brandenburg,"Counties, few electric cars",0.543,6.355,5.68,0.0,0.021,0.251,0.694,0.684
+168,Coesfeld,Nordrhein-Westfalen,"Counties, many electric cars",0.542,4.037,3.495,10992.799,0.0,0.733,0.596,0.298
+169,"Remscheid, Stadt",Nordrhein-Westfalen,Cities,0.542,4.275,3.913,2251.862,0.0,0.617,0.712,0.298
+170,Vogtlandkreis,Sachsen,"Counties, few electric cars",0.542,6.036,5.557,0.0,0.007,0.251,0.746,0.63
+171,Neustadt a.d.Waldnaab,Bayern,"Counties, many electric cars",0.542,5.048,4.418,98.209,0.031,0.512,0.38,0.733
+172,Regionalverband Saarbrücken,Saarland,Cities,0.539,4.318,3.927,5968.953,0.0,0.612,0.707,0.298
+173,Kyffhäuserkreis,Thüringen,"Counties, few electric cars",0.533,6.955,6.448,0.0,0.04,0.251,0.584,0.766
+174,Anhalt-Bitterfeld,Sachsen-Anhalt,"Counties, few electric cars",0.532,8.319,7.732,0.0,0.138,0.251,0.411,0.933
+175,Mecklenburgische Seenplatte,Mecklenburg-Vorpommern,"Counties, few electric cars",0.528,8.694,8.109,0.0,0.179,0.251,0.365,0.969
+176,Borken,Nordrhein-Westfalen,"Counties, many electric cars",0.525,4.114,3.575,18051.61,0.0,0.704,0.573,0.298
+177,Amberg,Bayern,"Counties, many electric cars",0.522,4.087,3.624,1618.182,0.0,0.689,0.578,0.298
+178,Barnim,Brandenburg,"Counties, few electric cars",0.521,7.098,6.404,0.0,0.034,0.251,0.566,0.748
+179,Pinneberg,Schleswig-Holstein,"Counties, many electric cars",0.521,4.841,4.305,1790.726,0.004,0.535,0.419,0.609
+180,Recklinghausen,Nordrhein-Westfalen,Cities,0.521,4.443,4.006,8859.021,0.0,0.596,0.668,0.298
+181,"Berlin, Stadt",Berlin,Cities,0.52,4.44,4.034,36537.681,0.0,0.589,0.674,0.298
+182,Hildburghausen,Thüringen,"Counties, few electric cars",0.515,8.519,7.697,0.0,0.111,0.251,0.388,0.907
+183,Grafschaft Bentheim,Niedersachsen,"Counties, many electric cars",0.513,4.157,3.661,5941.359,0.0,0.679,0.563,0.298
+184,Landshut,Bayern,Cities,0.513,4.502,4.025,1188.4,0.0,0.591,0.65,0.298
+185,"Frankenthal (Pfalz), kreisfreie Stadt",Rheinland-Pfalz,Cities,0.511,4.441,4.136,456.37,0.0,0.563,0.671,0.298
+186,Stormarn,Schleswig-Holstein,"Counties, many electric cars",0.51,4.901,4.342,1291.311,0.002,0.524,0.409,0.596
+187,Aschaffenburg,Bayern,Cities,0.507,4.544,4.058,1686.081,0.0,0.586,0.638,0.298
+188,Plön,Schleswig-Holstein,"Counties, many electric cars",0.504,5.017,4.333,623.557,0.002,0.527,0.383,0.602
+189,Göppingen,Baden-Württemberg,"Counties, many electric cars",0.5,4.195,3.753,8096.318,0.0,0.653,0.55,0.298
+190,Kaiserslautern,Rheinland-Pfalz,"Counties, many electric cars",0.499,4.227,3.75,3035.103,0.0,0.656,0.542,0.298
+191,Mainz-Bingen,Rheinland-Pfalz,"Counties, many electric cars",0.494,4.283,3.737,8023.335,0.0,0.663,0.522,0.298
+192,Uckermark,Brandenburg,"Counties, few electric cars",0.492,9.776,8.868,0.0,0.154,0.251,0.267,0.959
+193,Greiz,Thüringen,"Counties, few electric cars",0.485,7.103,6.503,0.0,0.012,0.251,0.558,0.645
+194,Rhein-Erft-Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.482,4.317,3.884,11254.367,0.0,0.63,0.519,0.298
+195,"Mannheim, Stadtkreis",Baden-Württemberg,Cities,0.482,4.695,4.26,2437.824,0.0,0.54,0.607,0.298
+196,Soest,Nordrhein-Westfalen,"Counties, many electric cars",0.482,4.374,3.864,8955.696,0.0,0.638,0.509,0.298
+197,"Hamburg, Freie und Hansestadt",Hamburg,Cities,0.48,4.696,4.263,13970.596,0.0,0.537,0.604,0.298
+198,Nordsachsen,Sachsen,"Counties, few electric cars",0.479,8.959,8.299,0.0,0.075,0.251,0.342,0.843
+199,Stendal,Sachsen-Anhalt,"Counties, few electric cars",0.479,9.82,8.97,0.0,0.135,0.251,0.257,0.928
+200,Altötting,Bayern,"Counties, many electric cars",0.477,4.432,3.863,3263.165,0.0,0.64,0.494,0.298
+201,Bamberg,Bayern,Cities,0.477,4.801,4.191,737.294,0.0,0.558,0.576,0.298
+202,"Hagen, Stadt der FernUniversität",Nordrhein-Westfalen,Cities,0.476,4.718,4.316,666.521,0.0,0.532,0.599,0.298
+203,Nürnberg,Bayern,Cities,0.476,4.768,4.261,3443.296,0.0,0.542,0.589,0.298
+204,Mettmann,Nordrhein-Westfalen,"Counties, many electric cars",0.474,4.355,3.939,12203.168,0.0,0.609,0.514,0.298
+205,Harburg,Niedersachsen,"Counties, many electric cars",0.471,4.442,3.9,6930.532,0.0,0.627,0.488,0.298
+206,Forchheim,Bayern,"Counties, many electric cars",0.469,5.244,4.523,0.0,0.055,0.251,0.344,0.812
+207,Kempten (Allgäu),Bayern,Cities,0.469,4.913,4.218,859.672,0.0,0.555,0.553,0.298
+208,Erlangen-Höchstadt,Bayern,"Counties, many electric cars",0.466,4.524,3.929,5086.96,0.0,0.622,0.478,0.298
+209,Dithmarschen,Schleswig-Holstein,"Counties, many electric cars",0.464,5.94,5.112,0.0,0.109,0.251,0.237,0.905
+210,Schweinfurt,Bayern,"Counties, many electric cars",0.46,4.58,3.939,2898.742,0.0,0.62,0.463,0.298
+211,Vorpommern-Rügen,Mecklenburg-Vorpommern,"Counties, few electric cars",0.459,11.081,10.109,0.0,0.142,0.251,0.188,0.938
+212,Nordfriesland,Schleswig-Holstein,"Counties, many electric cars",0.458,6.033,5.116,0.0,0.105,0.251,0.226,0.897
+213,Leipzig,Sachsen,"Counties, few electric cars",0.455,5.443,4.944,0.0,0.0,0.251,0.817,0.298
+214,Ilm-Kreis,Thüringen,"Counties, few electric cars",0.453,9.837,8.865,0.0,0.078,0.251,0.252,0.856
+215,Fulda,Hessen,"Counties, many electric cars",0.45,5.181,4.532,0.0,0.033,0.251,0.355,0.746
+216,Salzlandkreis,Sachsen-Anhalt,"Counties, few electric cars",0.45,9.157,8.471,0.0,0.043,0.251,0.326,0.774
+217,"Dessau-Roßlau, Stadt",Sachsen-Anhalt,"Counties, few electric cars",0.449,5.732,5.289,0.0,0.0,0.251,0.799,0.298
+218,Dahme-Spreewald,Brandenburg,"Counties, few electric cars",0.446,9.828,8.88,0.0,0.068,0.251,0.254,0.833
+219,Düren,Nordrhein-Westfalen,"Counties, many electric cars",0.446,4.599,4.089,4080.068,0.0,0.581,0.458,0.298
+220,Wolfenbüttel,Niedersachsen,"Counties, many electric cars",0.446,4.701,4.003,2339.571,0.0,0.602,0.437,0.298
+221,Erding,Bayern,"Counties, many electric cars",0.445,4.655,4.079,2391.117,0.0,0.584,0.452,0.298
+222,"Heidelberg, Stadtkreis",Baden-Württemberg,Cities,0.445,4.975,4.442,0.0,0.0,0.501,0.535,0.298
+223,"Ulm, Stadtkreis",Baden-Württemberg,Cities,0.444,5.006,4.428,84.664,0.0,0.504,0.53,0.298
+224,Ludwigslust-Parchim,Mecklenburg-Vorpommern,"Counties, few electric cars",0.443,13.119,11.85,0.0,0.192,0.251,0.103,0.977
+225,Landkreis Rostock,Mecklenburg-Vorpommern,"Counties, few electric cars",0.443,11.843,10.721,0.0,0.145,0.251,0.134,0.943
+226,Wunsiedel i.Fichtelgebirge,Bayern,"Counties, many electric cars",0.442,6.169,5.541,0.0,0.085,0.251,0.208,0.866
+227,Ebersberg,Bayern,"Counties, many electric cars",0.441,4.688,4.104,2777.102,0.0,0.578,0.447,0.298
+228,Cuxhaven,Niedersachsen,"Counties, many electric cars",0.44,5.474,4.912,0.0,0.036,0.251,0.314,0.756
+229,"Worms, kreisfreie Stadt",Rheinland-Pfalz,"Counties, few electric cars",0.438,5.967,5.427,0.0,0.0,0.251,0.766,0.298
+230,Ammerland,Niedersachsen,"Counties, many electric cars",0.438,4.698,4.109,2005.551,0.0,0.576,0.44,0.298
+231,Vechta,Niedersachsen,"Counties, many electric cars",0.438,4.689,4.118,2723.957,0.0,0.571,0.445,0.298
+232,Börde,Sachsen-Anhalt,"Counties, few electric cars",0.437,11.384,10.237,0.0,0.093,0.251,0.172,0.889
+233,"Braunschweig, Stadt",Niedersachsen,Cities,0.437,5.145,4.419,322.774,0.0,0.509,0.504,0.298
+234,Burgenlandkreis,Sachsen-Anhalt,"Counties, few electric cars",0.437,8.398,7.866,0.0,0.015,0.251,0.401,0.658
+235,Werra-Meißner-Kreis,Hessen,"Counties, many electric cars",0.437,7.413,6.51,0.0,0.147,0.251,0.113,0.946
+236,Vorpommern-Greifswald,Mecklenburg-Vorpommern,"Counties, few electric cars",0.435,11.524,10.597,0.0,0.095,0.251,0.162,0.892
+237,Würzburg,Bayern,"Counties, many electric cars",0.433,5.528,4.775,0.0,0.032,0.251,0.308,0.74
+238,Wittmund,Niedersachsen,"Counties, many electric cars",0.428,5.274,4.623,0.0,0.024,0.251,0.339,0.694
+239,Heinsberg,Nordrhein-Westfalen,"Counties, many electric cars",0.428,4.729,4.211,2534.456,0.0,0.553,0.432,0.298
+240,Paderborn,Nordrhein-Westfalen,"Counties, many electric cars",0.427,4.827,4.188,4169.626,0.0,0.56,0.422,0.298
+241,Bamberg,Bayern,"Counties, many electric cars",0.426,5.239,4.504,0.0,0.021,0.251,0.347,0.681
+242,"Pirmasens, kreisfreie Stadt",Rheinland-Pfalz,"Counties, few electric cars",0.426,6.148,5.688,0.0,0.0,0.251,0.73,0.298
+243,Tirschenreuth,Bayern,"Counties, many electric cars",0.426,6.828,6.073,0.0,0.086,0.251,0.152,0.877
+244,Schmalkalden-Meiningen,Thüringen,"Counties, few electric cars",0.424,10.005,9.254,0.0,0.044,0.251,0.244,0.776
+245,Diepholz,Niedersachsen,"Counties, many electric cars",0.423,5.776,5.095,0.0,0.041,0.251,0.249,0.769
+246,Neumarkt i.d.OPf.,Bayern,"Counties, many electric cars",0.421,5.532,4.793,0.0,0.027,0.251,0.306,0.707
+247,Alb-Donau-Kreis,Baden-Württemberg,"Counties, many electric cars",0.419,5.681,4.942,0.0,0.028,0.251,0.293,0.715
+248,Eichstätt,Bayern,"Counties, many electric cars",0.418,5.926,5.071,0.0,0.04,0.251,0.239,0.763
+249,Teltow-Fläming,Brandenburg,"Counties, many electric cars",0.418,6.171,5.51,0.0,0.051,0.251,0.206,0.797
+250,Waldeck-Frankenberg,Hessen,"Counties, many electric cars",0.413,5.44,4.723,0.0,0.018,0.251,0.316,0.671
+251,Haßberge,Bayern,"Counties, many electric cars",0.412,6.926,5.921,0.0,0.076,0.251,0.136,0.848
+252,Dachau,Bayern,"Counties, many electric cars",0.409,4.918,4.327,809.106,0.0,0.53,0.398,0.298
+253,Rottweil,Baden-Württemberg,"Counties, many electric cars",0.409,4.903,4.388,350.768,0.0,0.522,0.406,0.298
+254,Freudenstadt,Baden-Württemberg,"Counties, many electric cars",0.406,5.638,5.02,0.0,0.017,0.251,0.298,0.668
+255,Ravensburg,Baden-Württemberg,"Counties, many electric cars",0.406,5.634,4.903,0.0,0.017,0.251,0.301,0.666
+256,Nordwestmecklenburg,Mecklenburg-Vorpommern,"Counties, few electric cars",0.4,11.661,10.437,0.0,0.05,0.251,0.154,0.794
+257,Meißen,Sachsen,"Counties, few electric cars",0.397,9.792,8.993,0.0,0.02,0.251,0.262,0.679
+258,Ostholstein,Schleswig-Holstein,"Counties, many electric cars",0.397,8.007,7.02,0.0,0.081,0.251,0.08,0.861
+259,Altenburger Land,Thüringen,"Counties, few electric cars",0.393,6.705,6.307,0.0,0.0,0.251,0.63,0.298
+260,Ostprignitz-Ruppin,Brandenburg,"Counties, few electric cars",0.393,12.75,11.652,0.0,0.059,0.251,0.111,0.817
+261,Saale-Holzland-Kreis,Thüringen,"Counties, few electric cars",0.39,13.266,12.013,0.0,0.063,0.251,0.098,0.823
+262,Main-Tauber-Kreis,Baden-Württemberg,"Counties, many electric cars",0.387,8.109,7.211,0.0,0.07,0.251,0.075,0.835
+263,Bernkastel-Wittlich,Rheinland-Pfalz,"Counties, many electric cars",0.386,6.704,5.964,0.0,0.032,0.251,0.165,0.743
+264,Unterallgäu,Bayern,"Counties, many electric cars",0.383,7.927,6.863,0.0,0.055,0.251,0.087,0.81
+265,Emsland,Niedersachsen,"Counties, many electric cars",0.382,6.773,5.861,0.0,0.032,0.251,0.157,0.738
+266,Zwickau,Sachsen,"Counties, few electric cars",0.377,6.979,6.349,0.0,0.0,0.251,0.581,0.298
+267,Hof,Bayern,"Counties, many electric cars",0.373,9.69,8.753,0.0,0.074,0.251,0.031,0.838
+268,Main-Kinzig-Kreis,Hessen,"Counties, many electric cars",0.373,6.866,6.148,0.0,0.028,0.251,0.149,0.72
+269,"Wilhelmshaven, Stadt",Niedersachsen,"Counties, few electric cars",0.372,7.082,6.499,0.0,0.0,0.251,0.568,0.298
+270,Kulmbach,Bayern,"Counties, many electric cars",0.37,16.19,14.193,0.0,0.077,0.251,0.008,0.851
+271,"Herne, Stadt",Nordrhein-Westfalen,Cities,0.365,4.956,4.578,0.0,0.0,0.251,0.545,0.298
+272,"Salzgitter, Stadt",Niedersachsen,"Counties, few electric cars",0.362,7.237,6.392,0.0,0.0,0.251,0.537,0.298
+273,"Bremen, Stadt",Bremen,Cities,0.358,5.011,4.564,0.0,0.0,0.251,0.524,0.298
+274,"Emden, Stadt",Niedersachsen,"Counties, few electric cars",0.352,7.485,6.5,0.0,0.0,0.251,0.506,0.298
+275,Weimarer Land,Thüringen,"Counties, few electric cars",0.352,11.204,10.229,0.0,0.006,0.251,0.183,0.622
+276,"Karlsruhe, Stadtkreis",Baden-Württemberg,Cities,0.349,5.183,4.598,0.0,0.0,0.251,0.499,0.298
+277,Gotha,Thüringen,"Counties, few electric cars",0.348,7.559,6.938,0.0,0.0,0.251,0.496,0.298
+278,"Duisburg, Stadt",Nordrhein-Westfalen,Cities,0.347,5.197,4.733,0.0,0.0,0.251,0.491,0.298
+279,Leer,Niedersachsen,"Counties, many electric cars",0.347,7.892,6.907,0.0,0.026,0.251,0.09,0.699
+280,Wartburgkreis,Thüringen,"Counties, few electric cars",0.345,7.703,7.111,0.0,0.0,0.251,0.486,0.298
+281,"Kassel, documenta-Stadt",Hessen,Cities,0.344,5.291,4.733,0.0,0.0,0.251,0.483,0.298
+282,Oberspreewald-Lausitz,Brandenburg,"Counties, few electric cars",0.344,14.337,13.401,0.0,0.028,0.251,0.064,0.717
+283,Rhein-Hunsrück-Kreis,Rheinland-Pfalz,"Counties, many electric cars",0.341,8.491,7.417,0.0,0.027,0.251,0.062,0.712
+284,"Oldenburg (Oldenburg), Stadt",Niedersachsen,Cities,0.341,5.338,4.601,0.0,0.0,0.251,0.473,0.298
+285,"Ludwigshafen am Rhein, kreisfreie Stadt",Rheinland-Pfalz,Cities,0.336,5.389,4.878,0.0,0.0,0.251,0.46,0.298
+286,Ansbach,Bayern,"Counties, many electric cars",0.335,11.158,9.647,0.0,0.03,0.251,0.023,0.73
+287,"Bochum, Stadt",Nordrhein-Westfalen,Cities,0.33,5.506,4.992,0.0,0.0,0.251,0.442,0.298
+288,"Pforzheim, Stadtkreis",Baden-Württemberg,Cities,0.328,5.544,5.043,0.0,0.0,0.251,0.434,0.298
+289,Regensburg,Bayern,"Counties, many electric cars",0.328,7.737,6.654,0.0,0.008,0.251,0.1,0.632
+290,Schleswig-Flensburg,Schleswig-Holstein,"Counties, many electric cars",0.326,8.359,7.14,0.0,0.015,0.251,0.067,0.661
+291,"Weimar, Stadt",Thüringen,"Counties, few electric cars",0.325,8.1,7.193,0.0,0.0,0.251,0.427,0.298
+292,Region Hannover,Niedersachsen,Cities,0.322,5.676,5.009,0.0,0.0,0.251,0.416,0.298
+293,Oberallgäu,Bayern,"Counties, many electric cars",0.32,7.557,6.513,0.0,0.002,0.251,0.105,0.604
+294,Städteregion Aachen,Nordrhein-Westfalen,Cities,0.315,5.773,5.147,0.0,0.0,0.251,0.396,0.298
+295,"Suhl, Stadt",Thüringen,"Counties, few electric cars",0.314,8.494,7.79,0.0,0.0,0.251,0.393,0.298
+296,"Brandenburg an der Havel, Stadt",Brandenburg,"Counties, few electric cars",0.313,8.512,7.843,0.0,0.0,0.251,0.391,0.298
+297,Deggendorf,Bayern,"Counties, many electric cars",0.313,8.779,7.657,0.0,0.01,0.251,0.051,0.638
+298,Saarpfalz-Kreis,Saarland,"Counties, many electric cars",0.311,5.016,4.486,0.0,0.0,0.251,0.386,0.298
+299,"Freiburg im Breisgau, Stadtkreis",Baden-Württemberg,Cities,0.309,5.938,5.169,0.0,0.0,0.251,0.378,0.298
+300,Westerwaldkreis,Rheinland-Pfalz,"Counties, many electric cars",0.307,5.073,4.482,0.0,0.0,0.251,0.373,0.298
+301,Harz,Sachsen-Anhalt,"Counties, few electric cars",0.306,8.677,7.968,0.0,0.0,0.251,0.37,0.298
+302,"Heilbronn, Stadtkreis",Baden-Württemberg,Cities,0.304,6.015,5.553,0.0,0.0,0.251,0.362,0.298
+303,Regensburg,Bayern,Cities,0.303,6.04,5.368,0.0,0.0,0.251,0.36,0.298
+304,Coburg,Bayern,"Counties, many electric cars",0.302,5.167,4.513,0.0,0.0,0.251,0.357,0.298
+305,Gießen,Hessen,"Counties, many electric cars",0.3,5.208,4.616,0.0,0.0,0.251,0.352,0.298
+306,Rhön-Grabfeld,Bayern,"Counties, many electric cars",0.299,5.211,4.512,0.0,0.0,0.251,0.35,0.298
+307,"Osnabrück, Stadt",Niedersachsen,Cities,0.295,6.209,5.504,0.0,0.0,0.251,0.337,0.298
+308,Bergstraße,Hessen,"Counties, many electric cars",0.294,5.302,4.729,0.0,0.0,0.251,0.334,0.298
+309,Lindau (Bodensee),Bayern,"Counties, many electric cars",0.293,5.306,4.624,0.0,0.0,0.251,0.332,0.298
+310,Saale-Orla-Kreis,Thüringen,"Counties, few electric cars",0.293,30.045,27.51,0.0,0.006,0.251,0.005,0.625
+311,Peine,Niedersachsen,"Counties, many electric cars",0.293,5.318,4.529,0.0,0.0,0.251,0.329,0.298
+312,Hildesheim,Niedersachsen,"Counties, many electric cars",0.291,5.363,4.689,0.0,0.0,0.251,0.324,0.298
+313,Marburg-Biedenkopf,Hessen,"Counties, many electric cars",0.29,5.393,4.736,0.0,0.0,0.251,0.321,0.298
+314,Viersen,Nordrhein-Westfalen,"Counties, many electric cars",0.289,5.411,4.769,0.0,0.0,0.251,0.319,0.298
+315,Bad Kissingen,Bayern,"Counties, many electric cars",0.287,5.513,4.746,0.0,0.0,0.251,0.311,0.298
+316,"Jena, Stadt",Thüringen,Cities,0.284,6.602,6.01,0.0,0.0,0.251,0.303,0.298
+317,Konstanz,Baden-Württemberg,"Counties, many electric cars",0.281,5.66,4.997,0.0,0.0,0.251,0.296,0.298
+318,"Mönchengladbach, Stadt",Nordrhein-Westfalen,Cities,0.28,6.666,6.029,0.0,0.0,0.251,0.29,0.298
+319,Bayreuth,Bayern,Cities,0.279,6.67,6.105,0.0,0.0,0.251,0.288,0.298
+320,Wesel,Nordrhein-Westfalen,"Counties, many electric cars",0.278,5.69,5.035,0.0,0.0,0.251,0.285,0.298
+321,Osterholz,Niedersachsen,"Counties, many electric cars",0.277,5.69,4.973,0.0,0.0,0.251,0.283,0.298
+322,Garmisch-Partenkirchen,Bayern,"Counties, few electric cars",0.276,9.72,8.543,0.0,0.0,0.251,0.28,0.298
+323,Schaumburg,Niedersachsen,"Counties, many electric cars",0.275,5.696,4.901,0.0,0.0,0.251,0.278,0.298
+324,"Erfurt, Stadt",Thüringen,Cities,0.275,6.68,5.999,0.0,0.0,0.251,0.275,0.298
+325,"Leipzig, Stadt",Sachsen,Cities,0.274,6.683,6.101,0.0,0.0,0.251,0.272,0.298
+326,Ostallgäu,Bayern,"Counties, many electric cars",0.273,5.71,4.94,0.0,0.0,0.251,0.27,0.298
+327,"Kiel, Landeshauptstadt",Schleswig-Holstein,Cities,0.271,6.717,5.989,0.0,0.0,0.251,0.265,0.298
+328,Hof,Bayern,"Counties, few electric cars",0.269,9.812,9.05,0.0,0.0,0.251,0.26,0.298
+329,Ansbach,Bayern,"Counties, many electric cars",0.265,5.776,5.136,0.0,0.0,0.251,0.247,0.298
+330,"Neustadt an der Weinstraße, kreisfreie Stadt",Rheinland-Pfalz,"Counties, many electric cars",0.263,5.899,5.135,0.0,0.0,0.251,0.242,0.298
+331,Limburg-Weilburg,Hessen,"Counties, many electric cars",0.261,6.007,5.348,0.0,0.0,0.251,0.234,0.298
+332,Kassel,Hessen,"Counties, many electric cars",0.26,6.022,5.247,0.0,0.0,0.251,0.231,0.298
+333,"Gelsenkirchen, Stadt",Nordrhein-Westfalen,Cities,0.259,7.062,6.467,0.0,0.0,0.251,0.229,0.298
+334,Goslar,Niedersachsen,"Counties, many electric cars",0.257,6.067,5.424,0.0,0.0,0.251,0.224,0.298
+335,Straubing,Bayern,"Counties, many electric cars",0.257,6.116,5.439,0.0,0.0,0.251,0.221,0.298
+336,Würzburg,Bayern,Cities,0.256,7.185,6.324,0.0,0.0,0.251,0.219,0.298
+337,Fürth,Bayern,Cities,0.255,7.193,6.402,0.0,0.0,0.251,0.216,0.298
+338,"Cottbus, Stadt",Brandenburg,Cities,0.254,7.193,6.737,0.0,0.0,0.251,0.213,0.298
+339,"Landau in der Pfalz, kreisfreie Stadt",Rheinland-Pfalz,"Counties, many electric cars",0.253,6.156,5.504,0.0,0.0,0.251,0.211,0.298
+340,Roth,Bayern,"Counties, many electric cars",0.251,6.189,5.435,0.0,0.0,0.251,0.203,0.298
+341,Unna,Nordrhein-Westfalen,"Counties, many electric cars",0.25,6.202,5.535,0.0,0.0,0.251,0.201,0.298
+342,Alzey-Worms,Rheinland-Pfalz,"Counties, many electric cars",0.249,6.24,5.414,0.0,0.0,0.251,0.198,0.298
+343,Berchtesgadener Land,Bayern,"Counties, many electric cars",0.248,6.355,5.576,0.0,0.0,0.251,0.195,0.298
+344,Ortenaukreis,Baden-Württemberg,"Counties, many electric cars",0.247,6.42,5.64,0.0,0.0,0.251,0.193,0.298
+345,"Oberhausen, Stadt",Nordrhein-Westfalen,Cities,0.246,7.576,6.907,0.0,0.0,0.251,0.19,0.298
+346,"Dresden, Stadt",Sachsen,Cities,0.245,7.655,7.007,0.0,0.0,0.251,0.185,0.298
+347,"Flensburg, Stadt",Schleswig-Holstein,Cities,0.243,7.744,6.754,0.0,0.0,0.251,0.18,0.298
+348,Neuwied,Rheinland-Pfalz,"Counties, many electric cars",0.242,6.645,5.997,0.0,0.0,0.251,0.177,0.298
+349,Dingolfing-Landau,Bayern,"Counties, many electric cars",0.241,6.663,5.743,0.0,0.0,0.251,0.175,0.298
+350,"Bremerhaven, Stadt",Bremen,Cities,0.24,7.829,7.177,0.0,0.0,0.251,0.17,0.298
+351,Rosenheim,Bayern,Cities,0.239,7.86,6.944,0.0,0.0,0.251,0.167,0.298
+352,"Speyer, kreisfreie Stadt",Rheinland-Pfalz,"Counties, many electric cars",0.236,6.751,5.934,0.0,0.0,0.251,0.159,0.298
+353,Lahn-Dill-Kreis,Hessen,"Counties, many electric cars",0.232,6.87,6.184,0.0,0.0,0.251,0.147,0.298
+354,Freising,Bayern,"Counties, many electric cars",0.231,6.877,6.018,0.0,0.0,0.251,0.144,0.298
+355,"Halle (Saale), Stadt",Sachsen-Anhalt,Cities,0.23,8.1,7.411,0.0,0.0,0.251,0.141,0.298
+356,Nürnberger Land,Bayern,"Counties, many electric cars",0.229,6.923,6.005,0.0,0.0,0.251,0.139,0.298
+357,Aichach-Friedberg,Bayern,"Counties, many electric cars",0.227,6.968,6.062,0.0,0.0,0.251,0.131,0.298
+358,Cloppenburg,Niedersachsen,"Counties, many electric cars",0.226,6.977,6.111,0.0,0.0,0.251,0.129,0.298
+359,Miesbach,Bayern,"Counties, many electric cars",0.225,7.108,6.236,0.0,0.0,0.251,0.126,0.298
+360,"Koblenz, kreisfreie Stadt",Rheinland-Pfalz,Cities,0.224,8.452,7.611,0.0,0.0,0.251,0.123,0.298
+361,"Chemnitz, Stadt",Sachsen,Cities,0.223,8.474,7.763,0.0,0.0,0.251,0.121,0.298
+362,Pfaffenhofen a.d.Ilm,Bayern,"Counties, many electric cars",0.222,7.249,6.223,0.0,0.0,0.251,0.118,0.298
+363,Neu-Ulm,Bayern,"Counties, many electric cars",0.222,7.353,6.534,0.0,0.0,0.251,0.116,0.298
+364,Verden,Niedersachsen,"Counties, many electric cars",0.219,7.52,6.635,0.0,0.0,0.251,0.108,0.298
+365,Weiden i.d.OPf.,Bayern,"Counties, many electric cars",0.215,7.833,7.026,0.0,0.0,0.251,0.095,0.298
+366,"Frankfurt (Oder), Stadt",Brandenburg,Cities,0.214,9.206,8.572,0.0,0.0,0.251,0.093,0.298
+367,"Neumünster, Stadt",Schleswig-Holstein,Cities,0.211,9.346,8.184,0.0,0.0,0.251,0.085,0.298
+368,"Delmenhorst, Stadt",Niedersachsen,Cities,0.21,9.37,8.537,0.0,0.0,0.251,0.082,0.298
+369,"Lübeck, Hansestadt",Schleswig-Holstein,Cities,0.209,9.485,8.505,0.0,0.0,0.251,0.077,0.298
+370,Schwandorf,Bayern,"Counties, many electric cars",0.207,8.153,7.114,0.0,0.0,0.251,0.072,0.298
+371,Helmstedt,Niedersachsen,"Counties, many electric cars",0.206,8.207,7.077,0.0,0.0,0.251,0.069,0.298
+372,Schwalm-Eder-Kreis,Hessen,"Counties, many electric cars",0.203,8.554,7.364,0.0,0.0,0.251,0.059,0.298
+373,"Magdeburg, Landeshauptstadt",Sachsen-Anhalt,Cities,0.202,10.058,9.294,0.0,0.0,0.251,0.057,0.298
+374,Nordhausen,Thüringen,"Counties, few electric cars",0.201,14.961,13.721,0.0,0.0,0.251,0.054,0.298
+375,Günzburg,Bayern,"Counties, many electric cars",0.199,8.907,7.845,0.0,0.0,0.251,0.049,0.298
+376,Schweinfurt,Bayern,Cities,0.198,10.447,9.885,0.0,0.0,0.251,0.046,0.298
+377,Rostock,Mecklenburg-Vorpommern,Cities,0.198,10.57,9.607,0.0,0.0,0.251,0.044,0.298
+378,Schwerin,Mecklenburg-Vorpommern,Cities,0.197,10.702,9.736,0.0,0.0,0.251,0.041,0.298
+379,"Kaiserslautern, kreisfreie Stadt",Rheinland-Pfalz,Cities,0.196,10.938,9.884,0.0,0.0,0.251,0.039,0.298
+380,Northeim,Niedersachsen,"Counties, many electric cars",0.195,9.376,8.21,0.0,0.0,0.251,0.036,0.298
+381,Coburg,Bayern,"Counties, many electric cars",0.194,9.494,8.317,0.0,0.0,0.251,0.033,0.298
+382,Kaufbeuren,Bayern,"Counties, many electric cars",0.192,10.955,9.617,0.0,0.0,0.251,0.028,0.298
+383,Memmingen,Bayern,"Counties, many electric cars",0.192,11.123,9.916,0.0,0.0,0.251,0.026,0.298
+384,"Zweibrücken, kreisfreie Stadt",Rheinland-Pfalz,"Counties, many electric cars",0.19,12.728,11.561,0.0,0.0,0.251,0.021,0.298
+385,"Gera, Stadt",Thüringen,Cities,0.189,15.091,13.935,0.0,0.0,0.251,0.018,0.298
+386,Passau,Bayern,"Counties, many electric cars",0.188,12.883,11.547,0.0,0.0,0.251,0.015,0.298
+387,Kitzingen,Bayern,"Counties, many electric cars",0.187,13.043,11.147,0.0,0.0,0.251,0.013,0.298
+388,Hersfeld-Rotenburg,Hessen,"Counties, many electric cars",0.186,14.597,12.854,0.0,0.0,0.251,0.01,0.298
+389,Heidekreis,Niedersachsen,"Counties, many electric cars",0.184,19.033,16.651,0.0,0.0,0.251,0.003,0.298

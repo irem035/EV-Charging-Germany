@@ -93,8 +93,8 @@ data["priority_score"] = data["priority_score"].round(10)
 data = data.sort_values(["priority_score", "unit_name"], ascending=[False, True])
 data["priority_rank"] = range(1, len(data) + 1)
 
-show = ["priority_rank", "unit_name", "state", "type", "priority_score", "kw_per_ev", "afir_ratio_projected",
-        "kw_to_median_projected", "far_share"]
+show = ["priority_rank", "unit_name", "state", "type", "priority_score", "kw_per_ev", "afir_ratio",
+        "kw_to_median", "far_share"]
 print(f"\nTop {TOP_N} districts where to build next:")
 print(data.head(TOP_N)[show].round(2).to_string(index=False))
 

@@ -11,12 +11,12 @@ population, registered cars and district boundaries, turned into a ranking of di
 ![Where to build next: priority score per district](docs/charts/priority_map.png)
 
 - **Distance is not the main problem:** 98 % of people live within 10 km of a high-power charger (150 kW or more).
-- **Capacity is:** Germany has four times the EU minimum charging power (AFIR), but at the current pace 194
-  districts will fall below the German median by 2028, together 3,677 MW short. The biggest absolute gaps are in
-  big cities (Munich, Düsseldorf, Cologne).
+- **Capacity is:** Germany has four times the EU minimum charging power (AFIR), but 195 districts are below the
+  German median supply level, together 2,828 MW short. The biggest absolute gaps are in big cities (Munich,
+  Frankfurt, Düsseldorf).
 - **Where to build next:** the ranking is led by western rural counties with many electric cars but little public
-  charging power: Odenwaldkreis, Calw, Kusel, Uelzen, Hameln-Pyrmont. Six of the top 10 stay in the top 10 in at
-  least 75 % of 36 alternative weightings.
+  charging power: Odenwaldkreis, Calw, Uelzen, Kusel, Hameln-Pyrmont. Seven of the top 10 stay in the top 10 in
+  at least 75 % of 36 alternative weightings.
 - **The 2024 dip:** 17 % fewer new charging stations in 2024, at the same time as 39 % less electric car growth
   after the purchase subsidy ended.
 - **Interactive app:** the nearest chargers around your own location (or any German town), filtered by power
@@ -163,15 +163,16 @@ The EU regulation AFIR (Regulation (EU) 2023/1804) asks every member state for a
 charging power per battery electric car and **0.8 kW** per plug-in hybrid. Applied per district as a yardstick
 (it is a national target, not a district obligation):
 
-- Germany today: **14,699 MW** installed vs. **3,539 MW** benchmark, ratio **4.2**
-- 2028 (electric cars growing at each district's 2023–2026 rate, chargers at each district's build pace of the
-  last complete 12 months): 18,753 MW vs. 5,148 MW, ratio 3.6
-- No district falls below the EU minimum, today or in 2028.
+- Germany: **14,699 MW** installed vs. **3,539 MW** benchmark, ratio **4.2**
+- No district falls below the EU minimum.
 
 Because the minimum does not separate districts, a relative target is used: every district should reach at least
-the **median supply level** (3.9 × the AFIR benchmark, about 5 kW per battery electric car) in 2028. 194
-districts would fall short, together **3,677 MW**. The largest gaps are in big cities: **Munich** (only 1.06 × the
-EU minimum in 2028 at the current pace, 418 MW short of the median), Düsseldorf, Cologne, Bonn, Frankfurt.
+the **median supply level** (4.4 × the AFIR benchmark, about 5.8 kW per battery electric car). 195 districts fall
+short, together **2,828 MW**. The largest gaps are in big cities: **Munich** (only 1.3 × the EU minimum, 313 MW
+short of the median), Frankfurt, Düsseldorf, Cologne, Stuttgart.
+
+There is deliberately **no forecast** for future years: the data contain no reliable source on where chargers
+will be built, so any projection would only extend past trends.
 Munich may be affected by company car registrations as well (BMW). Results:
 [docs/district_demand.csv](docs/district_demand.csv).
 
@@ -199,7 +200,7 @@ The model was not told about east and west; it found the split itself from elect
 
 Each district gets three percentiles (0 = best, 1 = largest gap), and the score is their mean:
 
-1. **Capacity gap 2028:** power missing to reach the median supply level, per 1,000 electric cars
+1. **Capacity gap:** power missing today to reach the median supply level, per 1,000 electric cars
 2. **Peer gap:** charging power per electric car compared with districts of the same type
 3. **Coverage gap:** share of the population more than 10 km from the next high-power charger
 
@@ -207,14 +208,14 @@ Each district gets three percentiles (0 = best, 1 = largest gap), and the score 
 |---|---|---|---|---|
 | 1 | Odenwaldkreis | Hesse | 1.6 | 19 % |
 | 2 | Calw | Baden-Württemberg | 1.5 | 9 % |
-| 3 | Kusel | Rhineland-Palatinate | 2.1 | 12 % |
-| 4 | Uelzen | Lower Saxony | 2.2 | 15 % |
+| 3 | Uelzen | Lower Saxony | 2.2 | 15 % |
+| 4 | Kusel | Rhineland-Palatinate | 2.1 | 12 % |
 | 5 | Hameln-Pyrmont | Lower Saxony | 2.2 | 11 % |
-| 6 | Oldenburg (county) | Lower Saxony | 2.5 | 12 % |
-| 7 | Weilheim-Schongau | Bavaria | 3.0 | 29 % |
+| 6 | Spree-Neiße | Brandenburg | 3.2 | 59 % |
+| 7 | Oldenburg (county) | Lower Saxony | 2.5 | 12 % |
 | 8 | Biberach | Baden-Württemberg | 2.4 | 8 % |
 | 9 | Sigmaringen | Baden-Württemberg | 2.6 | 11 % |
-| 10 | Spree-Neiße | Brandenburg | 3.2 | 59 % |
+| 10 | Weilheim-Schongau | Bavaria | 3.0 | 29 % |
 
 Full list: [docs/priorities.csv](docs/priorities.csv). The top of the list is dominated by **western rural
 counties with many electric cars but little public charging power**, i.e. places where electric cars are already
@@ -226,15 +227,15 @@ coverage is good and they are compared with other cities.
 ![How often each district stays in the top 10](docs/charts/priority_stability.png)
 
 The equal weights are a choice, so the ranking was repeated with all 36 weightings in steps of 0.1 where each
-signal gets between 0.1 and 0.8 (`src/sensitivity.py`). On average **8.4 of the top 10 stay the same** (minimum 5).
-Odenwaldkreis, Calw, Kusel, Uelzen, Hameln-Pyrmont and Oldenburg are in the top 10 in at least 75 % of the
-weightings. Leaving out one signal shows what drives the result: without the capacity gap 8 of the top 10 remain,
+signal gets between 0.1 and 0.8 (`src/sensitivity.py`). On average **8.2 of the top 10 stay the same** (minimum 4).
+Odenwaldkreis, Calw, Uelzen, Kusel, Hameln-Pyrmont, Spree-Neiße and Oldenburg are in the top 10 in at least 75 %
+of the weightings. Leaving out one signal shows what drives the result: without the capacity gap 8 of the top 10 remain,
 without the peer gap 7, but **without the coverage gap only 3**. The distance to the next high-power charger is
 therefore what separates the top districts. Results: [docs/priority_sensitivity.csv](docs/priority_sensitivity.csv).
 
 **Limitations:** the three signals are weighted equally (a choice, not a law of nature); straight-line distances
 from municipality centres underestimate real driving distances in large municipalities; home and workplace
-charging, which matters a lot in rural counties, is not in the data; growth rates from three years are uncertain.
+charging, which matters a lot in rural counties, is not in the data.
 
 ### Data quality when combining sources
 
@@ -345,7 +346,7 @@ python src/charts.py          # growth, power mix, map, federal states -> docs/c
 python src/load_districts.py  # population (Destatis) and cars (KBA) per district, link to the register
 python src/indicators.py      # indicators per district and state -> docs/*_indicators.csv, charts
 python src/coverage.py        # distance from every municipality to the next fast charger
-python src/demand.py          # AFIR benchmark and 2028 projection per district
+python src/demand.py          # AFIR benchmark and gap per district
 python src/priorities.py      # district types (k-means) and priority ranking
 python src/sensitivity.py     # stability of the ranking under other weightings
 python src/export_app_data.py # small data files for the app -> app/assets
@@ -364,7 +365,7 @@ Database `data/charging.db`:
 | `district_mapping` | district name in the register → 5-digit district key, with match method |
 | `district_indicators` / `unit_indicators` | indicators per district / per car unit, fleet flag |
 | `municipality_coverage` | every municipality: population, urbanisation, km to next fast / high-power charger |
-| `district_demand` | installed power, AFIR benchmark, 2028 projection, gap to the median supply level |
+| `district_demand` | installed power, AFIR benchmark, gap to the median supply level |
 | `district_types` / `priorities` | district type from k-means; priority score and rank |
 
 ## Project structure

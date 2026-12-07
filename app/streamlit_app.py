@@ -257,7 +257,7 @@ with find_tab:
 # wo fehlen Ladesäulen?
 with build_tab:
     st.markdown("Wo werden neue Ladesäulen am dringendsten gebraucht? Jeder Kreis bekommt eine Priorität aus "
-                "drei Lücken: fehlende Ladeleistung bis 2028, Leistung pro E-Auto im Vergleich mit ähnlichen "
+                "drei Lücken: fehlende Ladeleistung heute, Leistung pro E-Auto im Vergleich mit ähnlichen "
                 "Kreisen und Anteil der Menschen, die mehr als 10 km von der nächsten Schnellladesäule entfernt "
                 "wohnen. **Rot = hier zuerst bauen.** Graue Kreise haben viele Firmenzulassungen und werden nicht "
                 "bewertet.")
