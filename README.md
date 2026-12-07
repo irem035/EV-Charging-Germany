@@ -306,8 +306,6 @@ Flags are stored per station in the table `station_flags`, so later analyses can
   with distance, operator, address, power, plugs, number of charging points, opening hours and whether bank cards
   are accepted. "Route" opens the directions in Google Maps (on a phone in the Google Maps app). Stations of one
   operator at the same address are shown as one location (119,045 stations at about 65,000 locations).
-  Chargers can be saved as favourites; they are stored in the browser (localStorage, via a small custom
-  component in `app/favorites`), so no account is needed.
 - **Where to build next:** the priority score as a district map with tooltips and the top 15.
 
 The app reads small files in `app/assets` (written by `src/export_app_data.py`), so it runs without the database.
