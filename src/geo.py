@@ -1,4 +1,4 @@
-"""Karten mit den Grenzen von Deutschland, den Bundesländern und Kreisen (Quelle: BKG)."""
+"""Karten mit den Grenzen von Deutschland, den Bundeslaendern und Kreisen (Quelle: BKG)."""
 
 from pathlib import Path
 
@@ -23,7 +23,7 @@ def signed_area(ring):
 
 
 def load(level):
-    """Lädt die Gebiete einer Ebene (Land, Bundesländer oder Kreise)."""
+    """Lädt die Gebiete einer Ebene"""
     path = BOUNDARY_DIR / f"VG2500_{LEVELS[level]}.shp"
     if not path.exists():
         raise FileNotFoundError(f"{path} not found: download VG2500 from the BKG (see README)")

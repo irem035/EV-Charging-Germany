@@ -1,4 +1,4 @@
-"""Liest das Ladesäulenregister der Bundesnetzagentur in die Datenbank ein."""
+"""Liest das Ladesäulenregister der Bundesnetz in die Datenbank ein."""
 
 import io
 import sqlite3
@@ -14,7 +14,7 @@ DB_PATH = "data/charging.db"
 HEADER_START = "Ladeeinrichtungs-ID"
 MAX_POINTS = 6
 
-# Spaltennamen: deutsch -> englisch
+# Spaltennamen werden  deutsch -> englisch
 STATION_COLUMNS = {
     "Ladeeinrichtungs-ID": "station_id",
     "Betreiber": "operator",
@@ -39,7 +39,7 @@ POINT_COLUMNS = {"Steckertypen": "plug_types", "Nennleistung Stecker": "power_kw
 
 
 def newest_raw_file():
-    """Nimmt die neueste Datei."""
+    """Nimmt die neueste Datei"""
     files = sorted(RAW_DIR.glob("Ladesaeulenregister_BNetzA_*.csv"))
     if not files:
         sys.exit(f"No register file found in {RAW_DIR}")
@@ -47,7 +47,7 @@ def newest_raw_file():
 
 
 def read_text(path):
-    """Liest die Datei als UTF-8 oder Latin-1."""
+    """Liest die Datei als UTF-8 oder Latin-1"""
     raw = path.read_bytes()
     try:
         return raw.decode("utf-8"), "utf-8"

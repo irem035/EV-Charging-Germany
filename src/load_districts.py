@@ -1,4 +1,4 @@
-"""Phase 3, Schritt 1: Einwohner und Autos pro Kreis einlesen und den Ladesäulen zuordnen."""
+"""Einwohner und Autos pro Kreis einlesen und den Ladesäulen zuordnen."""
 
 import re
 import sqlite3
@@ -11,7 +11,7 @@ DESTATIS_FILE = "data/raw/destatis_04_kreise.xlsx"  # Stand 31.12.2024
 KBA_FILES = {year: f"data/raw/kba_fz1_{year}.xlsx" for year in (2023, 2024, 2025, 2026)}  # Stand 1. Januar
 CITY_TYPES = {"kreisfreie stadt", "stadtkreis"}
 
-# Hanau zählt wie 2024 zum Main-Kinzig-Kreis
+# Hanau zählt ab 2024 zum MainKinzigKreis
 BOUNDARY_CHANGES = {"06415": "06435"}
 MANUAL_MAPPING = {"Kreisfreie Stadt Hanau": "06435"}
 # Trier und Trier-Saarburg haben beim KBA gemeinsame Autozahlen
@@ -33,7 +33,7 @@ def district_type(text):
     return "city" if text.lower() in CITY_TYPES else "county"
 
 
-# Destatis: Einwohner
+# Einwohner
 raw = pd.read_excel(DESTATIS_FILE, sheet_name=1, header=None, skiprows=3, dtype=str)
 destatis = raw[raw[0].str.fullmatch(r"\d{5}", na=False)].copy()
 districts = pd.DataFrame({
@@ -48,7 +48,7 @@ districts["car_unit"] = districts["ars"].replace(SHARED_REGISTRATION)
 print(f"Destatis: {len(districts)} districts, population {districts['population'].sum():,.0f}")
 
 # KBA: Autos und E-Autos
-COLUMN_TOTAL, COLUMN_PHEV, COLUMN_BEV = 4, 9, 10  # Spalten in Blatt FZ1.2
+COLUMN_TOTAL, COLUMN_PHEV, COLUMN_BEV = 4, 9, 10  # Spalten in Blatt
 for year, path in KBA_FILES.items():
     sheet = pd.read_excel(path, sheet_name="FZ1.2", header=None, dtype=str)
     header = " ".join(sheet.iloc[8].fillna("").astype(str)).lower()
@@ -56,7 +56,7 @@ for year, path in KBA_FILES.items():
         sys.exit(f"{path}: unexpected header in sheet FZ1.2, the file format has changed")
     if sheet.iloc[8, COLUMN_BEV].lower().strip() != "elektro (bev)":
         sys.exit(f"{path}: column {COLUMN_BEV} is not 'Elektro (BEV)'")
-    rows = sheet[sheet[3].str.match(r"^\d{5} ", na=False)]  # '08111 STUTTGART,STADT'
+    rows = sheet[sheet[3].str.match(r"^\d{5} ", na=False)]  
     kba = pd.DataFrame({
         "ars": rows[3].str[:5],
         f"cars_{year}": pd.to_numeric(rows[COLUMN_TOTAL], errors="coerce"),
@@ -68,6 +68,7 @@ for year, path in KBA_FILES.items():
     unmatched = sorted(set(kba["ars"]) - set(districts["car_unit"]))
     print(f"KBA {year}: {len(kba)} registration districts, BEV {kba[f'bev_{year}'].sum():,.0f}, "
           f"keys not in Destatis: {unmatched}")
+    
     # beide Trierer Kreise bekommen dieselben Autozahlen
     districts = districts.merge(kba.rename(columns={"ars": "car_unit"}), on="car_unit", how="left")
 

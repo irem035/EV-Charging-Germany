@@ -8,7 +8,7 @@ EARTH_RADIUS_KM = 6371.0
 
 
 def german_number(series):
-    """Text mit Komma in Zahl: '48,44' -> 48.44."""
+    """Text mit Komma in Zahl: '48,44' -> 48.44"""
     text = series.map(lambda value: value.replace(",", ".").strip() if isinstance(value, str) else value)
     return pd.to_numeric(text, errors="coerce").astype(float)
 
@@ -21,7 +21,7 @@ def nearest_km(targets, sources):
 
 
 def priority_score(signals, weights=None):
-    """Priorität = gewichteter Durchschnitt der Ränge (0 bis 1) aller Lücken."""
+    """Priorität -> Durchschnitt der Ränge (0 bis 1) aller Lücken."""
     if weights is None:
         weights = {name: 1 / len(signals) for name in signals}
     if set(weights) != set(signals):

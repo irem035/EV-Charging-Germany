@@ -1,4 +1,11 @@
-"""Erstellt die Dateien für die App."""
+"""Die kleinen Datendateien fuer die Web-App schreiben (app/assets), damit die App ohne Datenbank laeuft.
+
+- stations.csv.gz: eine Zeile pro Standort (Saeulen eines Betreibers an einer Adresse) 
+- places.csv.gz: jede Gemeinde mit ihrem Mittelpunkt, fuer die Ortssuche 
+- districts.geojson: Kreisgrenzen (BKG) mit der Rangliste
+
+
+"""
 
 import json
 import sqlite3
@@ -8,8 +15,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app"))
-import geo  # noqa: E402
-from logic import group_sites, short_plugs  # noqa: E402
+import geo  
+from logic import group_sites, short_plugs  
 
 DB_PATH = "data/charging.db"
 OUT_DIR = Path("app/assets")
@@ -17,7 +24,7 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 connection = sqlite3.connect(DB_PATH)
 
-# Ladesäulen
+# Ladesaeulen
 stations = pd.read_sql(
     """
     SELECT s.station_id, s.operator, s.station_type, s.n_points, s.power_kw AS station_kw, s.commissioned,
@@ -36,7 +43,7 @@ stations["lat"] = stations["lat"].round(5)
 stations["lon"] = stations["lon"].round(5)
 columns = ["station_id", "operator", "station_type", "max_kw", "n_points", "plugs", "address", "postcode", "city",
            "lat", "lon", "payment", "opening_hours", "commissioned"]
-sites = group_sites(stations[columns])  # ein Eintrag pro Adresse
+sites = group_sites(stations[columns]) 
 sites["lat"], sites["lon"] = sites["lat"].round(5), sites["lon"].round(5)
 sites.to_csv(OUT_DIR / "stations.csv.gz", index=False, compression="gzip")
 print(f"stations.csv.gz: {len(stations):,} stations at {len(sites):,} sites")
@@ -58,7 +65,7 @@ ranking = pd.read_sql(
     connection,
 ).set_index("car_unit")
 car_unit = pd.read_sql("SELECT ars, car_unit FROM districts", connection).set_index("ars")["car_unit"]
-car_unit["06415"] = car_unit["06435"]  # Hanau zählt zum Main-Kinzig-Kreis
+car_unit["06415"] = car_unit["06435"]  
 connection.close()
 
 features = []
