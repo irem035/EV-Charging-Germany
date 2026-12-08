@@ -18,8 +18,6 @@ POWER_CHOICES = {"Alle": 0, "ab 11 kW": 11, "ab 22 kW": 22, "ab 50 kW": 50, "ab 
 PLUG_CHOICES = [None, "CCS", "Type 2", "Type 2 cable", "CHAdeMO", "Schuko", "MCS"]
 PLUG_NAMES = {None: "Alle Stecker", "Type 2": "Typ 2", "Type 2 cable": "Typ 2 mit Kabel", "Type 1": "Typ 1",
               "CEE 3-pin": "CEE 3-polig", "CEE 5-pin": "CEE 5-polig"}
-TYPE_NAMES = {"Cities": "Städte", "Counties, many electric cars": "Landkreise, viele E-Autos",
-              "Counties, few electric cars": "Landkreise, wenige E-Autos", "Counties, medium": "Landkreise, mittel"}
 SPEEDS = [
     (150, "Ultraschnell", "#0f766e"),
     (23, "Schnell", "#14b8a6"),
@@ -232,7 +230,7 @@ with build_tab:
                                                                               zoom=4.9),
                              map_style="light", tooltip=tooltip), height=520)
     top = ranking.drop_duplicates("unit_name").sort_values("rank").head(15)
-    top = top.assign(type=top["type"].map(TYPE_NAMES).fillna(top["type"]), far_share=100 * top["far_share"])
+    top = top.assign(far_share=100 * top["far_share"])
     st.markdown("**Die 15 Kreise mit der höchsten Priorität**")
     st.dataframe(top[["rank", "unit_name", "type", "score", "kw_per_ev", "far_share"]], hide_index=True,
                  width="stretch", column_config={

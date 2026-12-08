@@ -10,7 +10,7 @@ from pyproj import Transformer
 
 BOUNDARY_DIR = Path("data/raw/vg2500/vg2500")
 LEVELS = {"country": "STA", "states": "LAN", "districts": "KRS"}
-ATTRIBUTION = "Boundaries: © GeoBasis-DE / BKG 2026 (dl-de/by-2-0)"
+ATTRIBUTION = "Grenzen: © GeoBasis-DE / BKG 2026 (dl-de/by-2-0)"
 ASPECT = 1.6  # damit die Karte nicht gestaucht wirkt
 
 _to_lonlat = Transformer.from_crs("EPSG:25832", "EPSG:4326", always_xy=True)

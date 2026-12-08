@@ -1,390 +1,390 @@
 car_unit,priority_rank,unit_name,state,type,share_of_weightings_in_top_10
-06437,1,Odenwaldkreis,Hessen,"Counties, many electric cars",1.0
-08235,2,Calw,Baden-Württemberg,"Counties, many electric cars",0.917
-03360,3,Uelzen,Niedersachsen,"Counties, many electric cars",1.0
-07336,4,Kusel,Rheinland-Pfalz,"Counties, many electric cars",0.972
-03252,5,Hameln-Pyrmont,Niedersachsen,"Counties, many electric cars",0.889
-12071,6,Spree-Neiße,Brandenburg,"Counties, few electric cars",0.778
-03458,7,Oldenburg,Niedersachsen,"Counties, many electric cars",0.917
-08426,8,Biberach,Baden-Württemberg,"Counties, many electric cars",0.722
-08437,9,Sigmaringen,Baden-Württemberg,"Counties, many electric cars",0.556
-09190,10,Weilheim-Schongau,Bayern,"Counties, many electric cars",0.5
-09476,11,Kronach,Bayern,"Counties, many electric cars",0.278
-08337,12,Waldshut,Baden-Württemberg,"Counties, many electric cars",0.222
-07135,13,Cochem-Zell,Rheinland-Pfalz,"Counties, many electric cars",0.111
-12070,14,Prignitz,Brandenburg,"Counties, few electric cars",0.389
-03256,15,Nienburg (Weser),Niedersachsen,"Counties, many electric cars",0.194
-09274,16,Landshut,Bayern,"Counties, many electric cars",0.0
-03151,17,Gifhorn,Niedersachsen,"Counties, many electric cars",0.0
-09185,18,Neuburg-Schrobenhausen,Bayern,"Counties, many electric cars",0.0
-08417,19,Zollernalbkreis,Baden-Württemberg,"Counties, many electric cars",0.306
-07141,20,Rhein-Lahn-Kreis,Rheinland-Pfalz,"Counties, many electric cars",0.0
-08327,21,Tuttlingen,Baden-Württemberg,"Counties, many electric cars",0.0
-07232,22,Eifelkreis Bitburg-Prüm,Rheinland-Pfalz,"Counties, many electric cars",0.083
-01061,23,Steinburg,Schleswig-Holstein,"Counties, many electric cars",0.0
-07332,24,Bad Dürkheim,Rheinland-Pfalz,"Counties, many electric cars",0.0
-03354,25,Lüchow-Dannenberg,Niedersachsen,"Counties, many electric cars",0.028
-08415,26,Reutlingen,Baden-Württemberg,"Counties, many electric cars",0.0
-09773,27,Dillingen a.d.Donau,Bayern,"Counties, many electric cars",0.0
-14521,28,Erzgebirgskreis,Sachsen,"Counties, few electric cars",0.0
-08216,29,Rastatt,Baden-Württemberg,"Counties, many electric cars",0.0
-09278,30,Straubing-Bogen,Bayern,"Counties, many electric cars",0.0
-01058,31,Rendsburg-Eckernförde,Schleswig-Holstein,"Counties, many electric cars",0.0
-05958,32,Hochsauerlandkreis,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-12064,33,Märkisch-Oderland,Brandenburg,"Counties, few electric cars",0.0
-12063,34,Havelland,Brandenburg,"Counties, few electric cars",0.0
-08225,35,Neckar-Odenwald-Kreis,Baden-Württemberg,"Counties, many electric cars",0.0
-08226,36,Rhein-Neckar-Kreis,Baden-Württemberg,"Counties, many electric cars",0.0
-07333,37,Donnersbergkreis,Rheinland-Pfalz,"Counties, many electric cars",0.0
-15091,38,Wittenberg,Sachsen-Anhalt,"Counties, few electric cars",0.0
-09173,39,Bad Tölz-Wolfratshausen,Bayern,"Counties, many electric cars",0.0
-09272,40,Freyung-Grafenau,Bayern,"Counties, many electric cars",0.0
-09577,41,Weißenburg-Gunzenhausen,Bayern,"Counties, many electric cars",0.0
-09371,42,Amberg-Sulzbach,Bayern,"Counties, many electric cars",0.0
-09162,43,"München, Landeshauptstadt",Bayern,Cities,0.139
-09181,44,Landsberg am Lech,Bayern,"Counties, many electric cars",0.0
-06413,45,"Offenbach am Main, Stadt",Hessen,Cities,0.0
-06434,46,Hochtaunuskreis,Hessen,"Counties, many electric cars",0.0
-03355,47,Lüneburg,Niedersachsen,"Counties, many electric cars",0.0
-09276,48,Regen,Bayern,"Counties, many electric cars",0.0
-09573,49,Fürth,Bayern,"Counties, many electric cars",0.0
-10044,50,Saarlouis,Saarland,"Counties, many electric cars",0.0
-07338,51,Rhein-Pfalz-Kreis,Rheinland-Pfalz,"Counties, many electric cars",0.0
-03255,52,Holzminden,Niedersachsen,"Counties, many electric cars",0.0
-06412,53,"Frankfurt am Main, Stadt",Hessen,Cities,0.0
-05766,54,Lippe,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-06411,55,"Darmstadt, Wissenschaftsstadt",Hessen,Cities,0.0
-05316,56,"Leverkusen, Stadt",Nordrhein-Westfalen,Cities,0.0
-08236,57,Enzkreis,Baden-Württemberg,"Counties, many electric cars",0.0
-08116,58,Esslingen,Baden-Württemberg,"Counties, many electric cars",0.0
-05970,59,Siegen-Wittgenstein,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-09677,60,Main-Spessart,Bayern,"Counties, many electric cars",0.0
-08127,61,Schwäbisch Hall,Baden-Württemberg,"Counties, many electric cars",0.0
-08118,62,Ludwigsburg,Baden-Württemberg,"Counties, many electric cars",0.0
-07337,63,Südliche Weinstraße,Rheinland-Pfalz,"Counties, many electric cars",0.0
-05111,64,"Düsseldorf, Stadt",Nordrhein-Westfalen,Cities,0.0
-05314,65,"Bonn, Stadt",Nordrhein-Westfalen,Cities,0.0
-05966,66,Olpe,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-03351,67,Celle,Niedersachsen,"Counties, many electric cars",0.0
-06439,68,Rheingau-Taunus-Kreis,Hessen,"Counties, many electric cars",0.0
-09676,69,Miltenberg,Bayern,"Counties, many electric cars",0.0
-05378,70,Rheinisch-Bergischer Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-06440,71,Wetteraukreis,Hessen,"Counties, many electric cars",0.0
-09779,72,Donau-Ries,Bayern,"Counties, many electric cars",0.0
-05124,73,"Wuppertal, Stadt",Nordrhein-Westfalen,Cities,0.0
-05954,74,Ennepe-Ruhr-Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-03359,75,Stade,Niedersachsen,"Counties, many electric cars",0.0
-08115,76,Böblingen,Baden-Württemberg,"Counties, many electric cars",0.0
-05315,77,"Köln, Stadt",Nordrhein-Westfalen,Cities,0.0
-12069,78,Potsdam-Mittelmark,Brandenburg,"Counties, many electric cars",0.0
-08435,79,Bodenseekreis,Baden-Württemberg,"Counties, many electric cars",0.0
-14626,80,Görlitz,Sachsen,"Counties, few electric cars",0.0
-16068,81,Sömmerda,Thüringen,"Counties, few electric cars",0.0
-08111,82,"Stuttgart, Stadtkreis",Baden-Württemberg,Cities,0.0
-05570,83,Warendorf,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-06438,84,Offenbach,Hessen,"Counties, many electric cars",0.0
-09188,85,Starnberg,Bayern,"Counties, many electric cars",0.0
-08125,86,Heilbronn,Baden-Württemberg,"Counties, many electric cars",0.0
-05515,87,"Münster, Stadt",Nordrhein-Westfalen,Cities,0.0
-07211,88,"Trier, kreisfreie Stadt + Trier-Saarburg",Rheinland-Pfalz,"Counties, many electric cars",0.0
-05113,89,"Essen, Stadt",Nordrhein-Westfalen,Cities,0.0
-10046,90,St. Wendel,Saarland,"Counties, many electric cars",0.0
-05711,91,"Bielefeld, Stadt",Nordrhein-Westfalen,Cities,0.0
-08119,92,Rems-Murr-Kreis,Baden-Württemberg,"Counties, many electric cars",0.0
-09273,93,Kelheim,Bayern,"Counties, many electric cars",0.0
-09575,94,Neustadt a.d.Aisch-Bad Windsheim,Bayern,"Counties, many electric cars",0.0
-14625,95,Bautzen,Sachsen,"Counties, few electric cars",0.0
-05114,96,"Krefeld, Stadt",Nordrhein-Westfalen,Cities,0.0
-12054,97,"Potsdam, Stadt",Brandenburg,Cities,0.0
-01060,98,Segeberg,Schleswig-Holstein,"Counties, many electric cars",0.0
-03452,99,Aurich,Niedersachsen,"Counties, many electric cars",0.0
-05754,100,Gütersloh,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-09277,101,Rottal-Inn,Bayern,"Counties, many electric cars",0.0
-05962,102,Märkischer Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-07334,103,Germersheim,Rheinland-Pfalz,"Counties, many electric cars",0.0
-08315,104,Breisgau-Hochschwarzwald,Baden-Württemberg,"Counties, many electric cars",0.0
-09189,105,Traunstein,Bayern,"Counties, many electric cars",0.0
-09275,106,Passau,Bayern,"Counties, many electric cars",0.0
-14628,107,Sächsische Schweiz-Osterzgebirge,Sachsen,"Counties, few electric cars",0.0
-06433,108,Groß-Gerau,Hessen,"Counties, many electric cars",0.0
-10043,109,Neunkirchen,Saarland,"Counties, many electric cars",0.0
-12062,110,Elbe-Elster,Brandenburg,"Counties, few electric cars",0.0
-12065,111,Oberhavel,Brandenburg,"Counties, few electric cars",0.0
-09472,112,Bayreuth,Bayern,"Counties, many electric cars",0.0
-08336,113,Lörrach,Baden-Württemberg,"Counties, many electric cars",0.0
-01053,114,Herzogtum Lauenburg,Schleswig-Holstein,"Counties, many electric cars",0.0
-08211,115,"Baden-Baden, Stadtkreis",Baden-Württemberg,"Counties, many electric cars",0.0
-03455,116,Friesland,Niedersachsen,"Counties, many electric cars",0.0
-05762,117,Höxter,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-15086,118,Jerichower Land,Sachsen-Anhalt,"Counties, few electric cars",0.0
-09671,119,Aschaffenburg,Bayern,"Counties, many electric cars",0.0
-16072,120,Sonneberg,Thüringen,"Counties, few electric cars",0.0
-08316,121,Emmendingen,Baden-Württemberg,"Counties, many electric cars",0.0
-16061,122,Eichsfeld,Thüringen,"Counties, few electric cars",0.0
-07132,123,Altenkirchen (Westerwald),Rheinland-Pfalz,"Counties, many electric cars",0.0
-05566,124,Steinfurt,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-10042,125,Merzig-Wadern,Saarland,"Counties, many electric cars",0.0
-15088,126,Saalekreis,Sachsen-Anhalt,"Counties, few electric cars",0.0
-08135,127,Heidenheim,Baden-Württemberg,"Counties, many electric cars",0.0
-07131,128,Ahrweiler,Rheinland-Pfalz,"Counties, many electric cars",0.0
-05382,129,Rhein-Sieg-Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-07133,130,Bad Kreuznach,Rheinland-Pfalz,"Counties, many electric cars",0.0
-09372,131,Cham,Bayern,"Counties, many electric cars",0.0
-08215,132,Karlsruhe,Baden-Württemberg,"Counties, many electric cars",0.0
-14522,133,Mittelsachsen,Sachsen,"Counties, few electric cars",0.0
-09179,134,Fürstenfeldbruck,Bayern,"Counties, many electric cars",0.0
-07315,135,"Mainz, kreisfreie Stadt",Rheinland-Pfalz,Cities,0.0
-08326,136,Schwarzwald-Baar-Kreis,Baden-Württemberg,"Counties, many electric cars",0.0
-16073,137,Saalfeld-Rudolstadt,Thüringen,"Counties, few electric cars",0.0
-05374,138,Oberbergischer Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-05770,139,Minden-Lübbecke,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-05512,140,"Bottrop, Stadt",Nordrhein-Westfalen,Cities,0.0
-05913,141,"Dortmund, Stadt",Nordrhein-Westfalen,Cities,0.0
-07134,142,Birkenfeld,Rheinland-Pfalz,"Counties, few electric cars",0.0
-03459,143,Osnabrück,Niedersachsen,"Counties, many electric cars",0.0
-09565,144,Schwabach,Bayern,"Counties, many electric cars",0.0
-05117,145,"Mülheim an der Ruhr, Stadt",Nordrhein-Westfalen,Cities,0.0
-09478,146,Lichtenfels,Bayern,"Counties, many electric cars",0.0
-05915,147,"Hamm, Stadt",Nordrhein-Westfalen,Cities,0.0
-09183,148,Mühldorf a.Inn,Bayern,"Counties, many electric cars",0.0
-15081,149,Altmarkkreis Salzwedel,Sachsen-Anhalt,"Counties, few electric cars",0.0
-05758,150,Herford,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-09772,151,Augsburg,Bayern,"Counties, many electric cars",0.0
-09761,152,Augsburg,Bayern,Cities,0.0
-06432,153,Darmstadt-Dieburg,Hessen,"Counties, many electric cars",0.0
-05162,154,Rhein-Kreis Neuss,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-08416,155,Tübingen,Baden-Württemberg,"Counties, many electric cars",0.0
-05154,156,Kleve,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-05122,157,"Solingen, Klingenstadt",Nordrhein-Westfalen,Cities,0.0
-15087,158,Mansfeld-Südharz,Sachsen-Anhalt,"Counties, few electric cars",0.0
-09187,159,Rosenheim,Bayern,"Counties, many electric cars",0.0
-07233,160,Vulkaneifel,Rheinland-Pfalz,"Counties, many electric cars",0.0
-07137,161,Mayen-Koblenz,Rheinland-Pfalz,"Counties, many electric cars",0.0
-03461,162,Wesermarsch,Niedersachsen,"Counties, many electric cars",0.0
-16064,163,Unstrut-Hainich-Kreis,Thüringen,"Counties, few electric cars",0.0
-03159,164,Göttingen,Niedersachsen,"Counties, many electric cars",0.0
-08136,165,Ostalbkreis,Baden-Württemberg,"Counties, many electric cars",0.0
-09562,166,Erlangen,Bayern,Cities,0.0
-12067,167,Oder-Spree,Brandenburg,"Counties, few electric cars",0.0
-05558,168,Coesfeld,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-05120,169,"Remscheid, Stadt",Nordrhein-Westfalen,Cities,0.0
-14523,170,Vogtlandkreis,Sachsen,"Counties, few electric cars",0.0
-09374,171,Neustadt a.d.Waldnaab,Bayern,"Counties, many electric cars",0.0
-10041,172,Regionalverband Saarbrücken,Saarland,Cities,0.0
-16065,173,Kyffhäuserkreis,Thüringen,"Counties, few electric cars",0.0
-15082,174,Anhalt-Bitterfeld,Sachsen-Anhalt,"Counties, few electric cars",0.0
-13071,175,Mecklenburgische Seenplatte,Mecklenburg-Vorpommern,"Counties, few electric cars",0.0
-05554,176,Borken,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-09361,177,Amberg,Bayern,"Counties, many electric cars",0.0
-12060,178,Barnim,Brandenburg,"Counties, few electric cars",0.0
-01056,179,Pinneberg,Schleswig-Holstein,"Counties, many electric cars",0.0
-05562,180,Recklinghausen,Nordrhein-Westfalen,Cities,0.0
-11000,181,"Berlin, Stadt",Berlin,Cities,0.0
-16069,182,Hildburghausen,Thüringen,"Counties, few electric cars",0.0
-03456,183,Grafschaft Bentheim,Niedersachsen,"Counties, many electric cars",0.0
-09261,184,Landshut,Bayern,Cities,0.0
-07311,185,"Frankenthal (Pfalz), kreisfreie Stadt",Rheinland-Pfalz,Cities,0.0
-01062,186,Stormarn,Schleswig-Holstein,"Counties, many electric cars",0.0
-09661,187,Aschaffenburg,Bayern,Cities,0.0
-01057,188,Plön,Schleswig-Holstein,"Counties, many electric cars",0.0
-08117,189,Göppingen,Baden-Württemberg,"Counties, many electric cars",0.0
-07335,190,Kaiserslautern,Rheinland-Pfalz,"Counties, many electric cars",0.0
-07339,191,Mainz-Bingen,Rheinland-Pfalz,"Counties, many electric cars",0.0
-12073,192,Uckermark,Brandenburg,"Counties, few electric cars",0.0
-16076,193,Greiz,Thüringen,"Counties, few electric cars",0.0
-05362,194,Rhein-Erft-Kreis,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-08222,195,"Mannheim, Stadtkreis",Baden-Württemberg,Cities,0.0
-05974,196,Soest,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-02000,197,"Hamburg, Freie und Hansestadt",Hamburg,Cities,0.0
-14730,198,Nordsachsen,Sachsen,"Counties, few electric cars",0.0
-15090,199,Stendal,Sachsen-Anhalt,"Counties, few electric cars",0.0
-09171,200,Altötting,Bayern,"Counties, many electric cars",0.0
-09461,201,Bamberg,Bayern,Cities,0.0
-05914,202,"Hagen, Stadt der FernUniversität",Nordrhein-Westfalen,Cities,0.0
-09564,203,Nürnberg,Bayern,Cities,0.0
-05158,204,Mettmann,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-03353,205,Harburg,Niedersachsen,"Counties, many electric cars",0.0
-09474,206,Forchheim,Bayern,"Counties, many electric cars",0.0
-09763,207,Kempten (Allgäu),Bayern,Cities,0.0
-09572,208,Erlangen-Höchstadt,Bayern,"Counties, many electric cars",0.0
-01051,209,Dithmarschen,Schleswig-Holstein,"Counties, many electric cars",0.0
-09678,210,Schweinfurt,Bayern,"Counties, many electric cars",0.0
-13073,211,Vorpommern-Rügen,Mecklenburg-Vorpommern,"Counties, few electric cars",0.0
-01054,212,Nordfriesland,Schleswig-Holstein,"Counties, many electric cars",0.0
-14729,213,Leipzig,Sachsen,"Counties, few electric cars",0.0
-16070,214,Ilm-Kreis,Thüringen,"Counties, few electric cars",0.0
-06631,215,Fulda,Hessen,"Counties, many electric cars",0.0
-15089,216,Salzlandkreis,Sachsen-Anhalt,"Counties, few electric cars",0.0
-15001,217,"Dessau-Roßlau, Stadt",Sachsen-Anhalt,"Counties, few electric cars",0.0
-12061,218,Dahme-Spreewald,Brandenburg,"Counties, few electric cars",0.0
-05358,219,Düren,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-03158,220,Wolfenbüttel,Niedersachsen,"Counties, many electric cars",0.0
-09177,221,Erding,Bayern,"Counties, many electric cars",0.0
-08221,222,"Heidelberg, Stadtkreis",Baden-Württemberg,Cities,0.0
-08421,223,"Ulm, Stadtkreis",Baden-Württemberg,Cities,0.0
-13076,224,Ludwigslust-Parchim,Mecklenburg-Vorpommern,"Counties, few electric cars",0.0
-13072,225,Landkreis Rostock,Mecklenburg-Vorpommern,"Counties, few electric cars",0.0
-09479,226,Wunsiedel i.Fichtelgebirge,Bayern,"Counties, many electric cars",0.0
-09175,227,Ebersberg,Bayern,"Counties, many electric cars",0.0
-03352,228,Cuxhaven,Niedersachsen,"Counties, many electric cars",0.0
-07319,229,"Worms, kreisfreie Stadt",Rheinland-Pfalz,"Counties, few electric cars",0.0
-03451,230,Ammerland,Niedersachsen,"Counties, many electric cars",0.0
-03460,231,Vechta,Niedersachsen,"Counties, many electric cars",0.0
-15083,232,Börde,Sachsen-Anhalt,"Counties, few electric cars",0.0
-03101,233,"Braunschweig, Stadt",Niedersachsen,Cities,0.0
-15084,234,Burgenlandkreis,Sachsen-Anhalt,"Counties, few electric cars",0.0
-06636,235,Werra-Meißner-Kreis,Hessen,"Counties, many electric cars",0.0
-13075,236,Vorpommern-Greifswald,Mecklenburg-Vorpommern,"Counties, few electric cars",0.0
-09679,237,Würzburg,Bayern,"Counties, many electric cars",0.0
-03462,238,Wittmund,Niedersachsen,"Counties, many electric cars",0.0
-05370,239,Heinsberg,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-05774,240,Paderborn,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-09471,241,Bamberg,Bayern,"Counties, many electric cars",0.0
-07317,242,"Pirmasens, kreisfreie Stadt",Rheinland-Pfalz,"Counties, few electric cars",0.0
-09377,243,Tirschenreuth,Bayern,"Counties, many electric cars",0.0
-16066,244,Schmalkalden-Meiningen,Thüringen,"Counties, few electric cars",0.0
-03251,245,Diepholz,Niedersachsen,"Counties, many electric cars",0.0
-09373,246,Neumarkt i.d.OPf.,Bayern,"Counties, many electric cars",0.0
-08425,247,Alb-Donau-Kreis,Baden-Württemberg,"Counties, many electric cars",0.0
-09176,248,Eichstätt,Bayern,"Counties, many electric cars",0.0
-12072,249,Teltow-Fläming,Brandenburg,"Counties, many electric cars",0.0
-06635,250,Waldeck-Frankenberg,Hessen,"Counties, many electric cars",0.0
-09674,251,Haßberge,Bayern,"Counties, many electric cars",0.0
-09174,252,Dachau,Bayern,"Counties, many electric cars",0.0
-08325,253,Rottweil,Baden-Württemberg,"Counties, many electric cars",0.0
-08237,254,Freudenstadt,Baden-Württemberg,"Counties, many electric cars",0.0
-08436,255,Ravensburg,Baden-Württemberg,"Counties, many electric cars",0.0
-13074,256,Nordwestmecklenburg,Mecklenburg-Vorpommern,"Counties, few electric cars",0.0
-14627,257,Meißen,Sachsen,"Counties, few electric cars",0.0
-01055,258,Ostholstein,Schleswig-Holstein,"Counties, many electric cars",0.0
-16077,259,Altenburger Land,Thüringen,"Counties, few electric cars",0.0
-12068,260,Ostprignitz-Ruppin,Brandenburg,"Counties, few electric cars",0.0
-16074,261,Saale-Holzland-Kreis,Thüringen,"Counties, few electric cars",0.0
-08128,262,Main-Tauber-Kreis,Baden-Württemberg,"Counties, many electric cars",0.0
-07231,263,Bernkastel-Wittlich,Rheinland-Pfalz,"Counties, many electric cars",0.0
-09778,264,Unterallgäu,Bayern,"Counties, many electric cars",0.0
-03454,265,Emsland,Niedersachsen,"Counties, many electric cars",0.0
-14524,266,Zwickau,Sachsen,"Counties, few electric cars",0.0
-09475,267,Hof,Bayern,"Counties, many electric cars",0.0
-06435,268,Main-Kinzig-Kreis,Hessen,"Counties, many electric cars",0.0
-03405,269,"Wilhelmshaven, Stadt",Niedersachsen,"Counties, few electric cars",0.0
-09477,270,Kulmbach,Bayern,"Counties, many electric cars",0.0
-05916,271,"Herne, Stadt",Nordrhein-Westfalen,Cities,0.0
-03102,272,"Salzgitter, Stadt",Niedersachsen,"Counties, few electric cars",0.0
-04011,273,"Bremen, Stadt",Bremen,Cities,0.0
-03402,274,"Emden, Stadt",Niedersachsen,"Counties, few electric cars",0.0
-16071,275,Weimarer Land,Thüringen,"Counties, few electric cars",0.0
-08212,276,"Karlsruhe, Stadtkreis",Baden-Württemberg,Cities,0.0
-16067,277,Gotha,Thüringen,"Counties, few electric cars",0.0
-05112,278,"Duisburg, Stadt",Nordrhein-Westfalen,Cities,0.0
-03457,279,Leer,Niedersachsen,"Counties, many electric cars",0.0
-16063,280,Wartburgkreis,Thüringen,"Counties, few electric cars",0.0
-06611,281,"Kassel, documenta-Stadt",Hessen,Cities,0.0
-12066,282,Oberspreewald-Lausitz,Brandenburg,"Counties, few electric cars",0.0
-07140,283,Rhein-Hunsrück-Kreis,Rheinland-Pfalz,"Counties, many electric cars",0.0
-03403,284,"Oldenburg (Oldenburg), Stadt",Niedersachsen,Cities,0.0
-07314,285,"Ludwigshafen am Rhein, kreisfreie Stadt",Rheinland-Pfalz,Cities,0.0
-09571,286,Ansbach,Bayern,"Counties, many electric cars",0.0
-05911,287,"Bochum, Stadt",Nordrhein-Westfalen,Cities,0.0
-08231,288,"Pforzheim, Stadtkreis",Baden-Württemberg,Cities,0.0
-09375,289,Regensburg,Bayern,"Counties, many electric cars",0.0
-01059,290,Schleswig-Flensburg,Schleswig-Holstein,"Counties, many electric cars",0.0
-16055,291,"Weimar, Stadt",Thüringen,"Counties, few electric cars",0.0
-03241,292,Region Hannover,Niedersachsen,Cities,0.0
-09780,293,Oberallgäu,Bayern,"Counties, many electric cars",0.0
-05334,294,Städteregion Aachen,Nordrhein-Westfalen,Cities,0.0
-16054,295,"Suhl, Stadt",Thüringen,"Counties, few electric cars",0.0
-12051,296,"Brandenburg an der Havel, Stadt",Brandenburg,"Counties, few electric cars",0.0
-09271,297,Deggendorf,Bayern,"Counties, many electric cars",0.0
-10045,298,Saarpfalz-Kreis,Saarland,"Counties, many electric cars",0.0
-08311,299,"Freiburg im Breisgau, Stadtkreis",Baden-Württemberg,Cities,0.0
-07143,300,Westerwaldkreis,Rheinland-Pfalz,"Counties, many electric cars",0.0
-15085,301,Harz,Sachsen-Anhalt,"Counties, few electric cars",0.0
-08121,302,"Heilbronn, Stadtkreis",Baden-Württemberg,Cities,0.0
-09362,303,Regensburg,Bayern,Cities,0.0
-09473,304,Coburg,Bayern,"Counties, many electric cars",0.0
-06531,305,Gießen,Hessen,"Counties, many electric cars",0.0
-09673,306,Rhön-Grabfeld,Bayern,"Counties, many electric cars",0.0
-03404,307,"Osnabrück, Stadt",Niedersachsen,Cities,0.0
-06431,308,Bergstraße,Hessen,"Counties, many electric cars",0.0
-09776,309,Lindau (Bodensee),Bayern,"Counties, many electric cars",0.0
-16075,310,Saale-Orla-Kreis,Thüringen,"Counties, few electric cars",0.0
-03157,311,Peine,Niedersachsen,"Counties, many electric cars",0.0
-03254,312,Hildesheim,Niedersachsen,"Counties, many electric cars",0.0
-06534,313,Marburg-Biedenkopf,Hessen,"Counties, many electric cars",0.0
-05166,314,Viersen,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-09672,315,Bad Kissingen,Bayern,"Counties, many electric cars",0.0
-16053,316,"Jena, Stadt",Thüringen,Cities,0.0
-08335,317,Konstanz,Baden-Württemberg,"Counties, many electric cars",0.0
-05116,318,"Mönchengladbach, Stadt",Nordrhein-Westfalen,Cities,0.0
-09462,319,Bayreuth,Bayern,Cities,0.0
-05170,320,Wesel,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-03356,321,Osterholz,Niedersachsen,"Counties, many electric cars",0.0
-09180,322,Garmisch-Partenkirchen,Bayern,"Counties, few electric cars",0.0
-03257,323,Schaumburg,Niedersachsen,"Counties, many electric cars",0.0
-16051,324,"Erfurt, Stadt",Thüringen,Cities,0.0
-14713,325,"Leipzig, Stadt",Sachsen,Cities,0.0
-09777,326,Ostallgäu,Bayern,"Counties, many electric cars",0.0
-01002,327,"Kiel, Landeshauptstadt",Schleswig-Holstein,Cities,0.0
-09464,328,Hof,Bayern,"Counties, few electric cars",0.0
-09561,329,Ansbach,Bayern,"Counties, many electric cars",0.0
-07316,330,"Neustadt an der Weinstraße, kreisfreie Stadt",Rheinland-Pfalz,"Counties, many electric cars",0.0
-06533,331,Limburg-Weilburg,Hessen,"Counties, many electric cars",0.0
-06633,332,Kassel,Hessen,"Counties, many electric cars",0.0
-05513,333,"Gelsenkirchen, Stadt",Nordrhein-Westfalen,Cities,0.0
-03153,334,Goslar,Niedersachsen,"Counties, many electric cars",0.0
-09263,335,Straubing,Bayern,"Counties, many electric cars",0.0
-09663,336,Würzburg,Bayern,Cities,0.0
-09563,337,Fürth,Bayern,Cities,0.0
-12052,338,"Cottbus, Stadt",Brandenburg,Cities,0.0
-07313,339,"Landau in der Pfalz, kreisfreie Stadt",Rheinland-Pfalz,"Counties, many electric cars",0.0
-09576,340,Roth,Bayern,"Counties, many electric cars",0.0
-05978,341,Unna,Nordrhein-Westfalen,"Counties, many electric cars",0.0
-07331,342,Alzey-Worms,Rheinland-Pfalz,"Counties, many electric cars",0.0
-09172,343,Berchtesgadener Land,Bayern,"Counties, many electric cars",0.0
-08317,344,Ortenaukreis,Baden-Württemberg,"Counties, many electric cars",0.0
-05119,345,"Oberhausen, Stadt",Nordrhein-Westfalen,Cities,0.0
-14612,346,"Dresden, Stadt",Sachsen,Cities,0.0
-01001,347,"Flensburg, Stadt",Schleswig-Holstein,Cities,0.0
-07138,348,Neuwied,Rheinland-Pfalz,"Counties, many electric cars",0.0
-09279,349,Dingolfing-Landau,Bayern,"Counties, many electric cars",0.0
-04012,350,"Bremerhaven, Stadt",Bremen,Cities,0.0
-09163,351,Rosenheim,Bayern,Cities,0.0
-07318,352,"Speyer, kreisfreie Stadt",Rheinland-Pfalz,"Counties, many electric cars",0.0
-06532,353,Lahn-Dill-Kreis,Hessen,"Counties, many electric cars",0.0
-09178,354,Freising,Bayern,"Counties, many electric cars",0.0
-15002,355,"Halle (Saale), Stadt",Sachsen-Anhalt,Cities,0.0
-09574,356,Nürnberger Land,Bayern,"Counties, many electric cars",0.0
-09771,357,Aichach-Friedberg,Bayern,"Counties, many electric cars",0.0
-03453,358,Cloppenburg,Niedersachsen,"Counties, many electric cars",0.0
-09182,359,Miesbach,Bayern,"Counties, many electric cars",0.0
-07111,360,"Koblenz, kreisfreie Stadt",Rheinland-Pfalz,Cities,0.0
-14511,361,"Chemnitz, Stadt",Sachsen,Cities,0.0
-09186,362,Pfaffenhofen a.d.Ilm,Bayern,"Counties, many electric cars",0.0
-09775,363,Neu-Ulm,Bayern,"Counties, many electric cars",0.0
-03361,364,Verden,Niedersachsen,"Counties, many electric cars",0.0
-09363,365,Weiden i.d.OPf.,Bayern,"Counties, many electric cars",0.0
-12053,366,"Frankfurt (Oder), Stadt",Brandenburg,Cities,0.0
-01004,367,"Neumünster, Stadt",Schleswig-Holstein,Cities,0.0
-03401,368,"Delmenhorst, Stadt",Niedersachsen,Cities,0.0
-01003,369,"Lübeck, Hansestadt",Schleswig-Holstein,Cities,0.0
-09376,370,Schwandorf,Bayern,"Counties, many electric cars",0.0
-03154,371,Helmstedt,Niedersachsen,"Counties, many electric cars",0.0
-06634,372,Schwalm-Eder-Kreis,Hessen,"Counties, many electric cars",0.0
-15003,373,"Magdeburg, Landeshauptstadt",Sachsen-Anhalt,Cities,0.0
-16062,374,Nordhausen,Thüringen,"Counties, few electric cars",0.0
-09774,375,Günzburg,Bayern,"Counties, many electric cars",0.0
-09662,376,Schweinfurt,Bayern,Cities,0.0
-13003,377,Rostock,Mecklenburg-Vorpommern,Cities,0.0
-13004,378,Schwerin,Mecklenburg-Vorpommern,Cities,0.0
-07312,379,"Kaiserslautern, kreisfreie Stadt",Rheinland-Pfalz,Cities,0.0
-03155,380,Northeim,Niedersachsen,"Counties, many electric cars",0.0
-09463,381,Coburg,Bayern,"Counties, many electric cars",0.0
-09762,382,Kaufbeuren,Bayern,"Counties, many electric cars",0.0
-09764,383,Memmingen,Bayern,"Counties, many electric cars",0.0
-07320,384,"Zweibrücken, kreisfreie Stadt",Rheinland-Pfalz,"Counties, many electric cars",0.0
-16052,385,"Gera, Stadt",Thüringen,Cities,0.0
-09262,386,Passau,Bayern,"Counties, many electric cars",0.0
-09675,387,Kitzingen,Bayern,"Counties, many electric cars",0.0
-06632,388,Hersfeld-Rotenburg,Hessen,"Counties, many electric cars",0.0
-03358,389,Heidekreis,Niedersachsen,"Counties, many electric cars",0.0
+06437,1,Odenwaldkreis,Hessen,"Landkreise, viele E-Autos",1.0
+08235,2,Calw,Baden-Württemberg,"Landkreise, viele E-Autos",0.917
+03360,3,Uelzen,Niedersachsen,"Landkreise, viele E-Autos",1.0
+07336,4,Kusel,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.972
+03252,5,Hameln-Pyrmont,Niedersachsen,"Landkreise, viele E-Autos",0.889
+12071,6,Spree-Neiße,Brandenburg,"Landkreise, wenige E-Autos",0.778
+03458,7,Oldenburg,Niedersachsen,"Landkreise, viele E-Autos",0.917
+08426,8,Biberach,Baden-Württemberg,"Landkreise, viele E-Autos",0.722
+08437,9,Sigmaringen,Baden-Württemberg,"Landkreise, viele E-Autos",0.556
+09190,10,Weilheim-Schongau,Bayern,"Landkreise, viele E-Autos",0.5
+09476,11,Kronach,Bayern,"Landkreise, viele E-Autos",0.278
+08337,12,Waldshut,Baden-Württemberg,"Landkreise, viele E-Autos",0.222
+07135,13,Cochem-Zell,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.111
+12070,14,Prignitz,Brandenburg,"Landkreise, wenige E-Autos",0.389
+03256,15,Nienburg (Weser),Niedersachsen,"Landkreise, viele E-Autos",0.194
+09274,16,Landshut,Bayern,"Landkreise, viele E-Autos",0.0
+03151,17,Gifhorn,Niedersachsen,"Landkreise, viele E-Autos",0.0
+09185,18,Neuburg-Schrobenhausen,Bayern,"Landkreise, viele E-Autos",0.0
+08417,19,Zollernalbkreis,Baden-Württemberg,"Landkreise, viele E-Autos",0.306
+07141,20,Rhein-Lahn-Kreis,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+08327,21,Tuttlingen,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+07232,22,Eifelkreis Bitburg-Prüm,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.083
+01061,23,Steinburg,Schleswig-Holstein,"Landkreise, viele E-Autos",0.0
+07332,24,Bad Dürkheim,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+03354,25,Lüchow-Dannenberg,Niedersachsen,"Landkreise, viele E-Autos",0.028
+08415,26,Reutlingen,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+09773,27,Dillingen a.d.Donau,Bayern,"Landkreise, viele E-Autos",0.0
+14521,28,Erzgebirgskreis,Sachsen,"Landkreise, wenige E-Autos",0.0
+08216,29,Rastatt,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+09278,30,Straubing-Bogen,Bayern,"Landkreise, viele E-Autos",0.0
+01058,31,Rendsburg-Eckernförde,Schleswig-Holstein,"Landkreise, viele E-Autos",0.0
+05958,32,Hochsauerlandkreis,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+12064,33,Märkisch-Oderland,Brandenburg,"Landkreise, wenige E-Autos",0.0
+12063,34,Havelland,Brandenburg,"Landkreise, wenige E-Autos",0.0
+08225,35,Neckar-Odenwald-Kreis,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+08226,36,Rhein-Neckar-Kreis,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+07333,37,Donnersbergkreis,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+15091,38,Wittenberg,Sachsen-Anhalt,"Landkreise, wenige E-Autos",0.0
+09173,39,Bad Tölz-Wolfratshausen,Bayern,"Landkreise, viele E-Autos",0.0
+09272,40,Freyung-Grafenau,Bayern,"Landkreise, viele E-Autos",0.0
+09577,41,Weißenburg-Gunzenhausen,Bayern,"Landkreise, viele E-Autos",0.0
+09371,42,Amberg-Sulzbach,Bayern,"Landkreise, viele E-Autos",0.0
+09162,43,"München, Landeshauptstadt",Bayern,Städte,0.139
+09181,44,Landsberg am Lech,Bayern,"Landkreise, viele E-Autos",0.0
+06413,45,"Offenbach am Main, Stadt",Hessen,Städte,0.0
+06434,46,Hochtaunuskreis,Hessen,"Landkreise, viele E-Autos",0.0
+03355,47,Lüneburg,Niedersachsen,"Landkreise, viele E-Autos",0.0
+09276,48,Regen,Bayern,"Landkreise, viele E-Autos",0.0
+09573,49,Fürth,Bayern,"Landkreise, viele E-Autos",0.0
+10044,50,Saarlouis,Saarland,"Landkreise, viele E-Autos",0.0
+07338,51,Rhein-Pfalz-Kreis,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+03255,52,Holzminden,Niedersachsen,"Landkreise, viele E-Autos",0.0
+06412,53,"Frankfurt am Main, Stadt",Hessen,Städte,0.0
+05766,54,Lippe,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+06411,55,"Darmstadt, Wissenschaftsstadt",Hessen,Städte,0.0
+05316,56,"Leverkusen, Stadt",Nordrhein-Westfalen,Städte,0.0
+08236,57,Enzkreis,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+08116,58,Esslingen,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+05970,59,Siegen-Wittgenstein,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+09677,60,Main-Spessart,Bayern,"Landkreise, viele E-Autos",0.0
+08127,61,Schwäbisch Hall,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+08118,62,Ludwigsburg,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+07337,63,Südliche Weinstraße,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+05111,64,"Düsseldorf, Stadt",Nordrhein-Westfalen,Städte,0.0
+05314,65,"Bonn, Stadt",Nordrhein-Westfalen,Städte,0.0
+05966,66,Olpe,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+03351,67,Celle,Niedersachsen,"Landkreise, viele E-Autos",0.0
+06439,68,Rheingau-Taunus-Kreis,Hessen,"Landkreise, viele E-Autos",0.0
+09676,69,Miltenberg,Bayern,"Landkreise, viele E-Autos",0.0
+05378,70,Rheinisch-Bergischer Kreis,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+06440,71,Wetteraukreis,Hessen,"Landkreise, viele E-Autos",0.0
+09779,72,Donau-Ries,Bayern,"Landkreise, viele E-Autos",0.0
+05124,73,"Wuppertal, Stadt",Nordrhein-Westfalen,Städte,0.0
+05954,74,Ennepe-Ruhr-Kreis,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+03359,75,Stade,Niedersachsen,"Landkreise, viele E-Autos",0.0
+08115,76,Böblingen,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+05315,77,"Köln, Stadt",Nordrhein-Westfalen,Städte,0.0
+12069,78,Potsdam-Mittelmark,Brandenburg,"Landkreise, viele E-Autos",0.0
+08435,79,Bodenseekreis,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+14626,80,Görlitz,Sachsen,"Landkreise, wenige E-Autos",0.0
+16068,81,Sömmerda,Thüringen,"Landkreise, wenige E-Autos",0.0
+08111,82,"Stuttgart, Stadtkreis",Baden-Württemberg,Städte,0.0
+05570,83,Warendorf,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+06438,84,Offenbach,Hessen,"Landkreise, viele E-Autos",0.0
+09188,85,Starnberg,Bayern,"Landkreise, viele E-Autos",0.0
+08125,86,Heilbronn,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+05515,87,"Münster, Stadt",Nordrhein-Westfalen,Städte,0.0
+07211,88,"Trier, kreisfreie Stadt + Trier-Saarburg",Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+05113,89,"Essen, Stadt",Nordrhein-Westfalen,Städte,0.0
+10046,90,St. Wendel,Saarland,"Landkreise, viele E-Autos",0.0
+05711,91,"Bielefeld, Stadt",Nordrhein-Westfalen,Städte,0.0
+08119,92,Rems-Murr-Kreis,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+09273,93,Kelheim,Bayern,"Landkreise, viele E-Autos",0.0
+09575,94,Neustadt a.d.Aisch-Bad Windsheim,Bayern,"Landkreise, viele E-Autos",0.0
+14625,95,Bautzen,Sachsen,"Landkreise, wenige E-Autos",0.0
+05114,96,"Krefeld, Stadt",Nordrhein-Westfalen,Städte,0.0
+12054,97,"Potsdam, Stadt",Brandenburg,Städte,0.0
+01060,98,Segeberg,Schleswig-Holstein,"Landkreise, viele E-Autos",0.0
+03452,99,Aurich,Niedersachsen,"Landkreise, viele E-Autos",0.0
+05754,100,Gütersloh,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+09277,101,Rottal-Inn,Bayern,"Landkreise, viele E-Autos",0.0
+05962,102,Märkischer Kreis,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+07334,103,Germersheim,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+08315,104,Breisgau-Hochschwarzwald,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+09189,105,Traunstein,Bayern,"Landkreise, viele E-Autos",0.0
+09275,106,Passau,Bayern,"Landkreise, viele E-Autos",0.0
+14628,107,Sächsische Schweiz-Osterzgebirge,Sachsen,"Landkreise, wenige E-Autos",0.0
+06433,108,Groß-Gerau,Hessen,"Landkreise, viele E-Autos",0.0
+10043,109,Neunkirchen,Saarland,"Landkreise, viele E-Autos",0.0
+12062,110,Elbe-Elster,Brandenburg,"Landkreise, wenige E-Autos",0.0
+12065,111,Oberhavel,Brandenburg,"Landkreise, wenige E-Autos",0.0
+09472,112,Bayreuth,Bayern,"Landkreise, viele E-Autos",0.0
+08336,113,Lörrach,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+01053,114,Herzogtum Lauenburg,Schleswig-Holstein,"Landkreise, viele E-Autos",0.0
+08211,115,"Baden-Baden, Stadtkreis",Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+03455,116,Friesland,Niedersachsen,"Landkreise, viele E-Autos",0.0
+05762,117,Höxter,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+15086,118,Jerichower Land,Sachsen-Anhalt,"Landkreise, wenige E-Autos",0.0
+09671,119,Aschaffenburg,Bayern,"Landkreise, viele E-Autos",0.0
+16072,120,Sonneberg,Thüringen,"Landkreise, wenige E-Autos",0.0
+08316,121,Emmendingen,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+16061,122,Eichsfeld,Thüringen,"Landkreise, wenige E-Autos",0.0
+07132,123,Altenkirchen (Westerwald),Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+05566,124,Steinfurt,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+10042,125,Merzig-Wadern,Saarland,"Landkreise, viele E-Autos",0.0
+15088,126,Saalekreis,Sachsen-Anhalt,"Landkreise, wenige E-Autos",0.0
+08135,127,Heidenheim,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+07131,128,Ahrweiler,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+05382,129,Rhein-Sieg-Kreis,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+07133,130,Bad Kreuznach,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+09372,131,Cham,Bayern,"Landkreise, viele E-Autos",0.0
+08215,132,Karlsruhe,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+14522,133,Mittelsachsen,Sachsen,"Landkreise, wenige E-Autos",0.0
+09179,134,Fürstenfeldbruck,Bayern,"Landkreise, viele E-Autos",0.0
+07315,135,"Mainz, kreisfreie Stadt",Rheinland-Pfalz,Städte,0.0
+08326,136,Schwarzwald-Baar-Kreis,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+16073,137,Saalfeld-Rudolstadt,Thüringen,"Landkreise, wenige E-Autos",0.0
+05374,138,Oberbergischer Kreis,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+05770,139,Minden-Lübbecke,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+05512,140,"Bottrop, Stadt",Nordrhein-Westfalen,Städte,0.0
+05913,141,"Dortmund, Stadt",Nordrhein-Westfalen,Städte,0.0
+07134,142,Birkenfeld,Rheinland-Pfalz,"Landkreise, wenige E-Autos",0.0
+03459,143,Osnabrück,Niedersachsen,"Landkreise, viele E-Autos",0.0
+09565,144,Schwabach,Bayern,"Landkreise, viele E-Autos",0.0
+05117,145,"Mülheim an der Ruhr, Stadt",Nordrhein-Westfalen,Städte,0.0
+09478,146,Lichtenfels,Bayern,"Landkreise, viele E-Autos",0.0
+05915,147,"Hamm, Stadt",Nordrhein-Westfalen,Städte,0.0
+09183,148,Mühldorf a.Inn,Bayern,"Landkreise, viele E-Autos",0.0
+15081,149,Altmarkkreis Salzwedel,Sachsen-Anhalt,"Landkreise, wenige E-Autos",0.0
+05758,150,Herford,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+09772,151,Augsburg,Bayern,"Landkreise, viele E-Autos",0.0
+09761,152,Augsburg,Bayern,Städte,0.0
+06432,153,Darmstadt-Dieburg,Hessen,"Landkreise, viele E-Autos",0.0
+05162,154,Rhein-Kreis Neuss,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+08416,155,Tübingen,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+05154,156,Kleve,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+05122,157,"Solingen, Klingenstadt",Nordrhein-Westfalen,Städte,0.0
+15087,158,Mansfeld-Südharz,Sachsen-Anhalt,"Landkreise, wenige E-Autos",0.0
+09187,159,Rosenheim,Bayern,"Landkreise, viele E-Autos",0.0
+07233,160,Vulkaneifel,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+07137,161,Mayen-Koblenz,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+03461,162,Wesermarsch,Niedersachsen,"Landkreise, viele E-Autos",0.0
+16064,163,Unstrut-Hainich-Kreis,Thüringen,"Landkreise, wenige E-Autos",0.0
+03159,164,Göttingen,Niedersachsen,"Landkreise, viele E-Autos",0.0
+08136,165,Ostalbkreis,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+09562,166,Erlangen,Bayern,Städte,0.0
+12067,167,Oder-Spree,Brandenburg,"Landkreise, wenige E-Autos",0.0
+05558,168,Coesfeld,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+05120,169,"Remscheid, Stadt",Nordrhein-Westfalen,Städte,0.0
+14523,170,Vogtlandkreis,Sachsen,"Landkreise, wenige E-Autos",0.0
+09374,171,Neustadt a.d.Waldnaab,Bayern,"Landkreise, viele E-Autos",0.0
+10041,172,Regionalverband Saarbrücken,Saarland,Städte,0.0
+16065,173,Kyffhäuserkreis,Thüringen,"Landkreise, wenige E-Autos",0.0
+15082,174,Anhalt-Bitterfeld,Sachsen-Anhalt,"Landkreise, wenige E-Autos",0.0
+13071,175,Mecklenburgische Seenplatte,Mecklenburg-Vorpommern,"Landkreise, wenige E-Autos",0.0
+05554,176,Borken,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+09361,177,Amberg,Bayern,"Landkreise, viele E-Autos",0.0
+12060,178,Barnim,Brandenburg,"Landkreise, wenige E-Autos",0.0
+01056,179,Pinneberg,Schleswig-Holstein,"Landkreise, viele E-Autos",0.0
+05562,180,Recklinghausen,Nordrhein-Westfalen,Städte,0.0
+11000,181,"Berlin, Stadt",Berlin,Städte,0.0
+16069,182,Hildburghausen,Thüringen,"Landkreise, wenige E-Autos",0.0
+03456,183,Grafschaft Bentheim,Niedersachsen,"Landkreise, viele E-Autos",0.0
+09261,184,Landshut,Bayern,Städte,0.0
+07311,185,"Frankenthal (Pfalz), kreisfreie Stadt",Rheinland-Pfalz,Städte,0.0
+01062,186,Stormarn,Schleswig-Holstein,"Landkreise, viele E-Autos",0.0
+09661,187,Aschaffenburg,Bayern,Städte,0.0
+01057,188,Plön,Schleswig-Holstein,"Landkreise, viele E-Autos",0.0
+08117,189,Göppingen,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+07335,190,Kaiserslautern,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+07339,191,Mainz-Bingen,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+12073,192,Uckermark,Brandenburg,"Landkreise, wenige E-Autos",0.0
+16076,193,Greiz,Thüringen,"Landkreise, wenige E-Autos",0.0
+05362,194,Rhein-Erft-Kreis,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+08222,195,"Mannheim, Stadtkreis",Baden-Württemberg,Städte,0.0
+05974,196,Soest,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+02000,197,"Hamburg, Freie und Hansestadt",Hamburg,Städte,0.0
+14730,198,Nordsachsen,Sachsen,"Landkreise, wenige E-Autos",0.0
+15090,199,Stendal,Sachsen-Anhalt,"Landkreise, wenige E-Autos",0.0
+09171,200,Altötting,Bayern,"Landkreise, viele E-Autos",0.0
+09461,201,Bamberg,Bayern,Städte,0.0
+05914,202,"Hagen, Stadt der FernUniversität",Nordrhein-Westfalen,Städte,0.0
+09564,203,Nürnberg,Bayern,Städte,0.0
+05158,204,Mettmann,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+03353,205,Harburg,Niedersachsen,"Landkreise, viele E-Autos",0.0
+09474,206,Forchheim,Bayern,"Landkreise, viele E-Autos",0.0
+09763,207,Kempten (Allgäu),Bayern,Städte,0.0
+09572,208,Erlangen-Höchstadt,Bayern,"Landkreise, viele E-Autos",0.0
+01051,209,Dithmarschen,Schleswig-Holstein,"Landkreise, viele E-Autos",0.0
+09678,210,Schweinfurt,Bayern,"Landkreise, viele E-Autos",0.0
+13073,211,Vorpommern-Rügen,Mecklenburg-Vorpommern,"Landkreise, wenige E-Autos",0.0
+01054,212,Nordfriesland,Schleswig-Holstein,"Landkreise, viele E-Autos",0.0
+14729,213,Leipzig,Sachsen,"Landkreise, wenige E-Autos",0.0
+16070,214,Ilm-Kreis,Thüringen,"Landkreise, wenige E-Autos",0.0
+06631,215,Fulda,Hessen,"Landkreise, viele E-Autos",0.0
+15089,216,Salzlandkreis,Sachsen-Anhalt,"Landkreise, wenige E-Autos",0.0
+15001,217,"Dessau-Roßlau, Stadt",Sachsen-Anhalt,"Landkreise, wenige E-Autos",0.0
+12061,218,Dahme-Spreewald,Brandenburg,"Landkreise, wenige E-Autos",0.0
+05358,219,Düren,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+03158,220,Wolfenbüttel,Niedersachsen,"Landkreise, viele E-Autos",0.0
+09177,221,Erding,Bayern,"Landkreise, viele E-Autos",0.0
+08221,222,"Heidelberg, Stadtkreis",Baden-Württemberg,Städte,0.0
+08421,223,"Ulm, Stadtkreis",Baden-Württemberg,Städte,0.0
+13076,224,Ludwigslust-Parchim,Mecklenburg-Vorpommern,"Landkreise, wenige E-Autos",0.0
+13072,225,Landkreis Rostock,Mecklenburg-Vorpommern,"Landkreise, wenige E-Autos",0.0
+09479,226,Wunsiedel i.Fichtelgebirge,Bayern,"Landkreise, viele E-Autos",0.0
+09175,227,Ebersberg,Bayern,"Landkreise, viele E-Autos",0.0
+03352,228,Cuxhaven,Niedersachsen,"Landkreise, viele E-Autos",0.0
+07319,229,"Worms, kreisfreie Stadt",Rheinland-Pfalz,"Landkreise, wenige E-Autos",0.0
+03451,230,Ammerland,Niedersachsen,"Landkreise, viele E-Autos",0.0
+03460,231,Vechta,Niedersachsen,"Landkreise, viele E-Autos",0.0
+15083,232,Börde,Sachsen-Anhalt,"Landkreise, wenige E-Autos",0.0
+03101,233,"Braunschweig, Stadt",Niedersachsen,Städte,0.0
+15084,234,Burgenlandkreis,Sachsen-Anhalt,"Landkreise, wenige E-Autos",0.0
+06636,235,Werra-Meißner-Kreis,Hessen,"Landkreise, viele E-Autos",0.0
+13075,236,Vorpommern-Greifswald,Mecklenburg-Vorpommern,"Landkreise, wenige E-Autos",0.0
+09679,237,Würzburg,Bayern,"Landkreise, viele E-Autos",0.0
+03462,238,Wittmund,Niedersachsen,"Landkreise, viele E-Autos",0.0
+05370,239,Heinsberg,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+05774,240,Paderborn,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+09471,241,Bamberg,Bayern,"Landkreise, viele E-Autos",0.0
+07317,242,"Pirmasens, kreisfreie Stadt",Rheinland-Pfalz,"Landkreise, wenige E-Autos",0.0
+09377,243,Tirschenreuth,Bayern,"Landkreise, viele E-Autos",0.0
+16066,244,Schmalkalden-Meiningen,Thüringen,"Landkreise, wenige E-Autos",0.0
+03251,245,Diepholz,Niedersachsen,"Landkreise, viele E-Autos",0.0
+09373,246,Neumarkt i.d.OPf.,Bayern,"Landkreise, viele E-Autos",0.0
+08425,247,Alb-Donau-Kreis,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+09176,248,Eichstätt,Bayern,"Landkreise, viele E-Autos",0.0
+12072,249,Teltow-Fläming,Brandenburg,"Landkreise, viele E-Autos",0.0
+06635,250,Waldeck-Frankenberg,Hessen,"Landkreise, viele E-Autos",0.0
+09674,251,Haßberge,Bayern,"Landkreise, viele E-Autos",0.0
+09174,252,Dachau,Bayern,"Landkreise, viele E-Autos",0.0
+08325,253,Rottweil,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+08237,254,Freudenstadt,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+08436,255,Ravensburg,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+13074,256,Nordwestmecklenburg,Mecklenburg-Vorpommern,"Landkreise, wenige E-Autos",0.0
+14627,257,Meißen,Sachsen,"Landkreise, wenige E-Autos",0.0
+01055,258,Ostholstein,Schleswig-Holstein,"Landkreise, viele E-Autos",0.0
+16077,259,Altenburger Land,Thüringen,"Landkreise, wenige E-Autos",0.0
+12068,260,Ostprignitz-Ruppin,Brandenburg,"Landkreise, wenige E-Autos",0.0
+16074,261,Saale-Holzland-Kreis,Thüringen,"Landkreise, wenige E-Autos",0.0
+08128,262,Main-Tauber-Kreis,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+07231,263,Bernkastel-Wittlich,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+09778,264,Unterallgäu,Bayern,"Landkreise, viele E-Autos",0.0
+03454,265,Emsland,Niedersachsen,"Landkreise, viele E-Autos",0.0
+14524,266,Zwickau,Sachsen,"Landkreise, wenige E-Autos",0.0
+09475,267,Hof,Bayern,"Landkreise, viele E-Autos",0.0
+06435,268,Main-Kinzig-Kreis,Hessen,"Landkreise, viele E-Autos",0.0
+03405,269,"Wilhelmshaven, Stadt",Niedersachsen,"Landkreise, wenige E-Autos",0.0
+09477,270,Kulmbach,Bayern,"Landkreise, viele E-Autos",0.0
+05916,271,"Herne, Stadt",Nordrhein-Westfalen,Städte,0.0
+03102,272,"Salzgitter, Stadt",Niedersachsen,"Landkreise, wenige E-Autos",0.0
+04011,273,"Bremen, Stadt",Bremen,Städte,0.0
+03402,274,"Emden, Stadt",Niedersachsen,"Landkreise, wenige E-Autos",0.0
+16071,275,Weimarer Land,Thüringen,"Landkreise, wenige E-Autos",0.0
+08212,276,"Karlsruhe, Stadtkreis",Baden-Württemberg,Städte,0.0
+16067,277,Gotha,Thüringen,"Landkreise, wenige E-Autos",0.0
+05112,278,"Duisburg, Stadt",Nordrhein-Westfalen,Städte,0.0
+03457,279,Leer,Niedersachsen,"Landkreise, viele E-Autos",0.0
+16063,280,Wartburgkreis,Thüringen,"Landkreise, wenige E-Autos",0.0
+06611,281,"Kassel, documenta-Stadt",Hessen,Städte,0.0
+12066,282,Oberspreewald-Lausitz,Brandenburg,"Landkreise, wenige E-Autos",0.0
+07140,283,Rhein-Hunsrück-Kreis,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+03403,284,"Oldenburg (Oldenburg), Stadt",Niedersachsen,Städte,0.0
+07314,285,"Ludwigshafen am Rhein, kreisfreie Stadt",Rheinland-Pfalz,Städte,0.0
+09571,286,Ansbach,Bayern,"Landkreise, viele E-Autos",0.0
+05911,287,"Bochum, Stadt",Nordrhein-Westfalen,Städte,0.0
+08231,288,"Pforzheim, Stadtkreis",Baden-Württemberg,Städte,0.0
+09375,289,Regensburg,Bayern,"Landkreise, viele E-Autos",0.0
+01059,290,Schleswig-Flensburg,Schleswig-Holstein,"Landkreise, viele E-Autos",0.0
+16055,291,"Weimar, Stadt",Thüringen,"Landkreise, wenige E-Autos",0.0
+03241,292,Region Hannover,Niedersachsen,Städte,0.0
+09780,293,Oberallgäu,Bayern,"Landkreise, viele E-Autos",0.0
+05334,294,Städteregion Aachen,Nordrhein-Westfalen,Städte,0.0
+16054,295,"Suhl, Stadt",Thüringen,"Landkreise, wenige E-Autos",0.0
+12051,296,"Brandenburg an der Havel, Stadt",Brandenburg,"Landkreise, wenige E-Autos",0.0
+09271,297,Deggendorf,Bayern,"Landkreise, viele E-Autos",0.0
+10045,298,Saarpfalz-Kreis,Saarland,"Landkreise, viele E-Autos",0.0
+08311,299,"Freiburg im Breisgau, Stadtkreis",Baden-Württemberg,Städte,0.0
+07143,300,Westerwaldkreis,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+15085,301,Harz,Sachsen-Anhalt,"Landkreise, wenige E-Autos",0.0
+08121,302,"Heilbronn, Stadtkreis",Baden-Württemberg,Städte,0.0
+09362,303,Regensburg,Bayern,Städte,0.0
+09473,304,Coburg,Bayern,"Landkreise, viele E-Autos",0.0
+06531,305,Gießen,Hessen,"Landkreise, viele E-Autos",0.0
+09673,306,Rhön-Grabfeld,Bayern,"Landkreise, viele E-Autos",0.0
+03404,307,"Osnabrück, Stadt",Niedersachsen,Städte,0.0
+06431,308,Bergstraße,Hessen,"Landkreise, viele E-Autos",0.0
+09776,309,Lindau (Bodensee),Bayern,"Landkreise, viele E-Autos",0.0
+16075,310,Saale-Orla-Kreis,Thüringen,"Landkreise, wenige E-Autos",0.0
+03157,311,Peine,Niedersachsen,"Landkreise, viele E-Autos",0.0
+03254,312,Hildesheim,Niedersachsen,"Landkreise, viele E-Autos",0.0
+06534,313,Marburg-Biedenkopf,Hessen,"Landkreise, viele E-Autos",0.0
+05166,314,Viersen,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+09672,315,Bad Kissingen,Bayern,"Landkreise, viele E-Autos",0.0
+16053,316,"Jena, Stadt",Thüringen,Städte,0.0
+08335,317,Konstanz,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+05116,318,"Mönchengladbach, Stadt",Nordrhein-Westfalen,Städte,0.0
+09462,319,Bayreuth,Bayern,Städte,0.0
+05170,320,Wesel,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+03356,321,Osterholz,Niedersachsen,"Landkreise, viele E-Autos",0.0
+09180,322,Garmisch-Partenkirchen,Bayern,"Landkreise, wenige E-Autos",0.0
+03257,323,Schaumburg,Niedersachsen,"Landkreise, viele E-Autos",0.0
+16051,324,"Erfurt, Stadt",Thüringen,Städte,0.0
+14713,325,"Leipzig, Stadt",Sachsen,Städte,0.0
+09777,326,Ostallgäu,Bayern,"Landkreise, viele E-Autos",0.0
+01002,327,"Kiel, Landeshauptstadt",Schleswig-Holstein,Städte,0.0
+09464,328,Hof,Bayern,"Landkreise, wenige E-Autos",0.0
+09561,329,Ansbach,Bayern,"Landkreise, viele E-Autos",0.0
+07316,330,"Neustadt an der Weinstraße, kreisfreie Stadt",Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+06533,331,Limburg-Weilburg,Hessen,"Landkreise, viele E-Autos",0.0
+06633,332,Kassel,Hessen,"Landkreise, viele E-Autos",0.0
+05513,333,"Gelsenkirchen, Stadt",Nordrhein-Westfalen,Städte,0.0
+03153,334,Goslar,Niedersachsen,"Landkreise, viele E-Autos",0.0
+09263,335,Straubing,Bayern,"Landkreise, viele E-Autos",0.0
+09663,336,Würzburg,Bayern,Städte,0.0
+09563,337,Fürth,Bayern,Städte,0.0
+12052,338,"Cottbus, Stadt",Brandenburg,Städte,0.0
+07313,339,"Landau in der Pfalz, kreisfreie Stadt",Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+09576,340,Roth,Bayern,"Landkreise, viele E-Autos",0.0
+05978,341,Unna,Nordrhein-Westfalen,"Landkreise, viele E-Autos",0.0
+07331,342,Alzey-Worms,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+09172,343,Berchtesgadener Land,Bayern,"Landkreise, viele E-Autos",0.0
+08317,344,Ortenaukreis,Baden-Württemberg,"Landkreise, viele E-Autos",0.0
+05119,345,"Oberhausen, Stadt",Nordrhein-Westfalen,Städte,0.0
+14612,346,"Dresden, Stadt",Sachsen,Städte,0.0
+01001,347,"Flensburg, Stadt",Schleswig-Holstein,Städte,0.0
+07138,348,Neuwied,Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+09279,349,Dingolfing-Landau,Bayern,"Landkreise, viele E-Autos",0.0
+04012,350,"Bremerhaven, Stadt",Bremen,Städte,0.0
+09163,351,Rosenheim,Bayern,Städte,0.0
+07318,352,"Speyer, kreisfreie Stadt",Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+06532,353,Lahn-Dill-Kreis,Hessen,"Landkreise, viele E-Autos",0.0
+09178,354,Freising,Bayern,"Landkreise, viele E-Autos",0.0
+15002,355,"Halle (Saale), Stadt",Sachsen-Anhalt,Städte,0.0
+09574,356,Nürnberger Land,Bayern,"Landkreise, viele E-Autos",0.0
+09771,357,Aichach-Friedberg,Bayern,"Landkreise, viele E-Autos",0.0
+03453,358,Cloppenburg,Niedersachsen,"Landkreise, viele E-Autos",0.0
+09182,359,Miesbach,Bayern,"Landkreise, viele E-Autos",0.0
+07111,360,"Koblenz, kreisfreie Stadt",Rheinland-Pfalz,Städte,0.0
+14511,361,"Chemnitz, Stadt",Sachsen,Städte,0.0
+09186,362,Pfaffenhofen a.d.Ilm,Bayern,"Landkreise, viele E-Autos",0.0
+09775,363,Neu-Ulm,Bayern,"Landkreise, viele E-Autos",0.0
+03361,364,Verden,Niedersachsen,"Landkreise, viele E-Autos",0.0
+09363,365,Weiden i.d.OPf.,Bayern,"Landkreise, viele E-Autos",0.0
+12053,366,"Frankfurt (Oder), Stadt",Brandenburg,Städte,0.0
+01004,367,"Neumünster, Stadt",Schleswig-Holstein,Städte,0.0
+03401,368,"Delmenhorst, Stadt",Niedersachsen,Städte,0.0
+01003,369,"Lübeck, Hansestadt",Schleswig-Holstein,Städte,0.0
+09376,370,Schwandorf,Bayern,"Landkreise, viele E-Autos",0.0
+03154,371,Helmstedt,Niedersachsen,"Landkreise, viele E-Autos",0.0
+06634,372,Schwalm-Eder-Kreis,Hessen,"Landkreise, viele E-Autos",0.0
+15003,373,"Magdeburg, Landeshauptstadt",Sachsen-Anhalt,Städte,0.0
+16062,374,Nordhausen,Thüringen,"Landkreise, wenige E-Autos",0.0
+09774,375,Günzburg,Bayern,"Landkreise, viele E-Autos",0.0
+09662,376,Schweinfurt,Bayern,Städte,0.0
+13003,377,Rostock,Mecklenburg-Vorpommern,Städte,0.0
+13004,378,Schwerin,Mecklenburg-Vorpommern,Städte,0.0
+07312,379,"Kaiserslautern, kreisfreie Stadt",Rheinland-Pfalz,Städte,0.0
+03155,380,Northeim,Niedersachsen,"Landkreise, viele E-Autos",0.0
+09463,381,Coburg,Bayern,"Landkreise, viele E-Autos",0.0
+09762,382,Kaufbeuren,Bayern,"Landkreise, viele E-Autos",0.0
+09764,383,Memmingen,Bayern,"Landkreise, viele E-Autos",0.0
+07320,384,"Zweibrücken, kreisfreie Stadt",Rheinland-Pfalz,"Landkreise, viele E-Autos",0.0
+16052,385,"Gera, Stadt",Thüringen,Städte,0.0
+09262,386,Passau,Bayern,"Landkreise, viele E-Autos",0.0
+09675,387,Kitzingen,Bayern,"Landkreise, viele E-Autos",0.0
+06632,388,Hersfeld-Rotenburg,Hessen,"Landkreise, viele E-Autos",0.0
+03358,389,Heidekreis,Niedersachsen,"Landkreise, viele E-Autos",0.0

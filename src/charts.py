@@ -41,24 +41,24 @@ cumulative = monthly.cumsum() + before.reindex(monthly.columns, fill_value=0)
 
 fig, (top, bottom) = plt.subplots(2, 1, figsize=(12, 8), sharex=True)
 x = monthly.index.to_timestamp()
-top.bar(x, monthly["normal"], width=25, color=NORMAL_COLOR, label="Normal charging (up to 22 kW)")
-top.bar(x, monthly["fast"], width=25, bottom=monthly["normal"], color=FAST_COLOR, label="Fast charging (above 22 kW)")
-top.set_ylabel("New stations per month")
-top.set_title("Public charging stations in Germany: new per month and in total (BNetzA register)")
+top.bar(x, monthly["normal"], width=25, color=NORMAL_COLOR, label="Normalladen (bis 22 kW)")
+top.bar(x, monthly["fast"], width=25, bottom=monthly["normal"], color=FAST_COLOR, label="Schnellladen (über 22 kW)")
+top.set_ylabel("Neue Ladesäulen pro Monat")
+top.set_title("Öffentliche Ladesäulen in Deutschland: neu pro Monat und insgesamt (BNetzA-Ladesäulenregister)")
 top.legend(loc="upper left")
 top.grid(axis="y", alpha=0.3)
 # letzte Monate noch unvollständig
 recent = latest - pd.DateOffset(months=6)
 top.axvspan(recent, latest + pd.DateOffset(days=15), color="grey", alpha=0.15)
-top.annotate("last 6 months: probably incomplete\n(stations are registered with a delay)",
+top.annotate("letzte 6 Monate: wohl unvollständig\n(Ladesäulen werden verspätet gemeldet)",
              xy=(recent, top.get_ylim()[1] * 0.92), ha="right", fontsize=8, color="grey")
 
 bottom.stackplot(x, cumulative["normal"], cumulative["fast"], colors=[NORMAL_COLOR, FAST_COLOR],
-                 labels=["Normal charging", "Fast charging"])
-bottom.set_ylabel("Stations in operation (total)")
+                 labels=["Normalladen", "Schnellladen"])
+bottom.set_ylabel("Ladesäulen in Betrieb (gesamt)")
 bottom.legend(loc="upper left")
 bottom.grid(axis="y", alpha=0.3)
-bottom.annotate("Only stations still in operation are listed;\nremoved stations are missing (survivorship bias).",
+bottom.annotate("Im Register stehen nur Ladesäulen, die noch in Betrieb sind;\nabgebaute fehlen (Survivorship Bias).",
                 xy=(0.99, 0.04), xycoords="axes fraction", ha="right", fontsize=8, color="grey")
 plt.tight_layout()
 plt.savefig(f"{CHART_DIR}/growth.png", dpi=150)
@@ -69,7 +69,7 @@ print("New stations per year:", yearly.loc[2019:].to_dict())
 
 # 2. Leistungsklassen
 bins = [0, 11, 22, 99, 149, 299, 10_000]
-labels = ["up to 11 kW", "12-22 kW", "23-99 kW", "100-149 kW", "150-299 kW", "300 kW and more"]
+labels = ["bis 11 kW", "12-22 kW", "23-99 kW", "100-149 kW", "150-299 kW", "300 kW und mehr"]
 known = points.dropna(subset=["power_kw"]).copy()  # Ladepunkte ohne Leistung weglassen
 known["power_class"] = pd.cut(known["power_kw"], bins=bins, labels=labels)
 known["year"] = known["commissioned"].dt.year
@@ -78,33 +78,33 @@ share = 100 * mix.div(mix.sum(axis=1), axis=0)
 
 colors = ["#d6e4f0", "#7fa7d1", "#f5b041", "#e67e22", "#c0392b", "#7b241c"]
 ax = share.plot(kind="bar", stacked=True, figsize=(11, 5.5), color=colors, width=0.8)
-ax.set_xlabel("Year of commissioning")
-ax.set_ylabel("Share of new charging points (%)")
-ax.set_title("Power of new charging points by year: the shift to high-power charging")
-ax.legend(title="Power per point", bbox_to_anchor=(1.01, 1), loc="upper left")
+ax.set_xlabel("Jahr der Inbetriebnahme")
+ax.set_ylabel("Anteil an neuen Ladepunkten (%)")
+ax.set_title("Leistung neuer Ladepunkte nach Jahr: der Trend zum Hochleistungsladen")
+ax.legend(title="Leistung pro Ladepunkt", bbox_to_anchor=(1.01, 1), loc="upper left")
 ax.set_ylim(0, 100)
 plt.xticks(rotation=0)
 plt.tight_layout()
 plt.savefig(f"{CHART_DIR}/power_mix.png", dpi=150)
 plt.close()
 print("Share of new points with 150 kW or more:",
-      (share[["150-299 kW", "300 kW and more"]].sum(axis=1)).round(1).loc[2019:].to_dict())
+      (share[["150-299 kW", "300 kW und mehr"]].sum(axis=1)).round(1).loc[2019:].to_dict())
 
 # 3. Karte
 on_map = stations[~stations["station_id"].isin(bad_coordinates)]
 fig, (left, right) = plt.subplots(1, 2, figsize=(13, 8.5))
 hexes = left.hexbin(on_map["lon"], on_map["lat"], gridsize=70, bins="log", cmap="Blues", mincnt=1, zorder=2)
-left.set_title(f"All {len(on_map):,} stations (density)")
-fig.colorbar(hexes, ax=left, shrink=0.6, label="Stations per hexagon (log scale)")
+left.set_title(f"Alle {len(on_map):,} Ladesäulen (Dichte)".replace(",", "."))
+fig.colorbar(hexes, ax=left, shrink=0.6, label="Ladesäulen pro Sechseck (log. Skala)")
 fast = on_map[on_map["station_type"] == "fast"]
 right.scatter(on_map["lon"], on_map["lat"], s=0.3, color="#cacfd2", zorder=1)
 right.scatter(fast["lon"], fast["lat"], s=1.5, color=FAST_COLOR, zorder=2)
-right.set_title(f"{len(fast):,} fast charging stations (red)")
+right.set_title(f"{len(fast):,} Schnellladesäulen (rot)".replace(",", "."))
 for ax in (left, right):
     geo.draw(ax, "country", facecolor="#f8f9f9", edgecolor="#566573", linewidth=0.8, zorder=0)
     geo.draw(ax, "states", edgecolor="#808b96", linewidth=0.5, zorder=3)
     geo.style(ax)
-fig.suptitle("Public charging stations in Germany (BNetzA register, 12 Nov 2026)", fontsize=13)
+fig.suptitle("Öffentliche Ladesäulen in Deutschland (BNetzA-Ladesäulenregister, 12.11.2026)", fontsize=13)
 plt.tight_layout(rect=[0, 0, 1, 0.94])
 plt.savefig(f"{CHART_DIR}/map.png", dpi=150)
 plt.close()
@@ -118,18 +118,18 @@ by_state = stations.groupby("state").agg(
 
 fig, (left, right) = plt.subplots(1, 2, figsize=(13, 6), sharey=True)
 left.barh(by_state.index, by_state["points"], color=NORMAL_COLOR)
-left.set_xlabel("Charging points")
-left.set_title("Charging points per federal state")
+left.set_xlabel("Ladepunkte")
+left.set_title("Ladepunkte pro Bundesland")
 for y, value in enumerate(by_state["points"]):
-    left.text(value, y, f" {value:,.0f}", va="center", fontsize=8)
+    left.text(value, y, f" {value:,.0f}".replace(",", "."), va="center", fontsize=8)
 right.barh(by_state.index, by_state["fast_share"], color=FAST_COLOR)
-right.set_xlabel("Share of fast charging stations (%)")
-right.set_title("Share of fast charging stations")
+right.set_xlabel("Anteil Schnellladesäulen (%)")
+right.set_title("Anteil Schnellladesäulen")
 for y, value in enumerate(by_state["fast_share"]):
     right.text(value, y, f" {value:.0f} %", va="center", fontsize=8)
 for ax in (left, right):
     ax.grid(axis="x", alpha=0.3)
-fig.suptitle("Federal states compared (absolute numbers; per inhabitant follows in phase 3)", fontsize=12)
+fig.suptitle("Bundesländer im Vergleich (absolute Zahlen; pro Einwohner siehe Phase 3)", fontsize=12)
 plt.tight_layout()
 plt.savefig(f"{CHART_DIR}/states.png", dpi=150)
 plt.close()

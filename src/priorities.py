@@ -69,10 +69,10 @@ profile = data.groupby("type_id").agg(
 # Namen der Kreistypen
 profile["type"] = None
 cities = profile["dense_share"] >= 0.5
-profile.loc[cities, "type"] = ["Cities" if i == 0 else f"Cities {i + 1}" for i in range(cities.sum())]
-county_names = ["Counties, many electric cars", "Counties, few electric cars", "Counties, medium"]
+profile.loc[cities, "type"] = ["Städte" if i == 0 else f"Städte {i + 1}" for i in range(cities.sum())]
+county_names = ["Landkreise, viele E-Autos", "Landkreise, wenige E-Autos", "Landkreise, mittel"]
 counties = profile[~cities].sort_values("bev_per_1000", ascending=False).index
-profile.loc[counties, "type"] = county_names[:len(counties)] + [f"Counties {i}" for i in range(len(counties) - 3)]
+profile.loc[counties, "type"] = county_names[:len(counties)] + [f"Landkreise {i}" for i in range(len(counties) - 3)]
 data["type"] = data["type_id"].map(profile["type"])
 print(f"\nChosen: {best_k} district types")
 print(profile.round(2).to_string())
@@ -112,9 +112,9 @@ for type_name, group in data.groupby("type"):
     ax.scatter(group["density"], group["kw_per_ev"], s=group["evs"] / 200, alpha=0.7, color=colors[type_name],
                label=f"{type_name} ({len(group)})")
 ax.set_xscale("log")
-ax.set_xlabel("Inhabitants per km² (log scale)")
-ax.set_ylabel("Public charging power per electric car (kW)")
-ax.set_title(f"District types found by k-means (k = {best_k}) and charging power per electric car")
+ax.set_xlabel("Einwohner pro km² (log. Skala)")
+ax.set_ylabel("Öffentliche Ladeleistung pro E-Auto (kW)")
+ax.set_title(f"Kreistypen aus k-Means (k = {best_k}) und Ladeleistung pro E-Auto")
 ax.legend(fontsize=8, markerscale=0.5)
 ax.grid(alpha=0.3)
 plt.tight_layout()
@@ -130,8 +130,8 @@ texts = [f"{rank}. {name}" for rank, name in zip(top["priority_rank"], top["unit
 for (_, row), text, side in zip(top.iterrows(), texts, geo.label_sides(zip(top["lon"], top["lat"]), texts)):
     geo.label(ax, row["lon"], row["lat"], text, side=side)
 scale = plt.cm.ScalarMappable(cmap="RdYlGn_r", norm=plt.Normalize(0.2, 0.9))
-fig.colorbar(scale, ax=ax, shrink=0.6, label="Priority score (higher = build here first)")
-ax.set_title(f"Where to build next: priority score per district\n(top {LABEL_N} named; grey = fleet districts, not ranked)")
+fig.colorbar(scale, ax=ax, shrink=0.6, label="Prioritätswert (höher = hier zuerst bauen)")
+ax.set_title(f"Wo zuerst bauen? Prioritätswert pro Kreis\n(Top {LABEL_N} mit Namen; grau = Flottenkreise, nicht bewertet)")
 plt.tight_layout()
 plt.savefig(f"{CHART_DIR}/priority_map.png", dpi=150)
 plt.close()

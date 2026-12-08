@@ -77,13 +77,13 @@ gaps.round(2).to_csv("docs/coverage_gaps.csv", index=False)
 # Diagramme
 km_axis = np.arange(0, 41)
 fig, ax = plt.subplots(figsize=(8, 4.5))
-for column, label, color in (("km_to_fast", f"fast charger (> {FAST_KW} kW)", "#e67e22"),
-                             ("km_to_hpc", f"high-power charger (>= {HPC_KW} kW)", "#c0392b")):
+for column, label, color in (("km_to_fast", f"Schnellladesäule (> {FAST_KW} kW)", "#e67e22"),
+                             ("km_to_hpc", f"Hochleistungs-Ladesäule (≥ {HPC_KW} kW)", "#c0392b")):
     share = [100 * municipalities.loc[municipalities[column] <= km, "population"].sum() / total for km in km_axis]
     ax.plot(km_axis, share, label=label, color=color, linewidth=2)
-ax.set_xlabel("Distance from the municipality centre (km, straight line)")
-ax.set_ylabel("Share of population (%)")
-ax.set_title("How many people live within a given distance of the next charger?")
+ax.set_xlabel("Entfernung vom Gemeindemittelpunkt (km, Luftlinie)")
+ax.set_ylabel("Anteil der Bevölkerung (%)")
+ax.set_title("Wie viele Menschen wohnen wie nah an der nächsten Ladesäule?")
 ax.grid(alpha=0.3)
 ax.legend()
 ax.set_ylim(0, 101)
@@ -96,8 +96,8 @@ ordered = municipalities.sort_values("km_to_hpc")  # weit entfernte zuletzt zeic
 points = ax.scatter(ordered["lon"], ordered["lat"], s=np.clip(ordered["population"] / 2000, 1, 60),
                     c=ordered["km_to_hpc"].clip(upper=30), cmap="YlOrRd", vmin=0, vmax=30, linewidths=0, zorder=2)
 ax.scatter(hpc["lon"], hpc["lat"], s=0.15, color="#1f4e79", alpha=0.25, zorder=2,
-           label=f"high-power chargers (>= {HPC_KW} kW)")
-fig.colorbar(points, ax=ax, shrink=0.6, label="km to the next high-power charger (capped at 30)")
+           label=f"Hochleistungs-Ladesäulen (≥ {HPC_KW} kW)")
+fig.colorbar(points, ax=ax, shrink=0.6, label="km bis zur nächsten Hochleistungs-Ladesäule (max. 30)")
 
 named = gaps.head(3)
 texts = [f"{name.split(',')[0].split('/')[0]} ({km:.0f} km)" for name, km in zip(named["name"], named["km_to_hpc"])]
@@ -105,7 +105,7 @@ for (_, row), text, side in zip(named.iterrows(), texts,
                                 geo.label_sides(zip(named["lon"], named["lat"]), texts, prefer="left")):
     geo.label(ax, row["lon"], row["lat"], text, side=side)
 ax.legend(loc="lower left", fontsize=8, markerscale=8, bbox_to_anchor=(0, 0.03))
-ax.set_title("Distance from every municipality to the next high-power charger\n(dot size = population)")
+ax.set_title("Entfernung jeder Gemeinde zur nächsten Hochleistungs-Ladesäule\n(Punktgröße = Einwohnerzahl)")
 plt.tight_layout()
 plt.savefig(f"{CHART_DIR}/coverage_map.png", dpi=150)
 plt.close()

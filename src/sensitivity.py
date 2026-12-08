@@ -75,8 +75,8 @@ colors = ["#1e8449" if value >= 0.75 else "#f5b041" if value >= 0.4 else "#cacfd
           for value in top["share_of_weightings_in_top_10"]]
 ax.barh([f"{rank}. {name}" for name, rank in zip(top["unit_name"], top["priority_rank"])],
         100 * top["share_of_weightings_in_top_10"], color=colors)
-ax.set_xlabel(f"Share of the {len(weightings)} weightings in which the district is in the top {TOP} (%)")
-ax.set_title(f"How stable is the ranking? Top {SHOW} with equal weights")
+ax.set_xlabel(f"Anteil der {len(weightings)} Gewichtungen, in denen der Kreis in den Top {TOP} ist (%)")
+ax.set_title(f"Wie stabil ist das Ranking? Top {SHOW} bei gleichen Gewichten")
 ax.set_xlim(0, 100)
 ax.grid(axis="x", alpha=0.3)
 plt.tight_layout()
